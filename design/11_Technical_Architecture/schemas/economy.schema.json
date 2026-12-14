@@ -1,0 +1,1903 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://last-stop-market.invalid/schemas/economy.v3.schema.json",
+  "title": "Last Stop Market economy, network-cycle, and upgrade data",
+  "description": "Typed provisional full-game economy constants. Schema validity does not establish balance or fun.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "dataId",
+    "designStatus",
+    "usedByPrototype",
+    "sourceOfTruth",
+    "units",
+    "limits",
+    "startingInventory",
+    "campaign",
+    "wave",
+    "gradeThresholds",
+    "goods",
+    "trustUnlocks",
+    "fixtures",
+    "automationPolicies",
+    "dispatchOrders",
+    "offlineProgress",
+    "networkOperations",
+    "upgradeProgression",
+    "migration",
+    "gateAssignmentPolicies",
+    "researchNodes",
+    "synergies"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": 3
+    },
+    "dataId": {
+      "const": "economy.v3"
+    },
+    "designStatus": {
+      "const": "provisional_full_game_design"
+    },
+    "usedByPrototype": {
+      "type": "boolean"
+    },
+    "sourceOfTruth": {
+      "type": "string",
+      "minLength": 1
+    },
+    "units": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minProperties": 5
+    },
+    "limits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "startingCredits",
+        "maximumCredits",
+        "startingTrust",
+        "maximumTrust",
+        "warehouseCapacityCrates",
+        "maximumOwnedInventoryCrates",
+        "maximumCratesPerGood",
+        "minimumStockParPerGood",
+        "maximumStockParPerGood",
+        "partyCountPerWave",
+        "peoplePerWave",
+        "maximumBoardingGates",
+        "maximumDispatchOrdersPerWave",
+        "baseDispatchOrdersPerWave",
+        "maximumQueueRailsPerTerminal",
+        "maximumCoveredWalkwaySegmentsPerTerminal",
+        "absoluteMaximumOwnedInventoryCrates",
+        "absoluteWarehouseCapacityCrates",
+        "absoluteMaximumStockParPerGood",
+        "maximumBaseBoardingCapacityPerGate",
+        "maximumBoardingCapacityPerGate"
+      ],
+      "properties": {
+        "startingCredits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximumCredits": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "startingTrust": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximumTrust": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "warehouseCapacityCrates": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximumOwnedInventoryCrates": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximumCratesPerGood": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "minimumStockParPerGood": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximumStockParPerGood": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "partyCountPerWave": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "peoplePerWave": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximumBoardingGates": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "maximumDispatchOrdersPerWave": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "baseDispatchOrdersPerWave": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximumQueueRailsPerTerminal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximumCoveredWalkwaySegmentsPerTerminal": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "absoluteMaximumOwnedInventoryCrates": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "absoluteWarehouseCapacityCrates": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "absoluteMaximumStockParPerGood": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximumBaseBoardingCapacityPerGate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "maximumBoardingCapacityPerGate": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        }
+      }
+    },
+    "startingInventory": {
+      "$ref": "#/$defs/inventory"
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "terminalCount",
+        "authoredWaveCount",
+        "clearThresholdPercent",
+        "clearThresholdFormula",
+        "creditsPerOnTimePerson",
+        "fareClaimScope",
+        "firstClearCredits",
+        "firstClearTrust",
+        "masteryThresholdPercent",
+        "masteryTrustBonus",
+        "masteryBonusOncePerWave",
+        "masteryTrustClaimScope",
+        "maximumTrustCalculation",
+        "saleClaimScope",
+        "stockConsumptionClaimScope",
+        "failedAttemptPolicy",
+        "completedWaveReplayPolicy",
+        "challengeAndFreePlayRewards",
+        "fixtureSalvagePercentBeforeRun",
+        "debtAllowed",
+        "retryAssist",
+        "masteryReplayTrustAllowed",
+        "masteryReplayTrustClaimScope",
+        "firstClearTrustClaimScope",
+        "firstClearCreditClaimScope",
+        "cycleFareClaimScope",
+        "cycleSaleClaimScope",
+        "cycleStockConsumptionClaimScope",
+        "cycleResultCommitScope"
+      ],
+      "properties": {
+        "terminalCount": {
+          "const": 5
+        },
+        "authoredWaveCount": {
+          "const": 30
+        },
+        "clearThresholdPercent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "clearThresholdFormula": {
+          "type": "string",
+          "minLength": 1
+        },
+        "creditsPerOnTimePerson": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fareClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "firstClearCredits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "firstClearTrust": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "masteryThresholdPercent": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "masteryTrustBonus": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "masteryBonusOncePerWave": {
+          "type": "boolean"
+        },
+        "masteryTrustClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "maximumTrustCalculation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "saleClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stockConsumptionClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "failedAttemptPolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "completedWaveReplayPolicy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "challengeAndFreePlayRewards": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fixtureSalvagePercentBeforeRun": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "debtAllowed": {
+          "const": false
+        },
+        "retryAssist": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "failuresBeforeStandardAssist",
+            "standardExtraSecondsPerDeparture",
+            "failuresBeforeStrongAssist",
+            "strongExtraSecondsPerDeparture",
+            "failuresBeforeGuidedPlanOffer",
+            "guidedPlanOffer",
+            "assistCanBeDisabled"
+          ],
+          "properties": {
+            "failuresBeforeStandardAssist": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "standardExtraSecondsPerDeparture": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failuresBeforeStrongAssist": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "strongExtraSecondsPerDeparture": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "failuresBeforeGuidedPlanOffer": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "guidedPlanOffer": {
+              "type": "string",
+              "minLength": 1
+            },
+            "assistCanBeDisabled": {
+              "type": "boolean"
+            }
+          }
+        },
+        "masteryReplayTrustAllowed": {
+          "const": true
+        },
+        "masteryReplayTrustClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "firstClearTrustClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "firstClearCreditClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cycleFareClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cycleSaleClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cycleStockConsumptionClaimScope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cycleResultCommitScope": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "wave": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "durationSeconds",
+        "durationSecondsTwoDepartures",
+        "simulationTickSeconds",
+        "simulationSpeedOptions",
+        "defaultSimulationSpeed",
+        "goodsOrdersPaidBeforeRun",
+        "stockConsumedOnlyWhenMatchingRequestServed",
+        "unusedStockPersistsAfterWave",
+        "noOfflineProgress"
+      ],
+      "properties": {
+        "durationSeconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "durationSecondsTwoDepartures": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "simulationTickSeconds": {
+          "const": 0.25
+        },
+        "simulationSpeedOptions": {
+          "const": [
+            1,
+            2,
+            4,
+            8
+          ]
+        },
+        "defaultSimulationSpeed": {
+          "const": 1
+        },
+        "goodsOrdersPaidBeforeRun": {
+          "type": "boolean"
+        },
+        "stockConsumedOnlyWhenMatchingRequestServed": {
+          "type": "boolean"
+        },
+        "unusedStockPersistsAfterWave": {
+          "type": "boolean"
+        },
+        "noOfflineProgress": {
+          "const": true
+        }
+      }
+    },
+    "gradeThresholds": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "oneStarOnTimePercent",
+        "twoStarOnTimePercent",
+        "threeStarOnTimePercent",
+        "threeStarOptionalRequestPercent"
+      ],
+      "properties": {
+        "oneStarOnTimePercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "twoStarOnTimePercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "threeStarOnTimePercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "threeStarOptionalRequestPercent": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "goods": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "$ref": "#/$defs/good"
+      }
+    },
+    "trustUnlocks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/unlock"
+      }
+    },
+    "fixtures": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/fixture"
+      }
+    },
+    "automationPolicies": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/policy"
+      }
+    },
+    "dispatchOrders": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/dispatchOrder"
+      }
+    },
+    "offlineProgress": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "creditsPerOfflineSecond",
+        "trustPerOfflineSecond"
+      ],
+      "properties": {
+        "enabled": {
+          "const": false
+        },
+        "creditsPerOfflineSecond": {
+          "const": 0
+        },
+        "trustPerOfflineSecond": {
+          "const": 0
+        }
+      }
+    },
+    "networkOperations": {
+      "$ref": "#/$defs/networkOperations"
+    },
+    "upgradeProgression": {
+      "$ref": "#/$defs/upgradeProgression"
+    },
+    "migration": {
+      "$ref": "#/$defs/migration"
+    },
+    "gateAssignmentPolicies": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/gateAssignmentPolicy"
+      }
+    },
+    "researchNodes": {
+      "type": "array",
+      "minItems": 24,
+      "maxItems": 24,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/upgradeNode"
+      }
+    },
+    "synergies": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "$ref": "#/$defs/upgradeSynergy"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,63}$"
+    },
+    "inventory": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tea",
+        "snack",
+        "parcel"
+      ],
+      "properties": {
+        "tea": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "snack": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "parcel": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 24
+        }
+      }
+    },
+    "good": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "wholesaleCostCredits",
+        "salePriceCredits",
+        "warehouseStackLimit",
+        "unitsPerPurchase",
+        "unlockCampaignWaveIndex"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "wholesaleCostCredits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "salePriceCredits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warehouseStackLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 24
+        },
+        "unitsPerPurchase": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "unlockCampaignWaveIndex": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        }
+      }
+    },
+    "unlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "requiredTrust"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "requiredTrust": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "requiredCampaignMilestone": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "fixture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "costCredits",
+        "required",
+        "unlockTrust",
+        "effectId"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "service",
+            "concession",
+            "decoration",
+            "queue",
+            "automation",
+            "environment",
+            "boarding",
+            "network"
+          ]
+        },
+        "costCredits": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "widthCells": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "depthCells": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "serviceSecondsPerPerson": {
+          "type": "number",
+          "minimum": 0
+        },
+        "queueSlots": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "boardingCapacityPeople": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 48
+        },
+        "maximumInstancesPerTerminal": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximumInstancesPerCampaign": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "required": {
+          "type": "boolean"
+        },
+        "unlockTrust": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "requiredCampaignMilestone": {
+          "$ref": "#/$defs/id"
+        },
+        "effectId": {
+          "$ref": "#/$defs/id"
+        },
+        "effectParameters": {
+          "type": "object"
+        },
+        "policyIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "covered-walkway"
+              }
+            },
+            "required": ["id"]
+          },
+          "then": {
+            "required": ["effectId", "effectParameters"],
+            "properties": {
+              "effectId": {
+                "const": "remove_exposed_cell_delay"
+              },
+              "effectParameters": {
+                "required": ["walkTicksRemovedPerCoveredCell", "appliesTo"],
+                "properties": {
+                  "walkTicksRemovedPerCoveredCell": {
+                    "const": 1
+                  },
+                  "appliesTo": {
+                    "const": "covered_fixture_footprint_cells"
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "primaryMetric",
+        "tieBreakOrder"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "primaryMetric": {
+          "enum": [
+            "predicted_queue_wait_ticks",
+            "scheduled_departure_tick",
+            "step_free_route_compatibility"
+          ]
+        },
+        "tieBreakOrder": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "earliest_departure",
+              "projected_completion_tick",
+              "fixture_id"
+            ]
+          }
+        }
+      }
+    },
+    "dispatchOrder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "affectedPartyLimit",
+        "preservesMandatoryServiceOrder",
+        "preservesAccessibilityConstraints"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "reroute",
+            "priority_call"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "affectedPartyLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "requiresCompatibleDestination": {
+          "type": "boolean"
+        },
+        "requiresPredictedCompletionImprovement": {
+          "type": "boolean"
+        },
+        "queueEffect": {
+          "type": "string"
+        },
+        "preservesMandatoryServiceOrder": {
+          "type": "boolean"
+        },
+        "preservesAccessibilityConstraints": {
+          "type": "boolean"
+        }
+      }
+    },
+    "effectStacking": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "rule",
+        "capMetricId"
+      ],
+      "properties": {
+        "rule": {
+          "enum": [
+            "additive_capped",
+            "unique_set"
+          ]
+        },
+        "capMetricId": {
+          "$ref": "#/$defs/id"
+        }
+      }
+    },
+    "networkOperations": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "unlockCampaignMilestone",
+        "cycleDurationSeconds",
+        "departureTimesSeconds",
+        "routeReputation",
+        "contractRules",
+        "terminalOperationRules",
+        "seedRules",
+        "settlement",
+        "endgameCharter",
+        "stockRunnerTransferFixtureId",
+        "stockRunnerTransferRequiresPositivePar",
+        "stockRunnerBaseCratesPerTerminalCycle"
+      ],
+      "properties": {
+        "unlockCampaignMilestone": {
+          "$ref": "#/$defs/id"
+        },
+        "cycleDurationSeconds": {
+          "const": 180
+        },
+        "departureTimesSeconds": {
+          "const": [
+            90,
+            180
+          ]
+        },
+        "routeReputation": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "peoplePerLevel",
+            "reputationDecays",
+            "demandFormula",
+            "demandDistribution",
+            "otherResultsChangeLevel",
+            "belowClearThresholdDoesNotProgress",
+            "belowClearThresholdSource",
+            "minimumLevel",
+            "maximumLevel",
+            "qualifyingCycles",
+            "qualificationOnTimePercent",
+            "maximumContractPeople"
+          ],
+          "properties": {
+            "peoplePerLevel": {
+              "const": 2
+            },
+            "reputationDecays": {
+              "const": false
+            },
+            "demandFormula": {
+              "type": "string",
+              "minLength": 1
+            },
+            "demandDistribution": {
+              "type": "string",
+              "minLength": 1
+            },
+            "otherResultsChangeLevel": {
+              "const": false
+            },
+            "belowClearThresholdDoesNotProgress": {
+              "const": true
+            },
+            "belowClearThresholdSource": {
+              "const": "campaign.clearThresholdPercent"
+            },
+            "minimumLevel": {
+              "const": 0
+            },
+            "maximumLevel": {
+              "const": 4
+            },
+            "qualifyingCycles": {
+              "const": 3
+            },
+            "qualificationOnTimePercent": {
+              "const": 80
+            },
+            "maximumContractPeople": {
+              "const": 32
+            }
+          }
+        },
+        "contractRules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "contentOwnsBaseDemandAndPassengerMix",
+            "commonDurationRequired",
+            "noFlatOperationStipend",
+            "ids"
+          ],
+          "properties": {
+            "contentOwnsBaseDemandAndPassengerMix": {
+              "const": true
+            },
+            "commonDurationRequired": {
+              "const": true
+            },
+            "noFlatOperationStipend": {
+              "const": true
+            },
+            "ids": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "regional-connection",
+                  "market-transfer",
+                  "weather-rush"
+                ]
+              }
+            }
+          }
+        },
+        "terminalOperationRules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "focusTerminalReceivesManualOrders",
+            "automatedTerminalsUseSavedPoliciesAndAcceptNoManualOrders",
+            "standbyTerminalsOperate",
+            "onlyCommissionedTerminalsMayOperate",
+            "everyAutomatedCommissionedTerminalRunsEachCycle",
+            "allLocalResultsUseSameSimulationRules",
+            "focusTerminalUsesSavedGateAssignmentPolicy"
+          ],
+          "properties": {
+            "focusTerminalReceivesManualOrders": {
+              "type": "boolean"
+            },
+            "automatedTerminalsUseSavedPoliciesAndAcceptNoManualOrders": {
+              "type": "boolean"
+            },
+            "standbyTerminalsOperate": {
+              "type": "boolean"
+            },
+            "onlyCommissionedTerminalsMayOperate": {
+              "type": "boolean"
+            },
+            "everyAutomatedCommissionedTerminalRunsEachCycle": {
+              "type": "boolean"
+            },
+            "allLocalResultsUseSameSimulationRules": {
+              "type": "boolean"
+            },
+            "focusTerminalUsesSavedGateAssignmentPolicy": {
+              "type": "boolean"
+            }
+          }
+        },
+        "seedRules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "derivation",
+            "unresolvedRetryReusesCycleSequenceSeedAndTransactionIds",
+            "resolvedCycleAdvancesSequence",
+            "repeatTemplateAllowedWithNewCycleIds",
+            "cycleContractFocusAndTerminalStateSnapshotIsImmutableUntilResolution"
+          ],
+          "properties": {
+            "derivation": {
+              "type": "string",
+              "minLength": 1
+            },
+            "unresolvedRetryReusesCycleSequenceSeedAndTransactionIds": {
+              "type": "boolean"
+            },
+            "resolvedCycleAdvancesSequence": {
+              "type": "boolean"
+            },
+            "repeatTemplateAllowedWithNewCycleIds": {
+              "type": "boolean"
+            },
+            "cycleContractFocusAndTerminalStateSnapshotIsImmutableUntilResolution": {
+              "type": "boolean"
+            }
+          }
+        },
+        "settlement": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "fareRuleSource",
+            "salePriceSource",
+            "wholesaleCostSource",
+            "clearBonusesEnabled",
+            "trustRewards",
+            "flatCredits",
+            "failedAttemptPolicy",
+            "duplicateCommitPolicy",
+            "pausedOrClosedTimePays",
+            "offlineProgressEnabled"
+          ],
+          "properties": {
+            "fareRuleSource": {
+              "const": "campaign.creditsPerOnTimePerson"
+            },
+            "salePriceSource": {
+              "const": "goods.salePriceCredits"
+            },
+            "wholesaleCostSource": {
+              "const": "goods.wholesaleCostCredits"
+            },
+            "clearBonusesEnabled": {
+              "const": false
+            },
+            "trustRewards": {
+              "const": 0
+            },
+            "flatCredits": {
+              "const": 0
+            },
+            "failedAttemptPolicy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "duplicateCommitPolicy": {
+              "const": "no_op"
+            },
+            "pausedOrClosedTimePays": {
+              "const": false
+            },
+            "offlineProgressEnabled": {
+              "const": false
+            }
+          }
+        },
+        "endgameCharter": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "cycleCount",
+            "requiresAllCommissionedNetworkTerminals",
+            "focusTerminalRotates",
+            "usesSavedCampaignLayoutsStockUpgradesReputationAndCredits",
+            "additionalCredits",
+            "additionalTrust",
+            "results",
+            "failedCyclePolicy",
+            "contentOwnsContractSequenceAndMedalThresholds"
+          ],
+          "properties": {
+            "id": {
+              "const": "coastal-service-charter"
+            },
+            "cycleCount": {
+              "const": 5
+            },
+            "requiresAllCommissionedNetworkTerminals": {
+              "const": true
+            },
+            "focusTerminalRotates": {
+              "const": true
+            },
+            "usesSavedCampaignLayoutsStockUpgradesReputationAndCredits": {
+              "const": true
+            },
+            "additionalCredits": {
+              "const": 0
+            },
+            "additionalTrust": {
+              "const": 0
+            },
+            "results": {
+              "const": "local_medals_and_best_result_only"
+            },
+            "failedCyclePolicy": {
+              "type": "string",
+              "minLength": 1
+            },
+            "contentOwnsContractSequenceAndMedalThresholds": {
+              "const": true
+            }
+          }
+        },
+        "stockRunnerTransferFixtureId": {
+          "const": "stock-runner",
+          "description": "The installed fixture required for automatic warehouse-to-terminal pre-cycle transfer."
+        },
+        "stockRunnerTransferRequiresPositivePar": {
+          "const": true,
+          "description": "Automatic transfer is enabled only when the required fixture is installed and at least one per-good par is positive."
+        },
+        "stockRunnerBaseCratesPerTerminalCycle": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Base maximum crates transferred per eligible active Network Cycle terminal operation; this is capacity, not a transfer amount. No transfer occurs without the required fixture and positive configured par."
+        }
+      }
+    },
+    "upgradeProgression": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nodeCount",
+        "purchaseLevelCount",
+        "branchCount",
+        "branchNodeCounts",
+        "nodesWithTwoLevels",
+        "nodesWithOneLevel",
+        "branches",
+        "rules",
+        "metricCaps"
+      ],
+      "properties": {
+        "nodeCount": {
+          "const": 24
+        },
+        "purchaseLevelCount": {
+          "const": 36
+        },
+        "branchCount": {
+          "const": 4
+        },
+        "nodesWithTwoLevels": {
+          "const": 12
+        },
+        "nodesWithOneLevel": {
+          "const": 12
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 4,
+          "maxItems": 4,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/upgradeBranch"
+          }
+        },
+        "rules": {
+          "$ref": "#/$defs/upgradeRules"
+        },
+        "metricCaps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/metricCap"
+          }
+        },
+        "branchNodeCounts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "passenger-flow",
+            "commerce",
+            "automation",
+            "network"
+          ],
+          "properties": {
+            "passenger-flow": {
+              "const": 6
+            },
+            "commerce": {
+              "const": 6
+            },
+            "automation": {
+              "const": 6
+            },
+            "network": {
+              "const": 6
+            }
+          }
+        }
+      }
+    },
+    "upgradeBranch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "nodeIds"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "passenger-flow",
+            "commerce",
+            "automation",
+            "network"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "nodeIds": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    "upgradeNode": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "branchId",
+        "purchaseScope",
+        "maximumLevel",
+        "levelCostsCredits",
+        "unlock",
+        "prerequisites",
+        "levelEffects",
+        "valueKind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "branchId": {
+          "enum": [
+            "passenger-flow",
+            "commerce",
+            "automation",
+            "network"
+          ]
+        },
+        "purchaseScope": {
+          "enum": [
+            "per_terminal",
+            "campaign_global"
+          ]
+        },
+        "maximumLevel": {
+          "enum": [
+            1,
+            2
+          ]
+        },
+        "levelCostsCredits": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "type": "integer",
+            "minimum": 0
+          }
+        },
+        "unlock": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "requiredTrust",
+            "capabilityId"
+          ],
+          "properties": {
+            "requiredTrust": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 60
+            },
+            "capabilityId": {
+              "$ref": "#/$defs/id"
+            },
+            "requiredCampaignMilestone": {
+              "$ref": "#/$defs/id"
+            },
+            "gateAssignmentPolicyIds": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "uniqueItems": true
+            }
+          }
+        },
+        "prerequisites": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "nodeId",
+              "requiredLevel"
+            ],
+            "properties": {
+              "nodeId": {
+                "$ref": "#/$defs/id"
+              },
+              "requiredLevel": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            }
+          }
+        },
+        "levelEffects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 2,
+          "items": {
+            "$ref": "#/$defs/upgradeLevelEffects"
+          }
+        },
+        "valueKind": {
+          "enum": [
+            "operational",
+            "convenience_only"
+          ]
+        }
+      }
+    },
+    "upgradeLevelEffects": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "level",
+        "effects"
+      ],
+      "properties": {
+        "level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "effects": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "effectId",
+              "metricId",
+              "operation",
+              "value",
+              "unit",
+              "stacking",
+              "appliesTo"
+            ],
+            "properties": {
+              "effectId": {
+                "$ref": "#/$defs/id"
+              },
+              "metricId": {
+                "$ref": "#/$defs/id"
+              },
+              "operation": {
+                "enum": [
+                  "add",
+                  "set",
+                  "reduce"
+                ]
+              },
+              "value": {
+                "type": "integer"
+              },
+              "unit": {
+                "type": "string",
+                "minLength": 1
+              },
+              "stacking": {
+                "$ref": "#/$defs/effectStacking"
+              },
+              "appliesTo": {
+                "type": "string",
+                "minLength": 1,
+                "description": "Effect application scope. flow-coastal-cover applies its capped one-tick reduction to every weather-exposed cell; a covered-walkway fixture separately reduces only cells under its footprint."
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "metricId": {
+                      "const": "warehouseCapacityCratesAdd"
+                    }
+                  },
+                  "required": [
+                    "metricId"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "effectId": {
+                      "const": "increase_warehouse_location_cap"
+                    },
+                    "appliesTo": {
+                      "const": "shared_warehouse_location_only"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "effectId": {
+                      "const": "reduce_exposed_cell_delay"
+                    }
+                  },
+                  "required": ["effectId"]
+                },
+                "then": {
+                  "properties": {
+                    "metricId": {
+                      "const": "exposedCellDelayTicksReduction"
+                    },
+                    "operation": {
+                      "const": "add"
+                    },
+                    "value": {
+                      "const": 1
+                    },
+                    "unit": {
+                      "const": "ticks_per_cell"
+                    },
+                    "stacking": {
+                      "properties": {
+                        "rule": {
+                          "const": "additive_capped"
+                        },
+                        "capMetricId": {
+                          "const": "exposed-cell-delay"
+                        }
+                      }
+                    },
+                    "appliesTo": {
+                      "const": "all_weather_exposed_cells"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    "upgradeSynergy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "scope",
+        "requires",
+        "effect",
+        "stackingRule"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "per_terminal",
+            "campaign_global"
+          ]
+        },
+        "requires": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "nodeId",
+              "minimumLevel"
+            ],
+            "properties": {
+              "nodeId": {
+                "$ref": "#/$defs/id"
+              },
+              "minimumLevel": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 2
+              }
+            }
+          }
+        },
+        "effect": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "effectId",
+            "metricId",
+            "operation",
+            "value",
+            "unit",
+            "stacking",
+            "appliesTo"
+          ],
+          "properties": {
+            "effectId": {
+              "$ref": "#/$defs/id"
+            },
+            "metricId": {
+              "$ref": "#/$defs/id"
+            },
+            "operation": {
+              "enum": [
+                "add",
+                "set",
+                "reduce"
+              ]
+            },
+            "value": {
+              "type": "integer"
+            },
+            "unit": {
+              "type": "string",
+              "minLength": 1
+            },
+            "stacking": {
+              "$ref": "#/$defs/effectStacking"
+            },
+            "appliesTo": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Effect application scope. flow-coastal-cover applies its capped one-tick reduction to every weather-exposed cell; a covered-walkway fixture separately reduces only cells under its footprint."
+            }
+          }
+        },
+        "stackingRule": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "upgradeRules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "costCurrency",
+        "trustUnlocksAreNonSpendable",
+        "purchaseTiming",
+        "noDebt",
+        "perTerminalNodeLevelsPersistOnTheSelectedTerminal",
+        "campaignGlobalNodeLevelsPersistAcrossTerminals",
+        "effectResolution",
+        "prerequisiteResolution",
+        "respec",
+        "expectedPaybackCycleRanges",
+        "requiredFor60PercentAuthoredClear"
+      ],
+      "properties": {
+        "costCurrency": {
+          "const": "CR"
+        },
+        "trustUnlocksAreNonSpendable": {
+          "const": true
+        },
+        "purchaseTiming": {
+          "type": "string",
+          "minLength": 1
+        },
+        "noDebt": {
+          "const": true
+        },
+        "perTerminalNodeLevelsPersistOnTheSelectedTerminal": {
+          "const": true
+        },
+        "campaignGlobalNodeLevelsPersistAcrossTerminals": {
+          "const": true
+        },
+        "effectResolution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prerequisiteResolution": {
+          "type": "string",
+          "minLength": 1
+        },
+        "respec": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "enabled",
+            "salvagePercent",
+            "availableBetweenOperationsOrCyclesOnly",
+            "noDebt",
+            "cascadeToDependentLevels",
+            "refundIsAtomic",
+            "recalculateSynergiesAfterRefund",
+            "doesNotGrantTrust",
+            "refundRule"
+          ],
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "salvagePercent": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 100
+            },
+            "availableBetweenOperationsOrCyclesOnly": {
+              "type": "boolean"
+            },
+            "noDebt": {
+              "const": true
+            },
+            "cascadeToDependentLevels": {
+              "const": true
+            },
+            "refundIsAtomic": {
+              "const": true
+            },
+            "recalculateSynergiesAfterRefund": {
+              "const": true
+            },
+            "doesNotGrantTrust": {
+              "const": true
+            },
+            "refundRule": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "expectedPaybackCycleRanges": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "commonThroughputOrCommerce",
+            "majorExpansionOrNetwork"
+          ],
+          "properties": {
+            "commonThroughputOrCommerce": {
+              "$ref": "#/$defs/paybackRange"
+            },
+            "majorExpansionOrNetwork": {
+              "$ref": "#/$defs/paybackRange"
+            }
+          }
+        },
+        "paybackEvidenceStatus": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requiredFor60PercentAuthoredClear": {
+          "const": false
+        }
+      }
+    },
+    "paybackRange": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "minimum",
+        "maximum"
+      ],
+      "properties": {
+        "minimum": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maximum": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "migration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "fromDataId",
+        "toDataId",
+        "saveVersionAction",
+        "legacyMasteryClaims",
+        "legacyRepeatableModeState",
+        "unknownOrInconsistentLegacyState"
+      ],
+      "properties": {
+        "fromDataId": {
+          "const": "economy.v2"
+        },
+        "toDataId": {
+          "const": "economy.v3"
+        },
+        "saveVersionAction": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legacyMasteryClaims": {
+          "type": "string",
+          "minLength": 1
+        },
+        "legacyRepeatableModeState": {
+          "type": "string",
+          "minLength": 1
+        },
+        "unknownOrInconsistentLegacyState": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "metricCap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "metricId",
+        "maximumValue"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "metricId": {
+          "$ref": "#/$defs/id"
+        },
+        "maximumValue": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "exposed-cell-delay"
+              }
+            },
+            "required": ["id"]
+          },
+          "then": {
+            "properties": {
+              "metricId": {
+                "const": "exposedCellDelayTicksReduction"
+              },
+              "maximumValue": {
+                "const": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "gateAssignmentPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "unlockedByNodeId",
+        "requiredFixtureId",
+        "primaryMetric",
+        "tieBreakOrder"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "unlockedByNodeId": {
+          "$ref": "#/$defs/id"
+        },
+        "requiredFixtureId": {
+          "const": "dispatch-board"
+        },
+        "primaryMetric": {
+          "enum": [
+            "projected_gate_load_ratio",
+            "projected_completion_tick"
+          ]
+        },
+        "tieBreakOrder": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "enum": [
+              "earliest_departure",
+              "projected_completion_tick",
+              "gate_id"
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "balanced_gate_load"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "primaryMetric": {
+                "const": "projected_gate_load_ratio"
+              },
+              "tieBreakOrder": {
+                "const": [
+                  "earliest_departure",
+                  "gate_id"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "id": {
+                "const": "gate_earliest_departure"
+              }
+            },
+            "required": [
+              "id"
+            ]
+          },
+          "then": {
+            "properties": {
+              "primaryMetric": {
+                "const": "projected_completion_tick"
+              },
+              "tieBreakOrder": {
+                "const": [
+                  "gate_id"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

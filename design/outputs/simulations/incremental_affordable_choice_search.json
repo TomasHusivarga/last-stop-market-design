@@ -1,0 +1,5128 @@
+{
+  "boundary": "Synthetic model only; not player/runtime evidence. This is a bounded one-purchase frontier, not full multi-step or global strategy optimization.",
+  "candidateCount": 108,
+  "candidates": [
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 70,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 70,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": -25,
+        "serviceWaitTicks": 145
+      },
+      "nodeId": "flow-service-tempo",
+      "nodeName": "Service Tempo",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 70,
+        "level": 1,
+        "nodeId": "flow-service-tempo",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 105,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 175,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": -15,
+        "serviceWaitTicks": 130
+      },
+      "nodeId": "flow-service-tempo",
+      "nodeName": "Service Tempo",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "tinbell"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 105,
+        "level": 2,
+        "nodeId": "flow-service-tempo",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 135,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 145
+      },
+      "nodeId": "flow-queue-resilience",
+      "nodeName": "Queue Resilience",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "tinbell"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "flow-queue-resilience",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 230,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 145
+      },
+      "nodeId": "flow-queue-resilience",
+      "nodeName": "Queue Resilience",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "tinbell"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "tinbell"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 2,
+        "nodeId": "flow-queue-resilience",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 245,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 145
+      },
+      "nodeId": "flow-gate-throughput",
+      "nodeName": "Gate Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 6,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "tinbell"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "tinbell"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 1,
+        "nodeId": "flow-gate-throughput",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 160,
+      "eligibility": "ineligible: 258 CR available; prerequisite-inclusive cost is 405 CR",
+      "level": 2,
+      "nodeId": "flow-gate-throughput",
+      "nodeName": "Gate Throughput",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 6,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 95,
+      "eligibility": "ineligible: 258 CR available; prerequisite-inclusive cost is 340 CR",
+      "level": 1,
+      "nodeId": "flow-step-free-routing",
+      "nodeName": "Step-Free Routing",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 10,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 90,
+      "eligibility": "ineligible: 11 Trust; 14 required",
+      "level": 1,
+      "nodeId": "flow-coastal-cover",
+      "nodeName": "Coastal Cover",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 14,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 90,
+      "eligibility": "ineligible: 11 Trust; 18 required",
+      "level": 1,
+      "nodeId": "flow-queue-rail-handling",
+      "nodeName": "Queue Rail Handling",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 18,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 65,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 170
+      },
+      "nodeId": "commerce-concession-throughput",
+      "nodeName": "Concession Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "commerce-concession-throughput",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 160,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 170
+      },
+      "nodeId": "commerce-concession-throughput",
+      "nodeName": "Concession Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "tinbell"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 2,
+        "nodeId": "commerce-concession-throughput",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 60,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 125,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 170
+      },
+      "nodeId": "commerce-stock-par",
+      "nodeName": "Stock Par Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 4,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "tinbell"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 60,
+        "level": 1,
+        "nodeId": "commerce-stock-par",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 85,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 210,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 170
+      },
+      "nodeId": "commerce-stock-par",
+      "nodeName": "Stock Par Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 4,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "tinbell"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "tinbell"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 85,
+        "level": 2,
+        "nodeId": "commerce-stock-par",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 235,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 170
+      },
+      "nodeId": "commerce-warehouse-capacity",
+      "nodeName": "Warehouse Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 8,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "tinbell"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "tinbell"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 1,
+        "nodeId": "commerce-warehouse-capacity",
+        "scope": "global"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 160,
+      "eligibility": "ineligible: 258 CR available; prerequisite-inclusive cost is 395 CR",
+      "level": 2,
+      "nodeId": "commerce-warehouse-capacity",
+      "nodeName": "Warehouse Capacity",
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 8,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 95,
+      "eligibility": "ineligible: 11 Trust; 12 required",
+      "level": 1,
+      "nodeId": "commerce-parcel-pickup",
+      "nodeName": "Parcel Pickup Flow",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 12,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 75,
+      "eligibility": "ineligible: 11 Trust; 16 required",
+      "level": 1,
+      "nodeId": "commerce-bulk-ordering",
+      "nodeName": "Bulk Ordering",
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 16,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 120,
+      "eligibility": "ineligible: 11 Trust; 20 required",
+      "level": 1,
+      "nodeId": "commerce-market-lane-capacity",
+      "nodeName": "Market Lane Capacity",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 20,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 65,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 170
+      },
+      "nodeId": "automation-gate-assignment",
+      "nodeName": "Gate Assignment Autopilot",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "automation-gate-assignment",
+        "scope": "global"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 90,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 155,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 170
+      },
+      "nodeId": "automation-gate-assignment",
+      "nodeName": "Gate Assignment Autopilot",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 90,
+        "level": 2,
+        "nodeId": "automation-gate-assignment",
+        "scope": "global"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 80,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 145,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 170
+      },
+      "nodeId": "automation-remote-throughput",
+      "nodeName": "Remote Service Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 7,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 80,
+        "level": 1,
+        "nodeId": "automation-remote-throughput",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 120,
+      "eligibility": "ineligible: 258 CR available; prerequisite-inclusive cost is 265 CR",
+      "level": 2,
+      "nodeId": "automation-remote-throughput",
+      "nodeName": "Remote Service Throughput",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 7,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "TINBELL_06",
+      "checkpointCycleHorizon": 1,
+      "costCredits": 75,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 220,
+        "onTimePeople": 12,
+        "onTimePercent": 100.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 170
+      },
+      "nodeId": "automation-dispatch-capacity",
+      "nodeName": "Dispatch Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 11,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "tinbell"
+        }
+      ],
+      "stage": "early",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 75,
+        "level": 1,
+        "nodeId": "automation-dispatch-capacity",
+        "scope": "tinbell"
+      },
+      "terminalId": "tinbell",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 110,
+      "eligibility": "ineligible: 258 CR available; prerequisite-inclusive cost is 330 CR",
+      "level": 2,
+      "nodeId": "automation-dispatch-capacity",
+      "nodeName": "Dispatch Capacity",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 11,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 105,
+      "eligibility": "ineligible: 11 Trust; 15 required",
+      "level": 1,
+      "nodeId": "automation-stock-transfer",
+      "nodeName": "Automated Stock Transfer",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 15,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 85,
+      "eligibility": "ineligible: 11 Trust; 20 required",
+      "level": 1,
+      "nodeId": "automation-policy-preset",
+      "nodeName": "Saved Policy Presets",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 20,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 65,
+      "eligibility": "ineligible: 11 Trust; 24 required",
+      "level": 1,
+      "nodeId": "automation-bottleneck-report",
+      "nodeName": "Bottleneck Report",
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 24,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 320,
+      "eligibility": "ineligible: 11 Trust; 12 required",
+      "level": 1,
+      "nodeId": "east-wing-expansion",
+      "nodeName": "East Wing Expansion",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": "TINBELL_06_CLEARED",
+      "requiredTrust": 12,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 800,
+      "eligibility": "ineligible: 11 Trust; 24 required",
+      "level": 1,
+      "nodeId": "second-east-wing-expansion",
+      "nodeName": "Second East Wing Expansion",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": "TINBELL_06_CLEARED",
+      "requiredTrust": 24,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 75,
+      "eligibility": "ineligible: 11 Trust; 12 required",
+      "level": 1,
+      "nodeId": "network-reputation-hold",
+      "nodeName": "Reputation Hold",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 12,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 110,
+      "eligibility": "ineligible: 11 Trust; 12 required",
+      "level": 2,
+      "nodeId": "network-reputation-hold",
+      "nodeName": "Reputation Hold",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 12,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 70,
+      "eligibility": "ineligible: 11 Trust; 18 required",
+      "level": 1,
+      "nodeId": "network-demand-forecast",
+      "nodeName": "Demand Forecast Horizon",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 18,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 105,
+      "eligibility": "ineligible: 11 Trust; 18 required",
+      "level": 2,
+      "nodeId": "network-demand-forecast",
+      "nodeName": "Demand Forecast Horizon",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 18,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 95,
+      "eligibility": "ineligible: 11 Trust; 24 required",
+      "level": 1,
+      "nodeId": "network-shared-stock-planning",
+      "nodeName": "Shared Stock Planning",
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 24,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 140,
+      "eligibility": "ineligible: 11 Trust; 24 required",
+      "level": 2,
+      "nodeId": "network-shared-stock-planning",
+      "nodeName": "Shared Stock Planning",
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 24,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "TINBELL_06",
+      "costCredits": 155,
+      "eligibility": "ineligible: 11 Trust; 30 required",
+      "level": 1,
+      "nodeId": "network-charter-readiness",
+      "nodeName": "Charter Readiness",
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 30,
+      "stage": "early",
+      "status": "ineligible",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 70,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 70,
+        "onTimePeople": 143,
+        "onTimePercent": 85.12,
+        "operatingMarginDeltaCredits": 4,
+        "serviceWaitDeltaTicks": -181,
+        "serviceWaitTicks": 4377
+      },
+      "nodeId": "flow-service-tempo",
+      "nodeName": "Service Tempo",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 70,
+        "level": 1,
+        "nodeId": "flow-service-tempo",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 105,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 175,
+        "onTimePeople": 145,
+        "onTimePercent": 86.31,
+        "operatingMarginDeltaCredits": 4,
+        "serviceWaitDeltaTicks": -52,
+        "serviceWaitTicks": 4325
+      },
+      "nodeId": "flow-service-tempo",
+      "nodeName": "Service Tempo",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 105,
+        "level": 2,
+        "nodeId": "flow-service-tempo",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 135,
+        "onTimePeople": 143,
+        "onTimePercent": 85.12,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 139,
+        "serviceWaitTicks": 4516
+      },
+      "nodeId": "flow-queue-resilience",
+      "nodeName": "Queue Resilience",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "flow-queue-resilience",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 230,
+        "onTimePeople": 143,
+        "onTimePercent": 85.12,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4516
+      },
+      "nodeId": "flow-queue-resilience",
+      "nodeName": "Queue Resilience",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 2,
+        "nodeId": "flow-queue-resilience",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 245,
+        "onTimePeople": 143,
+        "onTimePercent": 85.12,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4516
+      },
+      "nodeId": "flow-gate-throughput",
+      "nodeName": "Gate Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 6,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 1,
+        "nodeId": "flow-gate-throughput",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 160,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 405,
+        "onTimePeople": 143,
+        "onTimePercent": 85.12,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4516
+      },
+      "nodeId": "flow-gate-throughput",
+      "nodeName": "Gate Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 6,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 160,
+        "level": 2,
+        "nodeId": "flow-gate-throughput",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 340,
+        "onTimePeople": 145,
+        "onTimePercent": 86.31,
+        "operatingMarginDeltaCredits": 4,
+        "serviceWaitDeltaTicks": -28,
+        "serviceWaitTicks": 4488
+      },
+      "nodeId": "flow-step-free-routing",
+      "nodeName": "Step-Free Routing",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 10,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 1,
+        "nodeId": "flow-step-free-routing",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 90,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 430,
+        "onTimePeople": 145,
+        "onTimePercent": 86.31,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4488
+      },
+      "nodeId": "flow-coastal-cover",
+      "nodeName": "Coastal Cover",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 14,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "flow-step-free-routing",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 90,
+        "level": 1,
+        "nodeId": "flow-coastal-cover",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 90,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 520,
+        "onTimePeople": 145,
+        "onTimePercent": 86.31,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4488
+      },
+      "nodeId": "flow-queue-rail-handling",
+      "nodeName": "Queue Rail Handling",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 18,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "flow-step-free-routing",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 90,
+          "level": 1,
+          "nodeId": "flow-coastal-cover",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 90,
+        "level": 1,
+        "nodeId": "flow-queue-rail-handling",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 65,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "commerce-concession-throughput",
+      "nodeName": "Concession Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "commerce-concession-throughput",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 160,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "commerce-concession-throughput",
+      "nodeName": "Concession Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 2,
+        "nodeId": "commerce-concession-throughput",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 60,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 125,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "commerce-stock-par",
+      "nodeName": "Stock Par Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 4,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 60,
+        "level": 1,
+        "nodeId": "commerce-stock-par",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 85,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 210,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "commerce-stock-par",
+      "nodeName": "Stock Par Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 4,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 85,
+        "level": 2,
+        "nodeId": "commerce-stock-par",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 235,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "commerce-warehouse-capacity",
+      "nodeName": "Warehouse Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 8,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 1,
+        "nodeId": "commerce-warehouse-capacity",
+        "scope": "global"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 160,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 395,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "commerce-warehouse-capacity",
+      "nodeName": "Warehouse Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 8,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "scope": "global"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 160,
+        "level": 2,
+        "nodeId": "commerce-warehouse-capacity",
+        "scope": "global"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 330,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "commerce-parcel-pickup",
+      "nodeName": "Parcel Pickup Flow",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 12,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "scope": "global"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 1,
+        "nodeId": "commerce-parcel-pickup",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 75,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 405,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "commerce-bulk-ordering",
+      "nodeName": "Bulk Ordering",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 16,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "scope": "global"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "commerce-parcel-pickup",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 75,
+        "level": 1,
+        "nodeId": "commerce-bulk-ordering",
+        "scope": "global"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 120,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 525,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "commerce-market-lane-capacity",
+      "nodeName": "Market Lane Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 20,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "scope": "global"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "commerce-parcel-pickup",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "commerce-bulk-ordering",
+          "scope": "global"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 120,
+        "level": 1,
+        "nodeId": "commerce-market-lane-capacity",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 65,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "automation-gate-assignment",
+      "nodeName": "Gate Assignment Autopilot",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "automation-gate-assignment",
+        "scope": "global"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 90,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 155,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "automation-gate-assignment",
+      "nodeName": "Gate Assignment Autopilot",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 90,
+        "level": 2,
+        "nodeId": "automation-gate-assignment",
+        "scope": "global"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 80,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 145,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": -90,
+        "serviceWaitTicks": 4468
+      },
+      "nodeId": "automation-remote-throughput",
+      "nodeName": "Remote Service Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 7,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 80,
+        "level": 1,
+        "nodeId": "automation-remote-throughput",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 120,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 265,
+        "onTimePeople": 143,
+        "onTimePercent": 85.12,
+        "operatingMarginDeltaCredits": 4,
+        "serviceWaitDeltaTicks": -85,
+        "serviceWaitTicks": 4383
+      },
+      "nodeId": "automation-remote-throughput",
+      "nodeName": "Remote Service Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 7,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 120,
+        "level": 2,
+        "nodeId": "automation-remote-throughput",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 75,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 220,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4468
+      },
+      "nodeId": "automation-dispatch-capacity",
+      "nodeName": "Dispatch Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 11,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 75,
+        "level": 1,
+        "nodeId": "automation-dispatch-capacity",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 330,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4468
+      },
+      "nodeId": "automation-dispatch-capacity",
+      "nodeName": "Dispatch Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 11,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 2,
+        "nodeId": "automation-dispatch-capacity",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 105,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 325,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4468
+      },
+      "nodeId": "automation-stock-transfer",
+      "nodeName": "Automated Stock Transfer",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 15,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 105,
+        "level": 1,
+        "nodeId": "automation-stock-transfer",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 85,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 410,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4468
+      },
+      "nodeId": "automation-policy-preset",
+      "nodeName": "Saved Policy Presets",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 20,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 105,
+          "level": 1,
+          "nodeId": "automation-stock-transfer",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 85,
+        "level": 1,
+        "nodeId": "automation-policy-preset",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 475,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4468
+      },
+      "nodeId": "automation-bottleneck-report",
+      "nodeName": "Bottleneck Report",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 24,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 105,
+          "level": 1,
+          "nodeId": "automation-stock-transfer",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 85,
+          "level": 1,
+          "nodeId": "automation-policy-preset",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "automation-bottleneck-report",
+        "scope": "global"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 320,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 320,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "east-wing-expansion",
+      "nodeName": "East Wing Expansion",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": true,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": "TINBELL_06_CLEARED",
+      "requiredTrust": 12,
+      "sharedPrerequisitePurchases": [],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 320,
+        "level": 1,
+        "nodeId": "east-wing-expansion",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "GULL_06",
+      "costCredits": 800,
+      "eligibility": "ineligible: 684 CR available; prerequisite-inclusive cost is 1120 CR",
+      "level": 1,
+      "nodeId": "second-east-wing-expansion",
+      "nodeName": "Second East Wing Expansion",
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": "TINBELL_06_CLEARED",
+      "requiredTrust": 24,
+      "stage": "mid",
+      "status": "ineligible",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 75,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 75,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "network-reputation-hold",
+      "nodeName": "Reputation Hold",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 12,
+      "sharedPrerequisitePurchases": [],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 75,
+        "level": 1,
+        "nodeId": "network-reputation-hold",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 185,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "network-reputation-hold",
+      "nodeName": "Reputation Hold",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 12,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 2,
+        "nodeId": "network-reputation-hold",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 70,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 145,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "network-demand-forecast",
+      "nodeName": "Demand Forecast Horizon",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 18,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 70,
+        "level": 1,
+        "nodeId": "network-demand-forecast",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 105,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 250,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "network-demand-forecast",
+      "nodeName": "Demand Forecast Horizon",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 18,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "network-demand-forecast",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 105,
+        "level": 2,
+        "nodeId": "network-demand-forecast",
+        "scope": "gull-market"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 240,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "network-shared-stock-planning",
+      "nodeName": "Shared Stock Planning",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 24,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "network-demand-forecast",
+          "scope": "gull-market"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 1,
+        "nodeId": "network-shared-stock-planning",
+        "scope": "global"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "GULL_06",
+      "checkpointCycleHorizon": 3,
+      "costCredits": 140,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 380,
+        "onTimePeople": 141,
+        "onTimePercent": 83.93,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 4558
+      },
+      "nodeId": "network-shared-stock-planning",
+      "nodeName": "Shared Stock Planning",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 24,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "network-demand-forecast",
+          "scope": "gull-market"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "network-shared-stock-planning",
+          "scope": "global"
+        }
+      ],
+      "stage": "mid",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 140,
+        "level": 2,
+        "nodeId": "network-shared-stock-planning",
+        "scope": "global"
+      },
+      "terminalId": "gull-market",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "GULL_06",
+      "costCredits": 155,
+      "eligibility": "ineligible: 27 Trust; 30 required",
+      "level": 1,
+      "nodeId": "network-charter-readiness",
+      "nodeName": "Charter Readiness",
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 30,
+      "stage": "mid",
+      "status": "ineligible",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 70,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 70,
+        "onTimePeople": 391,
+        "onTimePercent": 86.89,
+        "operatingMarginDeltaCredits": 8,
+        "serviceWaitDeltaTicks": -261,
+        "serviceWaitTicks": 11103
+      },
+      "nodeId": "flow-service-tempo",
+      "nodeName": "Service Tempo",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 70,
+        "level": 1,
+        "nodeId": "flow-service-tempo",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 105,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 175,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": -117,
+        "serviceWaitTicks": 10959
+      },
+      "nodeId": "flow-service-tempo",
+      "nodeName": "Service Tempo",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 105,
+        "level": 2,
+        "nodeId": "flow-service-tempo",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 135,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 139,
+        "serviceWaitTicks": 11215
+      },
+      "nodeId": "flow-queue-resilience",
+      "nodeName": "Queue Resilience",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "flow-queue-resilience",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 230,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11215
+      },
+      "nodeId": "flow-queue-resilience",
+      "nodeName": "Queue Resilience",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 2,
+        "nodeId": "flow-queue-resilience",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 245,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11215
+      },
+      "nodeId": "flow-gate-throughput",
+      "nodeName": "Gate Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 6,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 1,
+        "nodeId": "flow-gate-throughput",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 160,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 405,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11215
+      },
+      "nodeId": "flow-gate-throughput",
+      "nodeName": "Gate Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 6,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 160,
+        "level": 2,
+        "nodeId": "flow-gate-throughput",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 340,
+        "onTimePeople": 394,
+        "onTimePercent": 87.17,
+        "operatingMarginDeltaCredits": 2,
+        "serviceWaitDeltaTicks": -20,
+        "serviceWaitTicks": 11195
+      },
+      "nodeId": "flow-step-free-routing",
+      "nodeName": "Step-Free Routing",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 10,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 1,
+        "nodeId": "flow-step-free-routing",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 90,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 430,
+        "onTimePeople": 394,
+        "onTimePercent": 87.17,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11195
+      },
+      "nodeId": "flow-coastal-cover",
+      "nodeName": "Coastal Cover",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 14,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "flow-step-free-routing",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 90,
+        "level": 1,
+        "nodeId": "flow-coastal-cover",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "passenger-flow",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 90,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 520,
+        "onTimePeople": 394,
+        "onTimePercent": 87.17,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11195
+      },
+      "nodeId": "flow-queue-rail-handling",
+      "nodeName": "Queue Rail Handling",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 18,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "flow-step-free-routing",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 90,
+          "level": 1,
+          "nodeId": "flow-coastal-cover",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 90,
+        "level": 1,
+        "nodeId": "flow-queue-rail-handling",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 65,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "commerce-concession-throughput",
+      "nodeName": "Concession Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "commerce-concession-throughput",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 160,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "commerce-concession-throughput",
+      "nodeName": "Concession Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 0,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 2,
+        "nodeId": "commerce-concession-throughput",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 60,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 125,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "commerce-stock-par",
+      "nodeName": "Stock Par Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 4,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 60,
+        "level": 1,
+        "nodeId": "commerce-stock-par",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 85,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 210,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "commerce-stock-par",
+      "nodeName": "Stock Par Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 4,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 85,
+        "level": 2,
+        "nodeId": "commerce-stock-par",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 235,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "commerce-warehouse-capacity",
+      "nodeName": "Warehouse Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 8,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 1,
+        "nodeId": "commerce-warehouse-capacity",
+        "scope": "global"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 160,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 395,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "commerce-warehouse-capacity",
+      "nodeName": "Warehouse Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 8,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "scope": "global"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 160,
+        "level": 2,
+        "nodeId": "commerce-warehouse-capacity",
+        "scope": "global"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 330,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "commerce-parcel-pickup",
+      "nodeName": "Parcel Pickup Flow",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 12,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "scope": "global"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 1,
+        "nodeId": "commerce-parcel-pickup",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 75,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 405,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "commerce-bulk-ordering",
+      "nodeName": "Bulk Ordering",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 16,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "scope": "global"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "commerce-parcel-pickup",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 75,
+        "level": 1,
+        "nodeId": "commerce-bulk-ordering",
+        "scope": "global"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "commerce",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 120,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 525,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "commerce-market-lane-capacity",
+      "nodeName": "Market Lane Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 20,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 60,
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 110,
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "scope": "global"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "commerce-parcel-pickup",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "commerce-bulk-ordering",
+          "scope": "global"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 120,
+        "level": 1,
+        "nodeId": "commerce-market-lane-capacity",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 65,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "automation-gate-assignment",
+      "nodeName": "Gate Assignment Autopilot",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "automation-gate-assignment",
+        "scope": "global"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 90,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 155,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "automation-gate-assignment",
+      "nodeName": "Gate Assignment Autopilot",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 3,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 90,
+        "level": 2,
+        "nodeId": "automation-gate-assignment",
+        "scope": "global"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 80,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 145,
+        "onTimePeople": 391,
+        "onTimePercent": 86.89,
+        "operatingMarginDeltaCredits": 8,
+        "serviceWaitDeltaTicks": -191,
+        "serviceWaitTicks": 11173
+      },
+      "nodeId": "automation-remote-throughput",
+      "nodeName": "Remote Service Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 7,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 80,
+        "level": 1,
+        "nodeId": "automation-remote-throughput",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 120,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 265,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": -62,
+        "serviceWaitTicks": 11084
+      },
+      "nodeId": "automation-remote-throughput",
+      "nodeName": "Remote Service Throughput",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 7,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 120,
+        "level": 2,
+        "nodeId": "automation-remote-throughput",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 75,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 220,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11146
+      },
+      "nodeId": "automation-dispatch-capacity",
+      "nodeName": "Dispatch Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 11,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 75,
+        "level": 1,
+        "nodeId": "automation-dispatch-capacity",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 330,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11146
+      },
+      "nodeId": "automation-dispatch-capacity",
+      "nodeName": "Dispatch Capacity",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 11,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 2,
+        "nodeId": "automation-dispatch-capacity",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 105,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 325,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11146
+      },
+      "nodeId": "automation-stock-transfer",
+      "nodeName": "Automated Stock Transfer",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 15,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 105,
+        "level": 1,
+        "nodeId": "automation-stock-transfer",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 85,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 410,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11146
+      },
+      "nodeId": "automation-policy-preset",
+      "nodeName": "Saved Policy Presets",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 20,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 105,
+          "level": 1,
+          "nodeId": "automation-stock-transfer",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 85,
+        "level": 1,
+        "nodeId": "automation-policy-preset",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "automation",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 65,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 475,
+        "onTimePeople": 393,
+        "onTimePercent": 86.95,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11146
+      },
+      "nodeId": "automation-bottleneck-report",
+      "nodeName": "Bottleneck Report",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 24,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 65,
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scope": "global"
+        },
+        {
+          "costCredits": 80,
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 105,
+          "level": 1,
+          "nodeId": "automation-stock-transfer",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 85,
+          "level": 1,
+          "nodeId": "automation-policy-preset",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 65,
+        "level": 1,
+        "nodeId": "automation-bottleneck-report",
+        "scope": "global"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 320,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 320,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "east-wing-expansion",
+      "nodeName": "East Wing Expansion",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": true,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": "TINBELL_06_CLEARED",
+      "requiredTrust": 12,
+      "sharedPrerequisitePurchases": [],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 320,
+        "level": 1,
+        "nodeId": "east-wing-expansion",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 800,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 1120,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "second-east-wing-expansion",
+      "nodeName": "Second East Wing Expansion",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": true,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": "TINBELL_06_CLEARED",
+      "requiredTrust": 24,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 320,
+          "level": 1,
+          "nodeId": "east-wing-expansion",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 800,
+        "level": 1,
+        "nodeId": "second-east-wing-expansion",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 75,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 75,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "network-reputation-hold",
+      "nodeName": "Reputation Hold",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 12,
+      "sharedPrerequisitePurchases": [],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 75,
+        "level": 1,
+        "nodeId": "network-reputation-hold",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 110,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 185,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "network-reputation-hold",
+      "nodeName": "Reputation Hold",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 12,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 110,
+        "level": 2,
+        "nodeId": "network-reputation-hold",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 70,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 145,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "network-demand-forecast",
+      "nodeName": "Demand Forecast Horizon",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 18,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 70,
+        "level": 1,
+        "nodeId": "network-demand-forecast",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 105,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 250,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "network-demand-forecast",
+      "nodeName": "Demand Forecast Horizon",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "per_terminal",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 18,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "network-demand-forecast",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 105,
+        "level": 2,
+        "nodeId": "network-demand-forecast",
+        "scope": "lantern-harbor"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "convenience_only"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 95,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 240,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "network-shared-stock-planning",
+      "nodeName": "Shared Stock Planning",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 24,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "network-demand-forecast",
+          "scope": "lantern-harbor"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 95,
+        "level": 1,
+        "nodeId": "network-shared-stock-planning",
+        "scope": "global"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 140,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 2,
+      "metrics": {
+        "capexCredits": 380,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "network-shared-stock-planning",
+      "nodeName": "Shared Stock Planning",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 24,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "network-demand-forecast",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "network-shared-stock-planning",
+          "scope": "global"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 140,
+        "level": 2,
+        "nodeId": "network-shared-stock-planning",
+        "scope": "global"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "operational"
+    },
+    {
+      "branchId": "network",
+      "checkpoint": "LANTERN_06",
+      "checkpointCycleHorizon": 5,
+      "costCredits": 155,
+      "eligibility": "eligible: target and prerequisites are legal, unowned, and affordable",
+      "level": 1,
+      "metrics": {
+        "capexCredits": 395,
+        "onTimePeople": 387,
+        "onTimePercent": 86.0,
+        "operatingMarginDeltaCredits": 0,
+        "serviceWaitDeltaTicks": 0,
+        "serviceWaitTicks": 11364
+      },
+      "nodeId": "network-charter-readiness",
+      "nodeName": "Charter Readiness",
+      "pairing": {
+        "checkpointStateMatchedExceptTargetCostAndLevel": true,
+        "fixedDemandScheduleUsed": true,
+        "layoutChangeAllowedForExpansion": false,
+        "sameCampaignSeed": true,
+        "sameCycleSequence": true,
+        "sameCycleSequenceAndContractAndSeedAndCohort": true,
+        "sameInventory": true,
+        "samePolicy": "minimal",
+        "sameSavedLayouts": true
+      },
+      "purchaseScope": "campaign_global",
+      "requiredCampaignMilestone": null,
+      "requiredTrust": 30,
+      "sharedPrerequisitePurchases": [
+        {
+          "costCredits": 75,
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 70,
+          "level": 1,
+          "nodeId": "network-demand-forecast",
+          "scope": "lantern-harbor"
+        },
+        {
+          "costCredits": 95,
+          "level": 1,
+          "nodeId": "network-shared-stock-planning",
+          "scope": "global"
+        }
+      ],
+      "stage": "late",
+      "status": "measured",
+      "targetPurchase": {
+        "costCredits": 155,
+        "level": 1,
+        "nodeId": "network-charter-readiness",
+        "scope": "global"
+      },
+      "terminalId": "lantern-harbor",
+      "valueKind": "convenience_only"
+    }
+  ],
+  "checkpointDataHash": "57f170719822abbb74c9048204fa5bae83da44589995a3e3724cae45bfa82f84",
+  "checkpointOrder": [
+    "TINBELL_06",
+    "GULL_06",
+    "LANTERN_06"
+  ],
+  "classification": "synthetic_design_model_only",
+  "comparison": "For each checkpoint, use the same synthetic checkpoint, campaign/cycle seeds, layout, minimal policy, and baseline demand schedule for treatment; require the harness cohort identity checks.",
+  "eligibleUnmeasuredCount": 0,
+  "frontier": [
+    {
+      "checkpoint": "TINBELL_06",
+      "level": 1,
+      "nodeId": "flow-service-tempo"
+    },
+    {
+      "checkpoint": "TINBELL_06",
+      "level": 2,
+      "nodeId": "flow-service-tempo"
+    },
+    {
+      "checkpoint": "TINBELL_06",
+      "level": 1,
+      "nodeId": "commerce-concession-throughput"
+    },
+    {
+      "checkpoint": "TINBELL_06",
+      "level": 1,
+      "nodeId": "automation-gate-assignment"
+    },
+    {
+      "checkpoint": "GULL_06",
+      "level": 1,
+      "nodeId": "flow-service-tempo"
+    },
+    {
+      "checkpoint": "GULL_06",
+      "level": 2,
+      "nodeId": "flow-service-tempo"
+    },
+    {
+      "checkpoint": "GULL_06",
+      "level": 1,
+      "nodeId": "commerce-concession-throughput"
+    },
+    {
+      "checkpoint": "GULL_06",
+      "level": 1,
+      "nodeId": "automation-gate-assignment"
+    },
+    {
+      "checkpoint": "LANTERN_06",
+      "level": 1,
+      "nodeId": "flow-service-tempo"
+    },
+    {
+      "checkpoint": "LANTERN_06",
+      "level": 2,
+      "nodeId": "flow-service-tempo"
+    },
+    {
+      "checkpoint": "LANTERN_06",
+      "level": 1,
+      "nodeId": "flow-queue-resilience"
+    },
+    {
+      "checkpoint": "LANTERN_06",
+      "level": 1,
+      "nodeId": "flow-step-free-routing"
+    },
+    {
+      "checkpoint": "LANTERN_06",
+      "level": 1,
+      "nodeId": "commerce-concession-throughput"
+    },
+    {
+      "checkpoint": "LANTERN_06",
+      "level": 1,
+      "nodeId": "automation-gate-assignment"
+    }
+  ],
+  "frontierCriteria": "Within each checkpoint only: maximize on-time people and percent, maximize operating-margin delta, minimize service wait ticks and prerequisite-inclusive capex; candidate is dominated only when another is no worse on every criterion and strictly better on at least one.",
+  "inputHashes": {
+    "content_database.json": "8700be19d13a31c44d0bc259b201bb83bc1e5f3fa3a71131162437334a335263",
+    "economy.json": "0082f8a3deba7458acbafcebc3b2afc55320ddbf451549a45ef9d18de2971b22"
+  },
+  "measuredCount": 84,
+  "policy": "minimal",
+  "sourceHashes": {
+    "incremental_affordable_choice_search.py": "53f0a6226296a460dbe0c611486dea31eaaae51bcca82a2b2fd052981732e5f3",
+    "incremental_campaign_checkpoint_adapter.py": "9b46ae11c60db28143d33d69392fa2f8c605797e12bcc7d5b1a470442ed845bc",
+    "incremental_network_simulator.py": "b19bb62809432a96ff434f91b9f0c724e7de9d51c7dee744f938eb343a101c61",
+    "incremental_upgrade_level_counterfactuals.py": "349863bed2fa52d35ce40a043c00009287762e32cb6f4da55fe89694ef2cf389"
+  },
+  "status": "completed"
+}

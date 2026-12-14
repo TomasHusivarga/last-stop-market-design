@@ -1,0 +1,1016 @@
+{
+  "modelStatus": "deterministic_design_reference_only",
+  "claimScope": "Earliest positive operation in the explicitly synthetic no-purchase checkpoint scenario; not a player-global first-profit claim.",
+  "milestone": {
+    "id": "first_profitable_recurring_operation",
+    "earliestAuthoredUnlock": "TINBELL_06_CLEARED",
+    "earliestOperationTiming": "Immediately after the Tinbell act clears; the Slate Steps act is not a Network Operations unlock gate.",
+    "firstCycleSequence": 1,
+    "firstCycleMarginCredits": 24,
+    "firstCyclePositive": true
+  },
+  "checkpoint": {
+    "classification": "synthetic_design_checkpoint",
+    "milestoneWaveId": "TINBELL_06",
+    "balanceSource": "fresh simulate_campaign_with_retry_assistance result; final successful attempt settlement",
+    "campaignScenario": "fixed_starting_layout_no_purchases_default_retry_assistance_and_base_dispatch",
+    "completedShiftIds": [
+      "TINBELL_01",
+      "TINBELL_02",
+      "TINBELL_03",
+      "TINBELL_04",
+      "TINBELL_05",
+      "TINBELL_06"
+    ],
+    "campaignMilestones": [
+      "TINBELL_01_CLEARED",
+      "TINBELL_02_CLEARED",
+      "TINBELL_03_CLEARED",
+      "TINBELL_04_CLEARED",
+      "TINBELL_05_CLEARED",
+      "TINBELL_06_CLEARED"
+    ],
+    "credits": 258,
+    "trust": 11,
+    "commissionedTerminals": [
+      {
+        "terminalId": "tinbell",
+        "mode": "active",
+        "reputation": 0,
+        "reputationProgressCycles": 0,
+        "layoutId": "layout-tinbell-12x8",
+        "fixtures": [
+          {
+            "fixtureId": "ticket-desk",
+            "instanceId": "ticket-desk",
+            "cell": {
+              "x": 2,
+              "y": 1
+            },
+            "orientation": 0
+          },
+          {
+            "fixtureId": "tea-counter",
+            "instanceId": "tea-counter",
+            "cell": {
+              "x": 2,
+              "y": 2
+            },
+            "orientation": 0
+          },
+          {
+            "fixtureId": "snack-stall",
+            "instanceId": "snack-stall",
+            "cell": {
+              "x": 8,
+              "y": 2
+            },
+            "orientation": 0
+          },
+          {
+            "fixtureId": "information-post",
+            "instanceId": "information-post",
+            "cell": {
+              "x": 8,
+              "y": 1
+            },
+            "orientation": 0
+          },
+          {
+            "fixtureId": "waiting-bench",
+            "instanceId": "waiting-bench-west",
+            "cell": {
+              "x": 2,
+              "y": 5
+            },
+            "orientation": 0
+          },
+          {
+            "fixtureId": "waiting-bench",
+            "instanceId": "waiting-bench-east",
+            "cell": {
+              "x": 8,
+              "y": 5
+            },
+            "orientation": 0
+          }
+        ],
+        "upgradeLevels": {},
+        "automationPolicies": {},
+        "parLevels": [],
+        "inventory": {},
+        "expansionIds": []
+      }
+    ],
+    "warehouse": {
+      "parcel": 0,
+      "snack": 2,
+      "tea": 4
+    },
+    "otherTerminalsCommissioned": [
+      "slate-steps",
+      "gull-market",
+      "driftwood-quay",
+      "lantern-harbor"
+    ]
+  },
+  "scenario": {
+    "strategy": "minimal",
+    "contractId": "regional-connection",
+    "cyclesSimulated": 20,
+    "focusPolicy": "Focus the sole commissioned Tinbell terminal for each operation; the 20-cycle follow-through repeats this focus schedule in memory.",
+    "demandPolicy": "Use the network simulator seeded demand generation, allowing authored reputation growth to change later party mix and volume.",
+    "purchases": "No research or fixture purchases; capital cost is zero and excluded from operating margin.",
+    "inventoryOrders": "None under the minimal strategy; excluded from operating margin.",
+    "cycleOneMatchedToAuthoredSchedule": true,
+    "cycleHorizonInterpretation": "Twenty repeated operations are a bounded sensitivity horizon, not the authored five-cycle Charter or a mission duration."
+  },
+  "operatingMarginDefinition": "fareCredits + saleCredits - consumedStockWholesaleCredits; excludes fixture/research capital spending and inventory-order cash flow.",
+  "firstPositiveCycleInScenario": 1,
+  "cumulativeOperatingMarginCredits": 610,
+  "endingCredits": 868,
+  "cycles": [
+    {
+      "sequence": 1,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 3444636014,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 12,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 4
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 12,
+      "missedParties": 0,
+      "serviceWaitTicks": 170,
+      "fareCredits": 24,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 24,
+      "cumulativeOperatingMarginCredits": 24,
+      "creditsBefore": 258,
+      "creditsAfter": 282
+    },
+    {
+      "sequence": 2,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 149509534,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 12,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 4
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 12,
+      "missedParties": 0,
+      "serviceWaitTicks": 192,
+      "fareCredits": 24,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 24,
+      "cumulativeOperatingMarginCredits": 48,
+      "creditsBefore": 282,
+      "creditsAfter": 306
+    },
+    {
+      "sequence": 3,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 3317657644,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 12,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 4
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 12,
+      "missedParties": 0,
+      "serviceWaitTicks": 94,
+      "fareCredits": 24,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 24,
+      "cumulativeOperatingMarginCredits": 72,
+      "creditsBefore": 306,
+      "creditsAfter": 330
+    },
+    {
+      "sequence": 4,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 2076354508,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 14,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 6
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 14,
+      "missedParties": 0,
+      "serviceWaitTicks": 110,
+      "fareCredits": 28,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 28,
+      "cumulativeOperatingMarginCredits": 100,
+      "creditsBefore": 330,
+      "creditsAfter": 358
+    },
+    {
+      "sequence": 5,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 454835557,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 14,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 6
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 13,
+      "missedParties": 1,
+      "serviceWaitTicks": 328,
+      "fareCredits": 26,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 26,
+      "cumulativeOperatingMarginCredits": 126,
+      "creditsBefore": 358,
+      "creditsAfter": 384
+    },
+    {
+      "sequence": 6,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 1712499281,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 14,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 6
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 13,
+      "missedParties": 1,
+      "serviceWaitTicks": 184,
+      "fareCredits": 26,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 26,
+      "cumulativeOperatingMarginCredits": 152,
+      "creditsBefore": 384,
+      "creditsAfter": 410
+    },
+    {
+      "sequence": 7,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 514625016,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 16,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 8
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 14,
+      "missedParties": 2,
+      "serviceWaitTicks": 452,
+      "fareCredits": 28,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 28,
+      "cumulativeOperatingMarginCredits": 180,
+      "creditsBefore": 410,
+      "creditsAfter": 438
+    },
+    {
+      "sequence": 8,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 985716372,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 16,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 8
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 16,
+      "missedParties": 0,
+      "serviceWaitTicks": 372,
+      "fareCredits": 32,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 32,
+      "cumulativeOperatingMarginCredits": 212,
+      "creditsBefore": 438,
+      "creditsAfter": 470
+    },
+    {
+      "sequence": 9,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 3728136264,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 16,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 8
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 15,
+      "missedParties": 1,
+      "serviceWaitTicks": 326,
+      "fareCredits": 30,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 30,
+      "cumulativeOperatingMarginCredits": 242,
+      "creditsBefore": 470,
+      "creditsAfter": 500
+    },
+    {
+      "sequence": 10,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 2215229033,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 18,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 10
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 14,
+      "missedParties": 4,
+      "serviceWaitTicks": 776,
+      "fareCredits": 28,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 28,
+      "cumulativeOperatingMarginCredits": 270,
+      "creditsBefore": 500,
+      "creditsAfter": 528
+    },
+    {
+      "sequence": 11,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 1155355674,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 18,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 10
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 14,
+      "missedParties": 4,
+      "serviceWaitTicks": 744,
+      "fareCredits": 28,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 28,
+      "cumulativeOperatingMarginCredits": 298,
+      "creditsBefore": 528,
+      "creditsAfter": 556
+    },
+    {
+      "sequence": 12,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 1183190283,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 18,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 10
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 18,
+      "missedParties": 0,
+      "serviceWaitTicks": 428,
+      "fareCredits": 36,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 36,
+      "cumulativeOperatingMarginCredits": 334,
+      "creditsBefore": 556,
+      "creditsAfter": 592
+    },
+    {
+      "sequence": 13,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 984490938,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 18,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 10
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 16,
+      "missedParties": 2,
+      "serviceWaitTicks": 636,
+      "fareCredits": 32,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 32,
+      "cumulativeOperatingMarginCredits": 366,
+      "creditsBefore": 592,
+      "creditsAfter": 624
+    },
+    {
+      "sequence": 14,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 297257153,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 18,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 10
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 15,
+      "missedParties": 3,
+      "serviceWaitTicks": 502,
+      "fareCredits": 30,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 30,
+      "cumulativeOperatingMarginCredits": 396,
+      "creditsBefore": 624,
+      "creditsAfter": 654
+    },
+    {
+      "sequence": 15,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 2576377694,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 20,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 12
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 18,
+      "missedParties": 2,
+      "serviceWaitTicks": 364,
+      "fareCredits": 36,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 36,
+      "cumulativeOperatingMarginCredits": 432,
+      "creditsBefore": 654,
+      "creditsAfter": 690
+    },
+    {
+      "sequence": 16,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 531741064,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 20,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 12
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 18,
+      "missedParties": 2,
+      "serviceWaitTicks": 696,
+      "fareCredits": 36,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 36,
+      "cumulativeOperatingMarginCredits": 468,
+      "creditsBefore": 690,
+      "creditsAfter": 726
+    },
+    {
+      "sequence": 17,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 3549749578,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 20,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 12
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 18,
+      "missedParties": 2,
+      "serviceWaitTicks": 708,
+      "fareCredits": 36,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 36,
+      "cumulativeOperatingMarginCredits": 504,
+      "creditsBefore": 726,
+      "creditsAfter": 762
+    },
+    {
+      "sequence": 18,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 998469059,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 20,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 12
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 17,
+      "missedParties": 3,
+      "serviceWaitTicks": 1080,
+      "fareCredits": 34,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 34,
+      "cumulativeOperatingMarginCredits": 538,
+      "creditsBefore": 762,
+      "creditsAfter": 796
+    },
+    {
+      "sequence": 19,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 1482046119,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 20,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 12
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 19,
+      "missedParties": 1,
+      "serviceWaitTicks": 570,
+      "fareCredits": 38,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 38,
+      "cumulativeOperatingMarginCredits": 576,
+      "creditsBefore": 796,
+      "creditsAfter": 834
+    },
+    {
+      "sequence": 20,
+      "terminalId": "tinbell",
+      "mode": "Focus",
+      "contractId": "regional-connection",
+      "seed": 549945466,
+      "layoutId": "layout-tinbell-12x8",
+      "demandPeople": 20,
+      "partyMix": [
+        {
+          "passengerProfileId": "commuter",
+          "partyCount": 12
+        },
+        {
+          "passengerProfileId": "transfer",
+          "partyCount": 3
+        },
+        {
+          "passengerProfileId": "access-traveler",
+          "partyCount": 2
+        },
+        {
+          "passengerProfileId": "family",
+          "partyCount": 1
+        },
+        {
+          "passengerProfileId": "late-arrival",
+          "partyCount": 1
+        }
+      ],
+      "onTimePeople": 17,
+      "missedParties": 2,
+      "serviceWaitTicks": 548,
+      "fareCredits": 34,
+      "saleCredits": 0,
+      "stockConsumed": {},
+      "consumedStockWholesaleCredits": 0,
+      "operatingMarginCredits": 34,
+      "cumulativeOperatingMarginCredits": 610,
+      "creditsBefore": 834,
+      "creditsAfter": 868
+    }
+  ],
+  "limitations": [
+    "The starting checkpoint is synthesized from the authored no-purchase campaign settlement through TINBELL_06, with the campaign adapter assumptions recorded above; it is not a live save or a unique player state.",
+    "The first-cycle result is an earliest-unlock baseline under the minimal policy and Regional Connection contract; other legal player purchases, layouts, contracts, stock, and policies can change it.",
+    "Later cycles repeat one focus terminal and one contract in memory. The schedule is a deterministic sensitivity scenario, not an authored multi-terminal Charter schedule.",
+    "No player behavior, live runtime persistence, or commercial performance is established."
+  ],
+  "inputHashes": {
+    "content_database.json": {
+      "path": "GameSheet/06_Progression_and_Content/content_database.json",
+      "sha256": "8700be19d13a31c44d0bc259b201bb83bc1e5f3fa3a71131162437334a335263"
+    },
+    "economy.json": {
+      "path": "GameSheet/05_Economy_and_Balancing/data/economy.json",
+      "sha256": "0082f8a3deba7458acbafcebc3b2afc55320ddbf451549a45ef9d18de2971b22"
+    },
+    "save_data.schema.json": {
+      "path": "GameSheet/11_Technical_Architecture/schemas/save_data.schema.json",
+      "sha256": "fca6af69915a52ee6ae4d7ad5c34477bb1a48506ec3f1cbc852cc416d7b63dcd"
+    },
+    "INCREMENTAL_REDESIGN_CONTRACT.md": {
+      "path": "GameSheet/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md",
+      "sha256": "f33fe344828eb1d6c63fccdd2d23afe011646b5d9b3901604b16327487afb692"
+    }
+  },
+  "sourceHashes": {
+    "incremental_first_profitable_cycle.py": {
+      "path": "GameSheet/05_Economy_and_Balancing/simulations/incremental_first_profitable_cycle.py",
+      "sha256": "ac7fb6682bc6cf6c3f7c97ba07edc36f6ccd6e90c46ee3c50bc385f13aa3fcb7"
+    },
+    "incremental_campaign_checkpoint_adapter.py": {
+      "path": "GameSheet/05_Economy_and_Balancing/simulations/incremental_campaign_checkpoint_adapter.py",
+      "sha256": "9b46ae11c60db28143d33d69392fa2f8c605797e12bcc7d5b1a470442ed845bc"
+    },
+    "incremental_network_simulator.py": {
+      "path": "GameSheet/05_Economy_and_Balancing/simulations/incremental_network_simulator.py",
+      "sha256": "d2fe402d0110e35b28e35f79259bd00ddd9fcab11540f0799ea4b2d475e061b0"
+    },
+    "no_purchase_campaign_simulator.py": {
+      "path": "GameSheet/05_Economy_and_Balancing/simulations/no_purchase_campaign_simulator.py",
+      "sha256": "0deae5b7a4057b4a45bb0ef88e354ffe0f38c64de2d62d5b4bd9c50fc0da77d2"
+    }
+  }
+}

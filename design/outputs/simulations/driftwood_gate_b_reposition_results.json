@@ -1,0 +1,2909 @@
+{
+  "modelStatus": "design_reference_physical_model_only",
+  "scenarioId": "driftwood-drift-04-gate-b-cell-4-7",
+  "terminalId": "driftwood-quay",
+  "waveId": "DRIFT_04",
+  "layoutId": "layout-driftwood-12x8",
+  "gateBCell": {
+    "x": 4,
+    "y": 7
+  },
+  "capacityComparisons": [
+    {
+      "capacityPeoplePerGate": 20,
+      "baseline": {
+        "totalPeople": 22,
+        "onTimePeople": 10,
+        "boardedPeople": 10,
+        "boardingsByDeparture": [
+          {
+            "departureIndex": 0,
+            "cutoffTick": 360,
+            "boardedPeople": 10,
+            "missedPartyIds": [
+              "DRIFT_04:g03:p00",
+              "DRIFT_04:g03:p01",
+              "DRIFT_04:g04:p00",
+              "DRIFT_04:g04:p01"
+            ]
+          }
+        ],
+        "missedPartyCount": 10,
+        "afterCutoffMissedPartyCount": 4,
+        "abandonedServiceQueuePartyCount": 6,
+        "missedPartyCountsByReason": {
+          "abandoned_at_mandatory_service_queue": 6,
+          "after_departure_cutoff": 4
+        },
+        "serviceWaitTicks": 2689,
+        "queueOverflowPartyCount": 19,
+        "automatedGateAssignmentsUsed": 0,
+        "parties": [
+          {
+            "partyId": "DRIFT_04:g00:p00",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post",
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              0,
+              88
+            ],
+            "gateArrivalTick": 189,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g00:p01",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post",
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              16,
+              96
+            ],
+            "gateArrivalTick": 213,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g00:p02",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post",
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              32,
+              104
+            ],
+            "gateArrivalTick": 237,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g00:p03",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post"
+            ],
+            "serviceWaitTicks": [
+              48,
+              149
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 2,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g00:p04",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post"
+            ],
+            "serviceWaitTicks": [
+              64,
+              144
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 2,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g00:p05",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post"
+            ],
+            "serviceWaitTicks": [
+              80,
+              152
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 2,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g01:p00",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              0
+            ],
+            "gateArrivalTick": 93,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 0,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g01:p01",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              24
+            ],
+            "gateArrivalTick": 117,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 0,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g01:p02",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              48
+            ],
+            "gateArrivalTick": 141,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 0,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g01:p03",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              72
+            ],
+            "gateArrivalTick": 165,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 0,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g01:p04",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [],
+            "serviceWaitTicks": [
+              96
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g01:p05",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [],
+            "serviceWaitTicks": [
+              96
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g02:p00",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              120
+            ],
+            "gateArrivalTick": 261,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g02:p01",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              144
+            ],
+            "gateArrivalTick": 285,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g02:p02",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              168
+            ],
+            "gateArrivalTick": 309,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g02:p03",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [],
+            "serviceWaitTicks": [
+              192
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g03:p00",
+            "partySize": 2,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              142
+            ],
+            "gateArrivalTick": 365,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "after_departure_cutoff"
+          },
+          {
+            "partyId": "DRIFT_04:g03:p01",
+            "partySize": 2,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              190
+            ],
+            "gateArrivalTick": 413,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "after_departure_cutoff"
+          },
+          {
+            "partyId": "DRIFT_04:g04:p00",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              200
+            ],
+            "gateArrivalTick": 461,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "after_departure_cutoff"
+          },
+          {
+            "partyId": "DRIFT_04:g04:p01",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              224
+            ],
+            "gateArrivalTick": 485,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "after_departure_cutoff"
+          }
+        ]
+      },
+      "treatments": [
+        {
+          "assignmentBudget": 1,
+          "treatment": {
+            "totalPeople": 22,
+            "onTimePeople": 12,
+            "boardedPeople": 12,
+            "boardingsByDeparture": [
+              {
+                "departureIndex": 0,
+                "cutoffTick": 360,
+                "boardedPeople": 12,
+                "missedPartyIds": [
+                  "DRIFT_04:g03:p01",
+                  "DRIFT_04:g04:p00",
+                  "DRIFT_04:g04:p01"
+                ]
+              }
+            ],
+            "missedPartyCount": 9,
+            "afterCutoffMissedPartyCount": 3,
+            "abandonedServiceQueuePartyCount": 6,
+            "missedPartyCountsByReason": {
+              "abandoned_at_mandatory_service_queue": 6,
+              "after_departure_cutoff": 3
+            },
+            "serviceWaitTicks": 2689,
+            "queueOverflowPartyCount": 19,
+            "automatedGateAssignmentsUsed": 1,
+            "parties": [
+              {
+                "partyId": "DRIFT_04:g00:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  0,
+                  88
+                ],
+                "gateArrivalTick": 189,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  16,
+                  96
+                ],
+                "gateArrivalTick": 213,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  32,
+                  104
+                ],
+                "gateArrivalTick": 237,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  48,
+                  149
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g00:p04",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  64,
+                  144
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g00:p05",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  80,
+                  152
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g01:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  0
+                ],
+                "gateArrivalTick": 93,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  24
+                ],
+                "gateArrivalTick": 117,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  48
+                ],
+                "gateArrivalTick": 141,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  72
+                ],
+                "gateArrivalTick": 165,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p04",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  96
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g01:p05",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  96
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g02:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  120
+                ],
+                "gateArrivalTick": 261,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  144
+                ],
+                "gateArrivalTick": 285,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  168
+                ],
+                "gateArrivalTick": 309,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  192
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g03:p00",
+                "partySize": 2,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  142
+                ],
+                "gateArrivalTick": 355,
+                "assignedGateId": "gate-b",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g03:p01",
+                "partySize": 2,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  190
+                ],
+                "gateArrivalTick": 413,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g04:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  200
+                ],
+                "gateArrivalTick": 461,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g04:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  224
+                ],
+                "gateArrivalTick": 485,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              }
+            ]
+          },
+          "deltas": {
+            "boardedPeople": 2,
+            "onTimePeople": 2,
+            "missedPartyCount": -1,
+            "afterCutoffMissedPartyCount": -1,
+            "serviceWaitTicks": 0,
+            "queueOverflowPartyCount": 0
+          }
+        },
+        {
+          "assignmentBudget": 2,
+          "treatment": {
+            "totalPeople": 22,
+            "onTimePeople": 12,
+            "boardedPeople": 12,
+            "boardingsByDeparture": [
+              {
+                "departureIndex": 0,
+                "cutoffTick": 360,
+                "boardedPeople": 12,
+                "missedPartyIds": [
+                  "DRIFT_04:g03:p01",
+                  "DRIFT_04:g04:p00",
+                  "DRIFT_04:g04:p01"
+                ]
+              }
+            ],
+            "missedPartyCount": 9,
+            "afterCutoffMissedPartyCount": 3,
+            "abandonedServiceQueuePartyCount": 6,
+            "missedPartyCountsByReason": {
+              "abandoned_at_mandatory_service_queue": 6,
+              "after_departure_cutoff": 3
+            },
+            "serviceWaitTicks": 2689,
+            "queueOverflowPartyCount": 19,
+            "automatedGateAssignmentsUsed": 2,
+            "parties": [
+              {
+                "partyId": "DRIFT_04:g00:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  0,
+                  88
+                ],
+                "gateArrivalTick": 181,
+                "assignedGateId": "gate-b",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  16,
+                  96
+                ],
+                "gateArrivalTick": 213,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  32,
+                  104
+                ],
+                "gateArrivalTick": 237,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  48,
+                  149
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g00:p04",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  64,
+                  144
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g00:p05",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  80,
+                  152
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g01:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  0
+                ],
+                "gateArrivalTick": 93,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  24
+                ],
+                "gateArrivalTick": 117,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  48
+                ],
+                "gateArrivalTick": 141,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  72
+                ],
+                "gateArrivalTick": 165,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p04",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  96
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g01:p05",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  96
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g02:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  120
+                ],
+                "gateArrivalTick": 261,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  144
+                ],
+                "gateArrivalTick": 285,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  168
+                ],
+                "gateArrivalTick": 309,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  192
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g03:p00",
+                "partySize": 2,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  142
+                ],
+                "gateArrivalTick": 355,
+                "assignedGateId": "gate-b",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g03:p01",
+                "partySize": 2,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  190
+                ],
+                "gateArrivalTick": 413,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g04:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  200
+                ],
+                "gateArrivalTick": 461,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g04:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  224
+                ],
+                "gateArrivalTick": 485,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              }
+            ]
+          },
+          "deltas": {
+            "boardedPeople": 2,
+            "onTimePeople": 2,
+            "missedPartyCount": -1,
+            "afterCutoffMissedPartyCount": -1,
+            "serviceWaitTicks": 0,
+            "queueOverflowPartyCount": 0
+          }
+        }
+      ]
+    },
+    {
+      "capacityPeoplePerGate": 24,
+      "baseline": {
+        "totalPeople": 22,
+        "onTimePeople": 10,
+        "boardedPeople": 10,
+        "boardingsByDeparture": [
+          {
+            "departureIndex": 0,
+            "cutoffTick": 360,
+            "boardedPeople": 10,
+            "missedPartyIds": [
+              "DRIFT_04:g03:p00",
+              "DRIFT_04:g03:p01",
+              "DRIFT_04:g04:p00",
+              "DRIFT_04:g04:p01"
+            ]
+          }
+        ],
+        "missedPartyCount": 10,
+        "afterCutoffMissedPartyCount": 4,
+        "abandonedServiceQueuePartyCount": 6,
+        "missedPartyCountsByReason": {
+          "abandoned_at_mandatory_service_queue": 6,
+          "after_departure_cutoff": 4
+        },
+        "serviceWaitTicks": 2689,
+        "queueOverflowPartyCount": 19,
+        "automatedGateAssignmentsUsed": 0,
+        "parties": [
+          {
+            "partyId": "DRIFT_04:g00:p00",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post",
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              0,
+              88
+            ],
+            "gateArrivalTick": 189,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g00:p01",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post",
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              16,
+              96
+            ],
+            "gateArrivalTick": 213,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g00:p02",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post",
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              32,
+              104
+            ],
+            "gateArrivalTick": 237,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g00:p03",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post"
+            ],
+            "serviceWaitTicks": [
+              48,
+              149
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 2,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g00:p04",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post"
+            ],
+            "serviceWaitTicks": [
+              64,
+              144
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 2,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g00:p05",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "information",
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "information-post"
+            ],
+            "serviceWaitTicks": [
+              80,
+              152
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 2,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g01:p00",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              0
+            ],
+            "gateArrivalTick": 93,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 0,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g01:p01",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              24
+            ],
+            "gateArrivalTick": 117,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 0,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g01:p02",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              48
+            ],
+            "gateArrivalTick": 141,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 0,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g01:p03",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              72
+            ],
+            "gateArrivalTick": 165,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 0,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g01:p04",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [],
+            "serviceWaitTicks": [
+              96
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g01:p05",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [],
+            "serviceWaitTicks": [
+              96
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g02:p00",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              120
+            ],
+            "gateArrivalTick": 261,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g02:p01",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              144
+            ],
+            "gateArrivalTick": 285,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g02:p02",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              168
+            ],
+            "gateArrivalTick": 309,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": true,
+            "missReason": null
+          },
+          {
+            "partyId": "DRIFT_04:g02:p03",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [],
+            "serviceWaitTicks": [
+              192
+            ],
+            "gateArrivalTick": null,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "abandoned_at_mandatory_service_queue"
+          },
+          {
+            "partyId": "DRIFT_04:g03:p00",
+            "partySize": 2,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              142
+            ],
+            "gateArrivalTick": 365,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "after_departure_cutoff"
+          },
+          {
+            "partyId": "DRIFT_04:g03:p01",
+            "partySize": 2,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              190
+            ],
+            "gateArrivalTick": 413,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "after_departure_cutoff"
+          },
+          {
+            "partyId": "DRIFT_04:g04:p00",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              200
+            ],
+            "gateArrivalTick": 461,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "after_departure_cutoff"
+          },
+          {
+            "partyId": "DRIFT_04:g04:p01",
+            "partySize": 1,
+            "departureIndex": 0,
+            "mandatoryServices": [
+              "ticket"
+            ],
+            "serviceStartFixtureIds": [
+              "ticket-desk"
+            ],
+            "serviceWaitTicks": [
+              224
+            ],
+            "gateArrivalTick": 485,
+            "assignedGateId": "gate-a",
+            "queueOverflowCount": 1,
+            "onTime": false,
+            "missReason": "after_departure_cutoff"
+          }
+        ]
+      },
+      "treatments": [
+        {
+          "assignmentBudget": 1,
+          "treatment": {
+            "totalPeople": 22,
+            "onTimePeople": 10,
+            "boardedPeople": 10,
+            "boardingsByDeparture": [
+              {
+                "departureIndex": 0,
+                "cutoffTick": 360,
+                "boardedPeople": 10,
+                "missedPartyIds": [
+                  "DRIFT_04:g03:p00",
+                  "DRIFT_04:g03:p01",
+                  "DRIFT_04:g04:p00",
+                  "DRIFT_04:g04:p01"
+                ]
+              }
+            ],
+            "missedPartyCount": 10,
+            "afterCutoffMissedPartyCount": 4,
+            "abandonedServiceQueuePartyCount": 6,
+            "missedPartyCountsByReason": {
+              "abandoned_at_mandatory_service_queue": 6,
+              "after_departure_cutoff": 4
+            },
+            "serviceWaitTicks": 2689,
+            "queueOverflowPartyCount": 19,
+            "automatedGateAssignmentsUsed": 1,
+            "parties": [
+              {
+                "partyId": "DRIFT_04:g00:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  0,
+                  88
+                ],
+                "gateArrivalTick": 181,
+                "assignedGateId": "gate-b",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  16,
+                  96
+                ],
+                "gateArrivalTick": 213,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  32,
+                  104
+                ],
+                "gateArrivalTick": 237,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  48,
+                  149
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g00:p04",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  64,
+                  144
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g00:p05",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  80,
+                  152
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g01:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  0
+                ],
+                "gateArrivalTick": 93,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  24
+                ],
+                "gateArrivalTick": 117,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  48
+                ],
+                "gateArrivalTick": 141,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  72
+                ],
+                "gateArrivalTick": 165,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p04",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  96
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g01:p05",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  96
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g02:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  120
+                ],
+                "gateArrivalTick": 261,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  144
+                ],
+                "gateArrivalTick": 285,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  168
+                ],
+                "gateArrivalTick": 309,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  192
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g03:p00",
+                "partySize": 2,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  142
+                ],
+                "gateArrivalTick": 365,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g03:p01",
+                "partySize": 2,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  190
+                ],
+                "gateArrivalTick": 413,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g04:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  200
+                ],
+                "gateArrivalTick": 461,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g04:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  224
+                ],
+                "gateArrivalTick": 485,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              }
+            ]
+          },
+          "deltas": {
+            "boardedPeople": 0,
+            "onTimePeople": 0,
+            "missedPartyCount": 0,
+            "afterCutoffMissedPartyCount": 0,
+            "serviceWaitTicks": 0,
+            "queueOverflowPartyCount": 0
+          }
+        },
+        {
+          "assignmentBudget": 2,
+          "treatment": {
+            "totalPeople": 22,
+            "onTimePeople": 10,
+            "boardedPeople": 10,
+            "boardingsByDeparture": [
+              {
+                "departureIndex": 0,
+                "cutoffTick": 360,
+                "boardedPeople": 10,
+                "missedPartyIds": [
+                  "DRIFT_04:g03:p00",
+                  "DRIFT_04:g03:p01",
+                  "DRIFT_04:g04:p00",
+                  "DRIFT_04:g04:p01"
+                ]
+              }
+            ],
+            "missedPartyCount": 10,
+            "afterCutoffMissedPartyCount": 4,
+            "abandonedServiceQueuePartyCount": 6,
+            "missedPartyCountsByReason": {
+              "abandoned_at_mandatory_service_queue": 6,
+              "after_departure_cutoff": 4
+            },
+            "serviceWaitTicks": 2689,
+            "queueOverflowPartyCount": 19,
+            "automatedGateAssignmentsUsed": 2,
+            "parties": [
+              {
+                "partyId": "DRIFT_04:g00:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  0,
+                  88
+                ],
+                "gateArrivalTick": 181,
+                "assignedGateId": "gate-b",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  16,
+                  96
+                ],
+                "gateArrivalTick": 205,
+                "assignedGateId": "gate-b",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post",
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  32,
+                  104
+                ],
+                "gateArrivalTick": 237,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g00:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  48,
+                  149
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g00:p04",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  64,
+                  144
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g00:p05",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "information",
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "information-post"
+                ],
+                "serviceWaitTicks": [
+                  80,
+                  152
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 2,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g01:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  0
+                ],
+                "gateArrivalTick": 93,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  24
+                ],
+                "gateArrivalTick": 117,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  48
+                ],
+                "gateArrivalTick": 141,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  72
+                ],
+                "gateArrivalTick": 165,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 0,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g01:p04",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  96
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g01:p05",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  96
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g02:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  120
+                ],
+                "gateArrivalTick": 261,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  144
+                ],
+                "gateArrivalTick": 285,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p02",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  168
+                ],
+                "gateArrivalTick": 309,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": true,
+                "missReason": null
+              },
+              {
+                "partyId": "DRIFT_04:g02:p03",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [],
+                "serviceWaitTicks": [
+                  192
+                ],
+                "gateArrivalTick": null,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "abandoned_at_mandatory_service_queue"
+              },
+              {
+                "partyId": "DRIFT_04:g03:p00",
+                "partySize": 2,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  142
+                ],
+                "gateArrivalTick": 365,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g03:p01",
+                "partySize": 2,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  190
+                ],
+                "gateArrivalTick": 413,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g04:p00",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  200
+                ],
+                "gateArrivalTick": 461,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              },
+              {
+                "partyId": "DRIFT_04:g04:p01",
+                "partySize": 1,
+                "departureIndex": 0,
+                "mandatoryServices": [
+                  "ticket"
+                ],
+                "serviceStartFixtureIds": [
+                  "ticket-desk"
+                ],
+                "serviceWaitTicks": [
+                  224
+                ],
+                "gateArrivalTick": 485,
+                "assignedGateId": "gate-a",
+                "queueOverflowCount": 1,
+                "onTime": false,
+                "missReason": "after_departure_cutoff"
+              }
+            ]
+          },
+          "deltas": {
+            "boardedPeople": 0,
+            "onTimePeople": 0,
+            "missedPartyCount": 0,
+            "afterCutoffMissedPartyCount": 0,
+            "serviceWaitTicks": 0,
+            "queueOverflowPartyCount": 0
+          }
+        }
+      ]
+    }
+  ],
+  "layoutGeometryChecks": [
+    {
+      "layoutId": "layout-driftwood-12x8",
+      "gateBCell": {
+        "x": 4,
+        "y": 7
+      },
+      "gateACell": {
+        "x": 6,
+        "y": 7
+      },
+      "geometryValid": true,
+      "reachableFromEveryEntrance": true,
+      "entrancePaths": [
+        {
+          "entranceId": "dock-entry",
+          "travelTicks": 8
+        }
+      ],
+      "fixturePlacements": [
+        {
+          "fixtureId": "ticket-desk",
+          "instanceId": "ticket-desk",
+          "cell": {
+            "x": 2,
+            "y": 1
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "tea-counter",
+          "instanceId": "tea-counter",
+          "cell": {
+            "x": 2,
+            "y": 2
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "snack-stall",
+          "instanceId": "snack-stall",
+          "cell": {
+            "x": 8,
+            "y": 2
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "information-post",
+          "instanceId": "information-post",
+          "cell": {
+            "x": 8,
+            "y": 1
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "waiting-bench",
+          "instanceId": "waiting-bench-west",
+          "cell": {
+            "x": 2,
+            "y": 5
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "waiting-bench",
+          "instanceId": "waiting-bench-east",
+          "cell": {
+            "x": 8,
+            "y": 5
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "dispatch-board",
+          "instanceId": "dispatch-board",
+          "cell": {
+            "x": 1,
+            "y": 1
+          },
+          "orientation": 90
+        },
+        {
+          "fixtureId": "second-boarding-gate",
+          "instanceId": "second-boarding-gate",
+          "cell": {
+            "x": 9,
+            "y": 6
+          },
+          "orientation": 0
+        }
+      ]
+    },
+    {
+      "layoutId": "layout-driftwood-quay-14x8",
+      "gateBCell": {
+        "x": 4,
+        "y": 7
+      },
+      "gateACell": {
+        "x": 6,
+        "y": 7
+      },
+      "geometryValid": true,
+      "reachableFromEveryEntrance": true,
+      "entrancePaths": [
+        {
+          "entranceId": "dock-entry",
+          "travelTicks": 8
+        }
+      ],
+      "fixturePlacements": [
+        {
+          "fixtureId": "ticket-desk",
+          "instanceId": "ticket-desk",
+          "cell": {
+            "x": 2,
+            "y": 1
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "tea-counter",
+          "instanceId": "tea-counter",
+          "cell": {
+            "x": 2,
+            "y": 2
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "snack-stall",
+          "instanceId": "snack-stall",
+          "cell": {
+            "x": 8,
+            "y": 2
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "information-post",
+          "instanceId": "information-post",
+          "cell": {
+            "x": 8,
+            "y": 1
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "waiting-bench",
+          "instanceId": "waiting-bench-west",
+          "cell": {
+            "x": 2,
+            "y": 5
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "waiting-bench",
+          "instanceId": "waiting-bench-east",
+          "cell": {
+            "x": 8,
+            "y": 5
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "dispatch-board",
+          "instanceId": "dispatch-board",
+          "cell": {
+            "x": 1,
+            "y": 1
+          },
+          "orientation": 90
+        },
+        {
+          "fixtureId": "second-boarding-gate",
+          "instanceId": "second-boarding-gate",
+          "cell": {
+            "x": 9,
+            "y": 6
+          },
+          "orientation": 0
+        }
+      ]
+    },
+    {
+      "layoutId": "layout-driftwood-quay-16x8",
+      "gateBCell": {
+        "x": 4,
+        "y": 7
+      },
+      "gateACell": {
+        "x": 6,
+        "y": 7
+      },
+      "geometryValid": true,
+      "reachableFromEveryEntrance": true,
+      "entrancePaths": [
+        {
+          "entranceId": "dock-entry",
+          "travelTicks": 8
+        }
+      ],
+      "fixturePlacements": [
+        {
+          "fixtureId": "ticket-desk",
+          "instanceId": "ticket-desk",
+          "cell": {
+            "x": 2,
+            "y": 1
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "tea-counter",
+          "instanceId": "tea-counter",
+          "cell": {
+            "x": 2,
+            "y": 2
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "snack-stall",
+          "instanceId": "snack-stall",
+          "cell": {
+            "x": 8,
+            "y": 2
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "information-post",
+          "instanceId": "information-post",
+          "cell": {
+            "x": 8,
+            "y": 1
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "waiting-bench",
+          "instanceId": "waiting-bench-west",
+          "cell": {
+            "x": 2,
+            "y": 5
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "waiting-bench",
+          "instanceId": "waiting-bench-east",
+          "cell": {
+            "x": 8,
+            "y": 5
+          },
+          "orientation": 0
+        },
+        {
+          "fixtureId": "dispatch-board",
+          "instanceId": "dispatch-board",
+          "cell": {
+            "x": 1,
+            "y": 1
+          },
+          "orientation": 90
+        },
+        {
+          "fixtureId": "second-boarding-gate",
+          "instanceId": "second-boarding-gate",
+          "cell": {
+            "x": 9,
+            "y": 6
+          },
+          "orientation": 0
+        }
+      ]
+    }
+  ],
+  "costsAndUnlocks": {
+    "dispatchBoardCredits": 150,
+    "secondBoardingGateCredits": 180,
+    "assignmentLevelCredits": [
+      65,
+      90
+    ],
+    "budgetOneTotalCredits": 395,
+    "budgetTwoTotalCredits": 485,
+    "minimumTrust": 22
+  },
+  "assumptions": {
+    "providerAssignmentsUsed": false,
+    "runtimeRngSeed": null,
+    "demandSource": "unchanged authored DRIFT_04 wave",
+    "serviceFixtures": "authored Driftwood starting fixtures; no service upgrades",
+    "policyFixtures": [
+      {
+        "fixtureId": "dispatch-board",
+        "instanceId": "dispatch-board",
+        "cell": {
+          "x": 1,
+          "y": 1
+        },
+        "orientation": 90
+      },
+      {
+        "fixtureId": "second-boarding-gate",
+        "instanceId": "second-boarding-gate",
+        "cell": {
+          "x": 9,
+          "y": 6
+        },
+        "orientation": 0
+      }
+    ],
+    "baseline": "same Gate B fixture and Dispatch Board installed, Gate A remains the scheduled assignment",
+    "treatment": "saved balanced_gate_load policy supplied with the legal one- or two-party assignment budget",
+    "capacityFactor": "20 is authored base capacity; 24 applies a +4 people capacity effect per installed gate",
+    "campaignProgression": "research ownership, saved-policy persistence and purchases are not simulated by the direct physical API",
+    "layoutVariants": "expanded layouts reuse the base authored starting fixtures and fixed policy fixture cells"
+  },
+  "inputHashes": {
+    "content_database.json": "8700be19d13a31c44d0bc259b201bb83bc1e5f3fa3a71131162437334a335263",
+    "economy.json": "0082f8a3deba7458acbafcebc3b2afc55320ddbf451549a45ef9d18de2971b22",
+    "driftwoodWave": "03d11b421aa43e29dca015f1e98217d2e18af43c95654ca143124487828c5c3a",
+    "fixturePlacements": "df63d1c3cd9691f09b2f98b692d4d83f0e2b07a62c6a492e1958b5dd7bc03790",
+    "runner": "276230ee085a6eaba6275a5f25dee042fa7935b276071a12c73e733649ac79a9"
+  }
+}

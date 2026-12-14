@@ -1,0 +1,2147 @@
+{
+  "schemaVersion": 3,
+  "dataId": "economy.v3",
+  "designStatus": "provisional_full_game_design",
+  "usedByPrototype": false,
+  "sourceOfTruth": "This file owns campaign and active network-cycle economy constants, transaction claims, stock, upgrade levels, effects, prerequisites, stacking caps, automation, and migration. Calculation rules are documented in ../ECONOMY_AND_BALANCING.md.",
+  "units": {
+    "credits": "integer CR",
+    "trust": "integer TR",
+    "time": "simulated seconds",
+    "person": "one individual traveler",
+    "stock": "one crate serving one matching request"
+  },
+  "limits": {
+    "startingCredits": 120,
+    "maximumCredits": 999999,
+    "startingTrust": 0,
+    "maximumTrust": 60,
+    "warehouseCapacityCrates": 24,
+    "maximumOwnedInventoryCrates": 24,
+    "maximumCratesPerGood": 24,
+    "minimumStockParPerGood": 0,
+    "maximumStockParPerGood": 12,
+    "partyCountPerWave": 32,
+    "peoplePerWave": 48,
+    "maximumBoardingGates": 2,
+    "maximumDispatchOrdersPerWave": 4,
+    "baseDispatchOrdersPerWave": 2,
+    "maximumQueueRailsPerTerminal": 2,
+    "maximumCoveredWalkwaySegmentsPerTerminal": 4,
+    "maximumBaseBoardingCapacityPerGate": 20,
+    "maximumBoardingCapacityPerGate": 28,
+    "absoluteMaximumOwnedInventoryCrates": 32,
+    "absoluteWarehouseCapacityCrates": 32,
+    "absoluteMaximumStockParPerGood": 16
+  },
+  "startingInventory": {
+    "tea": 4,
+    "snack": 2,
+    "parcel": 0
+  },
+  "campaign": {
+    "terminalCount": 5,
+    "authoredWaveCount": 30,
+    "clearThresholdPercent": 60,
+    "clearThresholdFormula": "onTimePeople * 100 >= clearThresholdPercent * totalPeople",
+    "creditsPerOnTimePerson": 2,
+    "fareClaimScope": "once per stable person ID per authored wave, including across failed attempts",
+    "firstClearCredits": 12,
+    "firstClearTrust": 1,
+    "masteryThresholdPercent": 95,
+    "masteryTrustBonus": 1,
+    "masteryBonusOncePerWave": true,
+    "masteryTrustClaimScope": "once per cleared authored wave when the player first reaches mastery; recoverable on practice replay and never repeatable",
+    "maximumTrustCalculation": "campaign.firstClearTrust × campaign.authoredWaveCount + campaign.masteryTrustBonus × campaign.authoredWaveCount; each authored wave can claim its mastery Trust once, including on an eligible replay",
+    "saleClaimScope": "once per stable optional-request ID per authored wave",
+    "stockConsumptionClaimScope": "once per stable optional-request ID per authored wave, including across failed attempts",
+    "failedAttemptPolicy": "Retain completed fares, completed sale revenue, and paid stock; do not grant first-clear or mastery rewards until their thresholds are met.",
+    "completedWaveReplayPolicy": "practice_no_fare_sale_stock_or_first_clear_rewards; may claim still-unclaimed mastery Trust once",
+    "challengeAndFreePlayRewards": "local_medals_and_best_scores_only",
+    "fixtureSalvagePercentBeforeRun": 80,
+    "debtAllowed": false,
+    "retryAssist": {
+      "failuresBeforeStandardAssist": 3,
+      "standardExtraSecondsPerDeparture": 30,
+      "failuresBeforeStrongAssist": 5,
+      "strongExtraSecondsPerDeparture": 60,
+      "failuresBeforeGuidedPlanOffer": 8,
+      "guidedPlanOffer": "show a prevalidated, legal baseline layout for the current operation; player may accept or edit it",
+      "assistCanBeDisabled": true
+    },
+    "masteryReplayTrustAllowed": true,
+    "masteryReplayTrustClaimScope": "once per authored wave after a 95-percent-or-better result; stable claim ID campaign:{waveId}:mastery",
+    "firstClearTrustClaimScope": "once per authored wave; stable claim ID campaign:{waveId}:first-clear",
+    "firstClearCreditClaimScope": "once per authored wave; stable claim ID campaign:{waveId}:first-clear-credit",
+    "cycleFareClaimScope": "once per stable person ID per network cycle and terminal; network:{cycleId}:{terminalId}:{personId}:fare",
+    "cycleSaleClaimScope": "once per stable request ID per network cycle and terminal; network:{cycleId}:{terminalId}:{requestId}:sale",
+    "cycleStockConsumptionClaimScope": "once per stable request ID per network cycle and terminal; network:{cycleId}:{terminalId}:{requestId}:stock",
+    "cycleResultCommitScope": "once per network cycle and terminal result; duplicate commits are no-ops"
+  },
+  "wave": {
+    "durationSeconds": 90,
+    "durationSecondsTwoDepartures": 180,
+    "simulationTickSeconds": 0.25,
+    "simulationSpeedOptions": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "defaultSimulationSpeed": 1,
+    "goodsOrdersPaidBeforeRun": true,
+    "stockConsumedOnlyWhenMatchingRequestServed": true,
+    "unusedStockPersistsAfterWave": true,
+    "noOfflineProgress": true
+  },
+  "gradeThresholds": {
+    "oneStarOnTimePercent": 60,
+    "twoStarOnTimePercent": 80,
+    "threeStarOnTimePercent": 95,
+    "threeStarOptionalRequestPercent": 80
+  },
+  "goods": [
+    {
+      "id": "tea",
+      "name": "Harbor Tea",
+      "wholesaleCostCredits": 4,
+      "salePriceCredits": 9,
+      "warehouseStackLimit": 24,
+      "unitsPerPurchase": 1,
+      "unlockCampaignWaveIndex": 1
+    },
+    {
+      "id": "snack",
+      "name": "Oat Cakes",
+      "wholesaleCostCredits": 5,
+      "salePriceCredits": 11,
+      "warehouseStackLimit": 24,
+      "unitsPerPurchase": 1,
+      "unlockCampaignWaveIndex": 1
+    },
+    {
+      "id": "parcel",
+      "name": "Parcel Pickup",
+      "wholesaleCostCredits": 6,
+      "salePriceCredits": 13,
+      "warehouseStackLimit": 24,
+      "unitsPerPurchase": 1,
+      "unlockCampaignWaveIndex": 13
+    }
+  ],
+  "trustUnlocks": [
+    {
+      "id": "queue-rails",
+      "requiredTrust": 0
+    },
+    {
+      "id": "ticket-kiosk",
+      "requiredTrust": 3
+    },
+    {
+      "id": "second-market-lane",
+      "requiredTrust": 6
+    },
+    {
+      "id": "queue-marshal",
+      "requiredTrust": 8
+    },
+    {
+      "id": "information-kiosk",
+      "requiredTrust": 8
+    },
+    {
+      "id": "parcel-locker",
+      "requiredTrust": 12
+    },
+    {
+      "id": "covered-walkway",
+      "requiredTrust": 14
+    },
+    {
+      "id": "second-boarding-gate",
+      "requiredTrust": 14
+    },
+    {
+      "id": "stock-runner",
+      "requiredTrust": 18
+    },
+    {
+      "id": "dispatch-board",
+      "requiredTrust": 22
+    },
+    {
+      "id": "regional-signal-network",
+      "requiredTrust": 40,
+      "requiredCampaignMilestone": "LANTERN_06_CLEARED"
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "ticket-desk",
+      "name": "Ticket Desk",
+      "kind": "service",
+      "costCredits": 0,
+      "widthCells": 2,
+      "depthCells": 1,
+      "serviceSecondsPerPerson": 6,
+      "queueSlots": 3,
+      "maximumInstancesPerTerminal": 1,
+      "required": true,
+      "unlockTrust": 0,
+      "effectId": "ticket_service"
+    },
+    {
+      "id": "tea-counter",
+      "name": "Tea Counter",
+      "kind": "concession",
+      "costCredits": 0,
+      "widthCells": 2,
+      "depthCells": 1,
+      "serviceSecondsPerPerson": 5,
+      "queueSlots": 3,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 0,
+      "effectId": "sell_tea"
+    },
+    {
+      "id": "snack-stall",
+      "name": "Snack Stall",
+      "kind": "concession",
+      "costCredits": 0,
+      "widthCells": 2,
+      "depthCells": 1,
+      "serviceSecondsPerPerson": 5,
+      "queueSlots": 3,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 0,
+      "effectId": "sell_snack"
+    },
+    {
+      "id": "information-post",
+      "name": "Information Post",
+      "kind": "service",
+      "costCredits": 0,
+      "widthCells": 1,
+      "depthCells": 1,
+      "serviceSecondsPerPerson": 4,
+      "queueSlots": 2,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 0,
+      "effectId": "information_service"
+    },
+    {
+      "id": "waiting-bench",
+      "name": "Waiting Bench",
+      "kind": "decoration",
+      "costCredits": 0,
+      "widthCells": 2,
+      "depthCells": 1,
+      "serviceSecondsPerPerson": 0,
+      "queueSlots": 0,
+      "maximumInstancesPerTerminal": 8,
+      "required": false,
+      "unlockTrust": 0,
+      "effectId": "decoration_only"
+    },
+    {
+      "id": "queue-rails",
+      "name": "Queue Rails",
+      "kind": "queue",
+      "costCredits": 75,
+      "widthCells": 1,
+      "depthCells": 2,
+      "serviceSecondsPerPerson": 0,
+      "queueSlots": 2,
+      "maximumInstancesPerTerminal": 2,
+      "required": false,
+      "unlockTrust": 0,
+      "effectId": "add_queue_slots_and_reduce_service_time",
+      "effectParameters": {
+        "slotsPerInstance": 2,
+        "adjacentServiceRequired": true,
+        "serviceTimeReductionBasisPoints": 500,
+        "serviceTimeReductionCapMetricId": "service-time-reduction",
+        "stackingRule": "additive_capped_with_research"
+      }
+    },
+    {
+      "id": "ticket-kiosk",
+      "name": "Self-Service Ticket Kiosk",
+      "kind": "automation",
+      "costCredits": 90,
+      "widthCells": 1,
+      "depthCells": 1,
+      "serviceSecondsPerPerson": 3,
+      "queueSlots": 2,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 3,
+      "effectId": "add_ticket_server"
+    },
+    {
+      "id": "second-market-lane",
+      "name": "Second Market Lane",
+      "kind": "automation",
+      "costCredits": 75,
+      "widthCells": 1,
+      "depthCells": 1,
+      "serviceSecondsPerPerson": 5,
+      "queueSlots": 3,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 6,
+      "effectId": "add_concession_server"
+    },
+    {
+      "id": "queue-marshal",
+      "name": "Queue Marshal",
+      "kind": "automation",
+      "costCredits": 120,
+      "widthCells": 1,
+      "depthCells": 1,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 8,
+      "effectId": "route_by_policy",
+      "policyIds": [
+        "shortest_wait",
+        "earliest_departure",
+        "step_free_first"
+      ]
+    },
+    {
+      "id": "information-kiosk",
+      "name": "Information Kiosk",
+      "kind": "automation",
+      "costCredits": 110,
+      "widthCells": 1,
+      "depthCells": 1,
+      "serviceSecondsPerPerson": 2,
+      "queueSlots": 2,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 8,
+      "effectId": "add_information_server"
+    },
+    {
+      "id": "parcel-locker",
+      "name": "Parcel Locker",
+      "kind": "automation",
+      "costCredits": 125,
+      "widthCells": 2,
+      "depthCells": 1,
+      "serviceSecondsPerPerson": 4,
+      "queueSlots": 4,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 12,
+      "effectId": "automatic_parcel_pickup"
+    },
+    {
+      "id": "covered-walkway",
+      "name": "Covered Walkway Segment",
+      "kind": "environment",
+      "costCredits": 140,
+      "widthCells": 3,
+      "depthCells": 1,
+      "maximumInstancesPerTerminal": 4,
+      "required": false,
+      "unlockTrust": 14,
+      "effectId": "remove_exposed_cell_delay",
+      "effectParameters": {
+        "walkTicksRemovedPerCoveredCell": 1,
+        "appliesTo": "covered_fixture_footprint_cells"
+      }
+    },
+    {
+      "id": "stock-runner",
+      "name": "Stock Runner",
+      "kind": "automation",
+      "costCredits": 100,
+      "widthCells": 1,
+      "depthCells": 1,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 18,
+      "effectId": "transfer_shared_stock_to_par"
+    },
+    {
+      "id": "second-boarding-gate",
+      "name": "Second Boarding Gate",
+      "kind": "boarding",
+      "costCredits": 180,
+      "widthCells": 2,
+      "depthCells": 1,
+      "queueSlots": 24,
+      "boardingCapacityPeople": 20,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 14,
+      "effectId": "open_gate_b"
+    },
+    {
+      "id": "dispatch-board",
+      "name": "Dispatch Board",
+      "kind": "automation",
+      "costCredits": 150,
+      "widthCells": 2,
+      "depthCells": 1,
+      "maximumInstancesPerTerminal": 1,
+      "required": false,
+      "unlockTrust": 22,
+      "effectId": "auto_assign_gate_and_add_dispatch_orders",
+      "effectParameters": {
+        "dispatchOrdersPerWave": 4,
+        "baseDispatchOrdersPerWave": 2
+      }
+    },
+    {
+      "id": "regional-signal-network",
+      "name": "Regional Signal Network",
+      "kind": "network",
+      "costCredits": 220,
+      "maximumInstancesPerCampaign": 1,
+      "required": false,
+      "unlockTrust": 40,
+      "requiredCampaignMilestone": "LANTERN_06_CLEARED",
+      "effectId": "forecast_coastal_charter_stock_coverage",
+      "effectParameters": {
+        "appliesTo": "coastal-service-charter",
+        "forecastScope": "all_remaining_stops",
+        "recommendationMetric": "unserved_optional_requests_by_good",
+        "automaticReallocation": false
+      }
+    }
+  ],
+  "automationPolicies": [
+    {
+      "id": "shortest_wait",
+      "name": "Shortest Wait",
+      "primaryMetric": "predicted_queue_wait_ticks",
+      "tieBreakOrder": [
+        "earliest_departure",
+        "fixture_id"
+      ]
+    },
+    {
+      "id": "earliest_departure",
+      "name": "Earliest Departure",
+      "primaryMetric": "scheduled_departure_tick",
+      "tieBreakOrder": [
+        "projected_completion_tick",
+        "fixture_id"
+      ]
+    },
+    {
+      "id": "step_free_first",
+      "name": "Step-Free First",
+      "primaryMetric": "step_free_route_compatibility",
+      "tieBreakOrder": [
+        "earliest_departure",
+        "fixture_id"
+      ]
+    }
+  ],
+  "dispatchOrders": [
+    {
+      "id": "reroute",
+      "name": "Reroute",
+      "affectedPartyLimit": 2,
+      "requiresCompatibleDestination": true,
+      "requiresPredictedCompletionImprovement": true,
+      "preservesMandatoryServiceOrder": true,
+      "preservesAccessibilityConstraints": true
+    },
+    {
+      "id": "priority_call",
+      "name": "Priority Call",
+      "affectedPartyLimit": 1,
+      "queueEffect": "move_to_front_of_current_eligible_queue",
+      "preservesMandatoryServiceOrder": true,
+      "preservesAccessibilityConstraints": true
+    }
+  ],
+  "offlineProgress": {
+    "enabled": false,
+    "creditsPerOfflineSecond": 0,
+    "trustPerOfflineSecond": 0
+  },
+  "networkOperations": {
+    "unlockCampaignMilestone": "TINBELL_06_CLEARED",
+    "cycleDurationSeconds": 180,
+    "departureTimesSeconds": [
+      90,
+      180
+    ],
+    "routeReputation": {
+      "peoplePerLevel": 2,
+      "otherResultsChangeLevel": false,
+      "reputationDecays": false,
+      "demandFormula": "min(contractBasePeople + routeReputationLevel * peoplePerLevel, maximumContractPeople)",
+      "demandDistribution": "deterministic_across_two_departures_with_authored_party_and_person_limits",
+      "belowClearThresholdDoesNotProgress": true,
+      "belowClearThresholdSource": "campaign.clearThresholdPercent",
+      "minimumLevel": 0,
+      "maximumLevel": 4,
+      "qualifyingCycles": 3,
+      "qualificationOnTimePercent": 80,
+      "maximumContractPeople": 32
+    },
+    "contractRules": {
+      "contentOwnsBaseDemandAndPassengerMix": true,
+      "commonDurationRequired": true,
+      "noFlatOperationStipend": true,
+      "ids": [
+        "regional-connection",
+        "market-transfer",
+        "weather-rush"
+      ]
+    },
+    "terminalOperationRules": {
+      "focusTerminalReceivesManualOrders": true,
+      "automatedTerminalsUseSavedPoliciesAndAcceptNoManualOrders": true,
+      "standbyTerminalsOperate": false,
+      "onlyCommissionedTerminalsMayOperate": true,
+      "everyAutomatedCommissionedTerminalRunsEachCycle": true,
+      "allLocalResultsUseSameSimulationRules": true,
+      "focusTerminalUsesSavedGateAssignmentPolicy": true
+    },
+    "seedRules": {
+      "derivation": "campaignSeed_plus_nextCommittedCycleSequence",
+      "unresolvedRetryReusesCycleSequenceSeedAndTransactionIds": true,
+      "resolvedCycleAdvancesSequence": true,
+      "repeatTemplateAllowedWithNewCycleIds": true,
+      "cycleContractFocusAndTerminalStateSnapshotIsImmutableUntilResolution": true
+    },
+    "settlement": {
+      "fareRuleSource": "campaign.creditsPerOnTimePerson",
+      "salePriceSource": "goods.salePriceCredits",
+      "wholesaleCostSource": "goods.wholesaleCostCredits",
+      "clearBonusesEnabled": false,
+      "trustRewards": 0,
+      "flatCredits": 0,
+      "failedAttemptPolicy": "settle_eligible_transactions_once_and_preserve_prior_committed_terminal_results",
+      "duplicateCommitPolicy": "no_op",
+      "pausedOrClosedTimePays": false,
+      "offlineProgressEnabled": false
+    },
+    "endgameCharter": {
+      "id": "coastal-service-charter",
+      "cycleCount": 5,
+      "requiresAllCommissionedNetworkTerminals": true,
+      "focusTerminalRotates": true,
+      "usesSavedCampaignLayoutsStockUpgradesReputationAndCredits": true,
+      "additionalCredits": 0,
+      "additionalTrust": 0,
+      "results": "local_medals_and_best_result_only",
+      "failedCyclePolicy": "retry_failed_cycle_without_discarding_prior_settled_cycles_or_assets",
+      "contentOwnsContractSequenceAndMedalThresholds": true
+    },
+    "stockRunnerBaseCratesPerTerminalCycle": 4,
+    "stockRunnerTransferFixtureId": "stock-runner",
+    "stockRunnerTransferRequiresPositivePar": true
+  },
+  "upgradeProgression": {
+    "nodeCount": 24,
+    "purchaseLevelCount": 36,
+    "branchCount": 4,
+    "nodesWithTwoLevels": 12,
+    "nodesWithOneLevel": 12,
+    "branches": [
+      {
+        "id": "passenger-flow",
+        "name": "Passenger Flow",
+        "nodeIds": [
+          "flow-service-tempo",
+          "flow-queue-resilience",
+          "flow-gate-throughput",
+          "flow-step-free-routing",
+          "flow-coastal-cover",
+          "flow-queue-rail-handling"
+        ]
+      },
+      {
+        "id": "commerce",
+        "name": "Commerce",
+        "nodeIds": [
+          "commerce-concession-throughput",
+          "commerce-stock-par",
+          "commerce-warehouse-capacity",
+          "commerce-parcel-pickup",
+          "commerce-bulk-ordering",
+          "commerce-market-lane-capacity"
+        ]
+      },
+      {
+        "id": "automation",
+        "name": "Automation",
+        "nodeIds": [
+          "automation-gate-assignment",
+          "automation-remote-throughput",
+          "automation-dispatch-capacity",
+          "automation-stock-transfer",
+          "automation-policy-preset",
+          "automation-bottleneck-report"
+        ]
+      },
+      {
+        "id": "network",
+        "name": "Network",
+        "nodeIds": [
+          "east-wing-expansion",
+          "second-east-wing-expansion",
+          "network-reputation-hold",
+          "network-demand-forecast",
+          "network-shared-stock-planning",
+          "network-charter-readiness"
+        ]
+      }
+    ],
+    "rules": {
+      "costCurrency": "CR",
+      "trustUnlocksAreNonSpendable": true,
+      "purchaseTiming": "between_resolved_operations_or_network_cycles_only",
+      "noDebt": true,
+      "perTerminalNodeLevelsPersistOnTheSelectedTerminal": true,
+      "campaignGlobalNodeLevelsPersistAcrossTerminals": true,
+      "effectResolution": "sum_additive_effects_then_apply_each_metric_cap_once; never multiply node or synergy effects",
+      "prerequisiteResolution": "all listed node level prerequisites and trust/milestone unlocks must be met",
+      "respec": {
+        "enabled": true,
+        "salvagePercent": 80,
+        "availableBetweenOperationsOrCyclesOnly": true,
+        "noDebt": true,
+        "cascadeToDependentLevels": true,
+        "refundIsAtomic": true,
+        "recalculateSynergiesAfterRefund": true,
+        "doesNotGrantTrust": true,
+        "refundRule": "refund configured percentage of each removed level paid cost; remove dependent levels in reverse prerequisite order and refund them in the same transaction"
+      },
+      "expectedPaybackCycleRanges": {
+        "commonThroughputOrCommerce": {
+          "minimum": 2,
+          "maximum": 6
+        },
+        "majorExpansionOrNetwork": {
+          "minimum": 5,
+          "maximum": 10
+        }
+      },
+      "paybackEvidenceStatus": "provisional_target_only; modeled from actual active-cycle event income and sunk CR, not guaranteed",
+      "requiredFor60PercentAuthoredClear": false
+    },
+    "metricCaps": [
+      {
+        "id": "service-time-reduction",
+        "metricId": "serviceTimeReductionBasisPoints",
+        "maximumValue": 2500
+      },
+      {
+        "id": "mandatory-queue-patience",
+        "metricId": "mandatoryQueuePatienceSecondsAdd",
+        "maximumValue": 8
+      },
+      {
+        "id": "gate-boarding-capacity",
+        "metricId": "gateBoardingCapacityPeopleAdd",
+        "maximumValue": 4
+      },
+      {
+        "id": "walking-ticks-per-cell",
+        "metricId": "walkTicksPerCellReduction",
+        "maximumValue": 1
+      },
+      {
+        "id": "exposed-cell-delay",
+        "metricId": "exposedCellDelayTicksReduction",
+        "maximumValue": 1
+      },
+      {
+        "id": "stock-par-capacity",
+        "metricId": "maximumStockParPerGoodAdd",
+        "maximumValue": 4
+      },
+      {
+        "id": "owned-inventory-capacity",
+        "metricId": "maximumOwnedInventoryCratesAdd",
+        "maximumValue": 8
+      },
+      {
+        "id": "warehouse-capacity",
+        "metricId": "warehouseCapacityCratesAdd",
+        "maximumValue": 8
+      },
+      {
+        "id": "stock-order-batch",
+        "metricId": "stockOrderBatchCratesAdd",
+        "maximumValue": 4
+      },
+      {
+        "id": "market-lane-queue-slots",
+        "metricId": "marketLaneQueueSlotsAdd",
+        "maximumValue": 2
+      },
+      {
+        "id": "remote-service-time-reduction",
+        "metricId": "remoteServiceTimeReductionBasisPoints",
+        "maximumValue": 1500
+      },
+      {
+        "id": "dispatch-orders-per-shift",
+        "metricId": "dispatchOrdersPerShiftAdd",
+        "maximumValue": 2
+      },
+      {
+        "id": "stock-runner-cycle-transfer",
+        "metricId": "stockRunnerCratesPerCycleAdd",
+        "maximumValue": 6
+      },
+      {
+        "id": "automation-policy-presets",
+        "metricId": "automationPolicyPresetSlotsAdd",
+        "maximumValue": 2
+      },
+      {
+        "id": "network-bottleneck-metrics",
+        "metricId": "networkBottleneckMetricsAdd",
+        "maximumValue": 3
+      },
+      {
+        "id": "terminal-layout-width",
+        "metricId": "layoutWidthCellsSet",
+        "maximumValue": 16
+      },
+      {
+        "id": "terminal-build-slot-pairs",
+        "metricId": "buildSlotPairsAdd",
+        "maximumValue": 2
+      },
+      {
+        "id": "reputation-hold-capability",
+        "metricId": "reputationHoldCyclesConfigurable",
+        "maximumValue": 1
+      },
+      {
+        "id": "reputation-hold-forecast",
+        "metricId": "reputationHoldForecastCyclesAdd",
+        "maximumValue": 1
+      },
+      {
+        "id": "demand-forecast-horizon",
+        "metricId": "demandForecastCyclesAdd",
+        "maximumValue": 3
+      },
+      {
+        "id": "charter-readiness-checks",
+        "metricId": "charterReadinessChecksAdd",
+        "maximumValue": 4
+      },
+      {
+        "id": "east-wing-legal-cells",
+        "metricId": "legalGridCellsAdd",
+        "maximumValue": 32
+      },
+      {
+        "id": "automated-gate-assignments",
+        "metricId": "automatedGateAssignmentsPerShiftAdd",
+        "maximumValue": 2
+      }
+    ],
+    "branchNodeCounts": {
+      "passenger-flow": 6,
+      "commerce": 6,
+      "automation": 6,
+      "network": 6
+    }
+  },
+  "migration": {
+    "fromDataId": "economy.v2",
+    "toDataId": "economy.v3",
+    "saveVersionAction": "preserve_existing_credits_trust_inventory_layouts_and_fixture_ownership; add empty per-terminal upgrade levels and network-cycle sequence 0; mark campaign first-clear claims for completed wave IDs",
+    "legacyMasteryClaims": "derive already-awarded mastery count as clamp(legacyTrust - completedFirstClearCount, 0, completedFirstClearCount); assign those claims to completed wave IDs in stable ordinal order; preserve aggregate Trust unchanged",
+    "legacyRepeatableModeState": "do_not_award_backdated_network_cycle currency; new cycle sequence begins at 0 after explicit Tinbell commission migration",
+    "unknownOrInconsistentLegacyState": "preserve legacy Trust and balances; never issue compensating currency; record migration diagnostic and prevent claim duplication"
+  },
+  "gateAssignmentPolicies": [
+    {
+      "id": "balanced_gate_load",
+      "unlockedByNodeId": "automation-gate-assignment",
+      "requiredFixtureId": "dispatch-board",
+      "primaryMetric": "projected_gate_load_ratio",
+      "tieBreakOrder": [
+        "earliest_departure",
+        "gate_id"
+      ]
+    },
+    {
+      "id": "gate_earliest_departure",
+      "unlockedByNodeId": "automation-gate-assignment",
+      "requiredFixtureId": "dispatch-board",
+      "primaryMetric": "projected_completion_tick",
+      "tieBreakOrder": [
+        "gate_id"
+      ]
+    }
+  ],
+  "researchNodes": [
+    {
+      "id": "flow-service-tempo",
+      "name": "Service Tempo",
+      "branchId": "passenger-flow",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        70,
+        105
+      ],
+      "unlock": {
+        "requiredTrust": 0,
+        "capabilityId": "reduced_mandatory_service_duration"
+      },
+      "prerequisites": [],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "reduce_service_duration",
+              "metricId": "serviceTimeReductionBasisPoints",
+              "operation": "add",
+              "value": 500,
+              "unit": "basis_points",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "service-time-reduction"
+              },
+              "appliesTo": "all_service_fixtures"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "reduce_service_duration",
+              "metricId": "serviceTimeReductionBasisPoints",
+              "operation": "add",
+              "value": 500,
+              "unit": "basis_points",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "service-time-reduction"
+              },
+              "appliesTo": "all_service_fixtures"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-queue-resilience",
+      "name": "Queue Resilience",
+      "branchId": "passenger-flow",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        65,
+        95
+      ],
+      "unlock": {
+        "requiredTrust": 3,
+        "capabilityId": "extended_mandatory_queue_patience"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "flow-service-tempo",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "extend_queue_patience",
+              "metricId": "mandatoryQueuePatienceSecondsAdd",
+              "operation": "add",
+              "value": 4,
+              "unit": "seconds",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "mandatory-queue-patience"
+              },
+              "appliesTo": "mandatory_service_queues"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "extend_queue_patience",
+              "metricId": "mandatoryQueuePatienceSecondsAdd",
+              "operation": "add",
+              "value": 4,
+              "unit": "seconds",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "mandatory-queue-patience"
+              },
+              "appliesTo": "mandatory_service_queues"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-gate-throughput",
+      "name": "Gate Throughput",
+      "branchId": "passenger-flow",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        110,
+        160
+      ],
+      "unlock": {
+        "requiredTrust": 6,
+        "capabilityId": "increased_gate_people_capacity"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "flow-queue-resilience",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "increase_gate_capacity",
+              "metricId": "gateBoardingCapacityPeopleAdd",
+              "operation": "add",
+              "value": 2,
+              "unit": "people",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "gate-boarding-capacity"
+              },
+              "appliesTo": "each_installed_gate"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "increase_gate_capacity",
+              "metricId": "gateBoardingCapacityPeopleAdd",
+              "operation": "add",
+              "value": 2,
+              "unit": "people",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "gate-boarding-capacity"
+              },
+              "appliesTo": "each_installed_gate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-step-free-routing",
+      "name": "Step-Free Routing",
+      "branchId": "passenger-flow",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        95
+      ],
+      "unlock": {
+        "requiredTrust": 10,
+        "capabilityId": "faster_accessible_routes"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "flow-gate-throughput",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "reduce_walking_ticks",
+              "metricId": "walkTicksPerCellReduction",
+              "operation": "add",
+              "value": 1,
+              "unit": "ticks_per_cell",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "walking-ticks-per-cell"
+              },
+              "appliesTo": "all_legal_routes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-coastal-cover",
+      "name": "Coastal Cover",
+      "branchId": "passenger-flow",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        90
+      ],
+      "unlock": {
+        "requiredTrust": 14,
+        "capabilityId": "weather_resilient_exposed_path"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "flow-step-free-routing",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "reduce_exposed_cell_delay",
+              "metricId": "exposedCellDelayTicksReduction",
+              "operation": "add",
+              "value": 1,
+              "unit": "ticks_per_cell",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "exposed-cell-delay"
+              },
+              "appliesTo": "all_weather_exposed_cells"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flow-queue-rail-handling",
+      "name": "Queue Rail Handling",
+      "branchId": "passenger-flow",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        90
+      ],
+      "unlock": {
+        "requiredTrust": 18,
+        "capabilityId": "queue_rail_service_rate_bonus"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "flow-coastal-cover",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "improve_queue_rail_service_time",
+              "metricId": "serviceTimeReductionBasisPoints",
+              "operation": "add",
+              "value": 500,
+              "unit": "basis_points",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "service-time-reduction"
+              },
+              "appliesTo": "queue_rail_adjacent_service"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commerce-concession-throughput",
+      "name": "Concession Throughput",
+      "branchId": "commerce",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        65,
+        95
+      ],
+      "unlock": {
+        "requiredTrust": 0,
+        "capabilityId": "faster_existing_concession_service"
+      },
+      "prerequisites": [],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "reduce_concession_duration",
+              "metricId": "serviceTimeReductionBasisPoints",
+              "operation": "add",
+              "value": 500,
+              "unit": "basis_points",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "service-time-reduction"
+              },
+              "appliesTo": "tea_snack_and_parcel_services"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "reduce_concession_duration",
+              "metricId": "serviceTimeReductionBasisPoints",
+              "operation": "add",
+              "value": 500,
+              "unit": "basis_points",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "service-time-reduction"
+              },
+              "appliesTo": "tea_snack_and_parcel_services"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commerce-stock-par",
+      "name": "Stock Par Capacity",
+      "branchId": "commerce",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        60,
+        85
+      ],
+      "unlock": {
+        "requiredTrust": 4,
+        "capabilityId": "higher_good_par_settings"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "commerce-concession-throughput",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "increase_good_par",
+              "metricId": "maximumStockParPerGoodAdd",
+              "operation": "add",
+              "value": 2,
+              "unit": "crates",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "stock-par-capacity"
+              },
+              "appliesTo": "each_good"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "increase_good_par",
+              "metricId": "maximumStockParPerGoodAdd",
+              "operation": "add",
+              "value": 2,
+              "unit": "crates",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "stock-par-capacity"
+              },
+              "appliesTo": "each_good"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commerce-warehouse-capacity",
+      "name": "Warehouse Capacity",
+      "branchId": "commerce",
+      "purchaseScope": "campaign_global",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        110,
+        160
+      ],
+      "unlock": {
+        "requiredTrust": 8,
+        "capabilityId": "larger_shared_stock_pool"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "commerce-stock-par",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "increase_shared_stock_cap",
+              "metricId": "maximumOwnedInventoryCratesAdd",
+              "operation": "add",
+              "value": 4,
+              "unit": "crates",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "owned-inventory-capacity"
+              },
+              "appliesTo": "shared_warehouse_and_terminals"
+            },
+            {
+              "effectId": "increase_warehouse_location_cap",
+              "metricId": "warehouseCapacityCratesAdd",
+              "operation": "add",
+              "value": 4,
+              "unit": "crates",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "warehouse-capacity"
+              },
+              "appliesTo": "shared_warehouse_location_only"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "increase_shared_stock_cap",
+              "metricId": "maximumOwnedInventoryCratesAdd",
+              "operation": "add",
+              "value": 4,
+              "unit": "crates",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "owned-inventory-capacity"
+              },
+              "appliesTo": "shared_warehouse_and_terminals"
+            },
+            {
+              "effectId": "increase_warehouse_location_cap",
+              "metricId": "warehouseCapacityCratesAdd",
+              "operation": "add",
+              "value": 4,
+              "unit": "crates",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "warehouse-capacity"
+              },
+              "appliesTo": "shared_warehouse_location_only"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commerce-parcel-pickup",
+      "name": "Parcel Pickup Flow",
+      "branchId": "commerce",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        95
+      ],
+      "unlock": {
+        "requiredTrust": 12,
+        "capabilityId": "faster_parcel_locker_service"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "commerce-warehouse-capacity",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "reduce_parcel_duration",
+              "metricId": "serviceTimeReductionBasisPoints",
+              "operation": "add",
+              "value": 1000,
+              "unit": "basis_points",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "service-time-reduction"
+              },
+              "appliesTo": "parcel_locker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commerce-bulk-ordering",
+      "name": "Bulk Ordering",
+      "branchId": "commerce",
+      "purchaseScope": "campaign_global",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        75
+      ],
+      "unlock": {
+        "requiredTrust": 16,
+        "capabilityId": "larger_stock_order_batch"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "commerce-parcel-pickup",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "convenience_only",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "increase_stock_order_batch",
+              "metricId": "stockOrderBatchCratesAdd",
+              "operation": "add",
+              "value": 4,
+              "unit": "crates_per_action",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "stock-order-batch"
+              },
+              "appliesTo": "planning_stock_orders"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "commerce-market-lane-capacity",
+      "name": "Market Lane Capacity",
+      "branchId": "commerce",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        120
+      ],
+      "unlock": {
+        "requiredTrust": 20,
+        "capabilityId": "additional_market_lane_queue_capacity"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "commerce-bulk-ordering",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "increase_market_lane_queue_slots",
+              "metricId": "marketLaneQueueSlotsAdd",
+              "operation": "add",
+              "value": 2,
+              "unit": "waiting_party_slots",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "market-lane-queue-slots"
+              },
+              "appliesTo": "when_second_market_lane_is_installed"
+            },
+            {
+              "effectId": "reduce_market_lane_service_duration",
+              "metricId": "serviceTimeReductionBasisPoints",
+              "operation": "add",
+              "value": 500,
+              "unit": "basis_points",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "service-time-reduction"
+              },
+              "appliesTo": "when_second_market_lane_is_installed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation-gate-assignment",
+      "name": "Gate Assignment Autopilot",
+      "branchId": "automation",
+      "purchaseScope": "campaign_global",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        65,
+        90
+      ],
+      "unlock": {
+        "requiredTrust": 3,
+        "capabilityId": "deterministic_automatic_gate_assignment",
+        "gateAssignmentPolicyIds": [
+          "balanced_gate_load",
+          "gate_earliest_departure"
+        ]
+      },
+      "prerequisites": [],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "automate_gate_assignment",
+              "metricId": "automatedGateAssignmentsPerShiftAdd",
+              "operation": "add",
+              "value": 1,
+              "unit": "assignments_per_shift",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "automated-gate-assignments"
+              },
+              "appliesTo": "focus_campaign_and_network_operation"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "automate_gate_assignment",
+              "metricId": "automatedGateAssignmentsPerShiftAdd",
+              "operation": "add",
+              "value": 1,
+              "unit": "assignments_per_shift",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "automated-gate-assignments"
+              },
+              "appliesTo": "focus_campaign_and_network_operation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation-remote-throughput",
+      "name": "Remote Service Throughput",
+      "branchId": "automation",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        80,
+        120
+      ],
+      "unlock": {
+        "requiredTrust": 7,
+        "capabilityId": "faster_remote_local_service"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "automation-gate-assignment",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "reduce_remote_service_duration",
+              "metricId": "remoteServiceTimeReductionBasisPoints",
+              "operation": "add",
+              "value": 500,
+              "unit": "basis_points",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "remote-service-time-reduction"
+              },
+              "appliesTo": "automated_terminals_only"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "reduce_remote_service_duration",
+              "metricId": "remoteServiceTimeReductionBasisPoints",
+              "operation": "add",
+              "value": 500,
+              "unit": "basis_points",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "remote-service-time-reduction"
+              },
+              "appliesTo": "automated_terminals_only"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation-dispatch-capacity",
+      "name": "Dispatch Capacity",
+      "branchId": "automation",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        75,
+        110
+      ],
+      "unlock": {
+        "requiredTrust": 11,
+        "capabilityId": "additional_focus_dispatch_orders"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "automation-remote-throughput",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "increase_dispatch_orders",
+              "metricId": "dispatchOrdersPerShiftAdd",
+              "operation": "add",
+              "value": 1,
+              "unit": "orders",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "dispatch-orders-per-shift"
+              },
+              "appliesTo": "focus_terminal_capped_by_global_limit"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "increase_dispatch_orders",
+              "metricId": "dispatchOrdersPerShiftAdd",
+              "operation": "add",
+              "value": 1,
+              "unit": "orders",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "dispatch-orders-per-shift"
+              },
+              "appliesTo": "focus_terminal_capped_by_global_limit"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation-stock-transfer",
+      "name": "Automated Stock Transfer",
+      "branchId": "automation",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        105
+      ],
+      "unlock": {
+        "requiredTrust": 15,
+        "capabilityId": "stock_runner_for_automated_cycles"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "automation-dispatch-capacity",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "increase_stock_runner_transfer",
+              "metricId": "stockRunnerCratesPerCycleAdd",
+              "operation": "add",
+              "value": 2,
+              "unit": "crates",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "stock-runner-cycle-transfer"
+              },
+              "appliesTo": "automated_network_cycle_with_stock_runner_fixture_and_positive_par"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation-policy-preset",
+      "name": "Saved Policy Presets",
+      "branchId": "automation",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        85
+      ],
+      "unlock": {
+        "requiredTrust": 20,
+        "capabilityId": "save_deterministic_automation_policy_presets"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "automation-stock-transfer",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "convenience_only",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "add_policy_presets",
+              "metricId": "automationPolicyPresetSlotsAdd",
+              "operation": "add",
+              "value": 2,
+              "unit": "presets",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "automation-policy-presets"
+              },
+              "appliesTo": "terminal_policy_configuration"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "automation-bottleneck-report",
+      "name": "Bottleneck Report",
+      "branchId": "automation",
+      "purchaseScope": "campaign_global",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        65
+      ],
+      "unlock": {
+        "requiredTrust": 24,
+        "capabilityId": "cross_terminal_bottleneck_diagnostics"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "automation-policy-preset",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "convenience_only",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "add_report_metrics",
+              "metricId": "networkBottleneckMetricsAdd",
+              "operation": "add",
+              "value": 3,
+              "unit": "metrics",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "network-bottleneck-metrics"
+              },
+              "appliesTo": "active_network_cycle_report"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "east-wing-expansion",
+      "name": "East Wing Expansion",
+      "branchId": "network",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        320
+      ],
+      "unlock": {
+        "requiredTrust": 12,
+        "capabilityId": "expand_terminal_to_14_by_8",
+        "requiredCampaignMilestone": "TINBELL_06_CLEARED"
+      },
+      "prerequisites": [],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "expand_layout",
+              "metricId": "layoutWidthCellsSet",
+              "operation": "set",
+              "value": 14,
+              "unit": "cells",
+              "stacking": {
+                "rule": "unique_set",
+                "capMetricId": "terminal-layout-width"
+              },
+              "appliesTo": "terminal_layout"
+            },
+            {
+              "effectId": "add_build_slots",
+              "metricId": "buildSlotPairsAdd",
+              "operation": "add",
+              "value": 1,
+              "unit": "fixture_pairs",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "terminal-build-slot-pairs"
+              },
+              "appliesTo": "terminal_layout"
+            },
+            {
+              "effectId": "add_east_wing_cells",
+              "metricId": "legalGridCellsAdd",
+              "operation": "add",
+              "value": 16,
+              "unit": "cells",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "east-wing-legal-cells"
+              },
+              "appliesTo": "validated_terminal_expansion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "second-east-wing-expansion",
+      "name": "Second East Wing Expansion",
+      "branchId": "network",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        800
+      ],
+      "unlock": {
+        "requiredTrust": 24,
+        "capabilityId": "expand_terminal_to_16_by_8",
+        "requiredCampaignMilestone": "TINBELL_06_CLEARED"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "east-wing-expansion",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "expand_layout",
+              "metricId": "layoutWidthCellsSet",
+              "operation": "set",
+              "value": 16,
+              "unit": "cells",
+              "stacking": {
+                "rule": "unique_set",
+                "capMetricId": "terminal-layout-width"
+              },
+              "appliesTo": "terminal_layout"
+            },
+            {
+              "effectId": "add_build_slots",
+              "metricId": "buildSlotPairsAdd",
+              "operation": "add",
+              "value": 1,
+              "unit": "fixture_pairs",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "terminal-build-slot-pairs"
+              },
+              "appliesTo": "terminal_layout"
+            },
+            {
+              "effectId": "add_east_wing_cells",
+              "metricId": "legalGridCellsAdd",
+              "operation": "add",
+              "value": 16,
+              "unit": "cells",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "east-wing-legal-cells"
+              },
+              "appliesTo": "validated_terminal_expansion"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-reputation-hold",
+      "name": "Reputation Hold",
+      "branchId": "network",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        75,
+        110
+      ],
+      "unlock": {
+        "requiredTrust": 12,
+        "capabilityId": "choose_when_route_reputation_grows"
+      },
+      "prerequisites": [],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "add_reputation_hold_controls",
+              "metricId": "reputationHoldCyclesConfigurable",
+              "operation": "add",
+              "value": 1,
+              "unit": "boolean_capability",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "reputation-hold-capability"
+              },
+              "appliesTo": "terminal_route_reputation"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "add_reputation_hold_controls",
+              "metricId": "reputationHoldForecastCyclesAdd",
+              "operation": "add",
+              "value": 1,
+              "unit": "cycles",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "reputation-hold-forecast"
+              },
+              "appliesTo": "terminal_route_reputation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-demand-forecast",
+      "name": "Demand Forecast Horizon",
+      "branchId": "network",
+      "purchaseScope": "per_terminal",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        70,
+        105
+      ],
+      "unlock": {
+        "requiredTrust": 18,
+        "capabilityId": "longer_deterministic_demand_forecast"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "network-reputation-hold",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "convenience_only",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "extend_demand_forecast",
+              "metricId": "demandForecastCyclesAdd",
+              "operation": "add",
+              "value": 1,
+              "unit": "cycles",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "demand-forecast-horizon"
+              },
+              "appliesTo": "terminal_network_map"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "extend_demand_forecast",
+              "metricId": "demandForecastCyclesAdd",
+              "operation": "add",
+              "value": 1,
+              "unit": "cycles",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "demand-forecast-horizon"
+              },
+              "appliesTo": "terminal_network_map"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-shared-stock-planning",
+      "name": "Shared Stock Planning",
+      "branchId": "network",
+      "purchaseScope": "campaign_global",
+      "maximumLevel": 2,
+      "levelCostsCredits": [
+        95,
+        140
+      ],
+      "unlock": {
+        "requiredTrust": 24,
+        "capabilityId": "cross_terminal_stock_allocation_rules"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "network-demand-forecast",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "operational",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "increase_network_stock_runner_transfer",
+              "metricId": "stockRunnerCratesPerCycleAdd",
+              "operation": "add",
+              "value": 2,
+              "unit": "crates_per_terminal_cycle",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "stock-runner-cycle-transfer"
+              },
+              "appliesTo": "all_automated_network_cycles_with_stock_runner_fixture_and_positive_par"
+            }
+          ]
+        },
+        {
+          "level": 2,
+          "effects": [
+            {
+              "effectId": "increase_network_stock_runner_transfer",
+              "metricId": "stockRunnerCratesPerCycleAdd",
+              "operation": "add",
+              "value": 2,
+              "unit": "crates_per_terminal_cycle",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "stock-runner-cycle-transfer"
+              },
+              "appliesTo": "all_automated_network_cycles_with_stock_runner_fixture_and_positive_par"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "network-charter-readiness",
+      "name": "Charter Readiness",
+      "branchId": "network",
+      "purchaseScope": "campaign_global",
+      "maximumLevel": 1,
+      "levelCostsCredits": [
+        155
+      ],
+      "unlock": {
+        "requiredTrust": 30,
+        "capabilityId": "coastal_charter_network_readiness_report"
+      },
+      "prerequisites": [
+        {
+          "nodeId": "network-shared-stock-planning",
+          "requiredLevel": 1
+        }
+      ],
+      "valueKind": "convenience_only",
+      "levelEffects": [
+        {
+          "level": 1,
+          "effects": [
+            {
+              "effectId": "add_charter_readiness_report",
+              "metricId": "charterReadinessChecksAdd",
+              "operation": "add",
+              "value": 4,
+              "unit": "checks",
+              "stacking": {
+                "rule": "additive_capped",
+                "capMetricId": "charter-readiness-checks"
+              },
+              "appliesTo": "coastal_service_charter"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "synergies": [
+    {
+      "id": "synergy-flow-remote-service",
+      "name": "Coordinated Service Tempo",
+      "scope": "per_terminal",
+      "requires": [
+        {
+          "nodeId": "flow-service-tempo",
+          "minimumLevel": 1
+        },
+        {
+          "nodeId": "automation-remote-throughput",
+          "minimumLevel": 1
+        }
+      ],
+      "effect": {
+        "effectId": "synergy_service_reduction",
+        "metricId": "serviceTimeReductionBasisPoints",
+        "operation": "add",
+        "value": 300,
+        "unit": "basis_points",
+        "stacking": {
+          "rule": "additive_capped",
+          "capMetricId": "service-time-reduction"
+        },
+        "appliesTo": "focus_and_automated_terminals"
+      },
+      "stackingRule": "add_to_base_and_node_reductions_then_apply_cap"
+    },
+    {
+      "id": "synergy-commerce-stock-transfer",
+      "name": "Prepared Market Stock",
+      "scope": "per_terminal",
+      "requires": [
+        {
+          "nodeId": "commerce-stock-par",
+          "minimumLevel": 1
+        },
+        {
+          "nodeId": "automation-stock-transfer",
+          "minimumLevel": 1
+        }
+      ],
+      "effect": {
+        "effectId": "synergy_stock_transfer",
+        "metricId": "stockRunnerCratesPerCycleAdd",
+        "operation": "add",
+        "value": 2,
+        "unit": "crates",
+        "stacking": {
+          "rule": "additive_capped",
+          "capMetricId": "stock-runner-cycle-transfer"
+        },
+        "appliesTo": "configured_terminal_par"
+      },
+      "stackingRule": "add_to_transfer_allowance_then_apply_cap"
+    },
+    {
+      "id": "synergy-flow-expanded-gate",
+      "name": "Expanded Gate Approach",
+      "scope": "per_terminal",
+      "requires": [
+        {
+          "nodeId": "flow-gate-throughput",
+          "minimumLevel": 1
+        },
+        {
+          "nodeId": "east-wing-expansion",
+          "minimumLevel": 1
+        }
+      ],
+      "effect": {
+        "effectId": "synergy_gate_capacity",
+        "metricId": "gateBoardingCapacityPeopleAdd",
+        "operation": "add",
+        "value": 2,
+        "unit": "people",
+        "stacking": {
+          "rule": "additive_capped",
+          "capMetricId": "gate-boarding-capacity"
+        },
+        "appliesTo": "installed_gates"
+      },
+      "stackingRule": "add_to_gate_capacity_then_apply_global_cap"
+    },
+    {
+      "id": "synergy-network-commerce-forecast",
+      "name": "Network Inventory Preview",
+      "scope": "per_terminal",
+      "requires": [
+        {
+          "nodeId": "commerce-warehouse-capacity",
+          "minimumLevel": 1
+        },
+        {
+          "nodeId": "network-demand-forecast",
+          "minimumLevel": 1
+        }
+      ],
+      "effect": {
+        "effectId": "synergy_stock_forecast",
+        "metricId": "demandForecastCyclesAdd",
+        "operation": "add",
+        "value": 1,
+        "unit": "cycles",
+        "stacking": {
+          "rule": "additive_capped",
+          "capMetricId": "demand-forecast-horizon"
+        },
+        "appliesTo": "shared_stock_forecast"
+      },
+      "stackingRule": "add_to_forecast_horizon_then_apply_cap"
+    }
+  ]
+}

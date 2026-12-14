@@ -1,0 +1,338 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://last-stop-market.invalid/schemas/save_data.schema.json",
+  "title": "Last Stop Market campaign and network checkpoint",
+  "description": "Version-3 draft. Persists stable campaign state, one open network or Coastal Charter cycle checkpoint, and bounded Charter attempt/best records; active simulation ticks and provisional events are not persisted.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "profileId", "gameBuildVersion", "contentBundleId", "contentBundleHash", "savedUtc", "payload", "checksum"],
+  "properties": {
+    "schemaVersion": { "const": 3 },
+    "profileId": { "$ref": "#/$defs/id" },
+    "gameBuildVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "contentBundleId": { "$ref": "#/$defs/id" },
+    "contentBundleHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "savedUtc": { "type": "string", "format": "date-time", "maxLength": 64 },
+    "payload": { "$ref": "#/$defs/payload" },
+    "checksum": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" },
+    "idList": { "type": "array", "uniqueItems": true, "maxItems": 256, "items": { "$ref": "#/$defs/id" } },
+    "cell": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y"],
+      "properties": { "x": { "type": "integer", "minimum": 0, "maximum": 15 }, "y": { "type": "integer", "minimum": 0, "maximum": 7 } }
+    },
+    "itemQuantity": {
+      "type": "object", "additionalProperties": false, "required": ["itemId", "quantity"],
+      "properties": { "itemId": { "$ref": "#/$defs/id" }, "quantity": { "type": "integer", "minimum": 0, "maximum": 24 } }
+    },
+    "fixture": {
+      "type": "object", "additionalProperties": false,
+      "required": ["instanceId", "definitionId", "anchor", "quarterTurns"],
+      "properties": {
+        "instanceId": { "$ref": "#/$defs/id" }, "definitionId": { "$ref": "#/$defs/id" },
+        "anchor": { "$ref": "#/$defs/cell" }, "quarterTurns": { "type": "integer", "minimum": 0, "maximum": 3 },
+        "attachedServiceInstanceId": { "$ref": "#/$defs/id" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "definitionId": { "const": "queue-rails" } }, "required": ["definitionId"] },
+          "then": { "required": ["attachedServiceInstanceId"] },
+          "else": { "not": { "required": ["attachedServiceInstanceId"] } }
+        }
+      ]
+    },
+    "terminal": {
+      "type": "object", "additionalProperties": false,
+      "required": ["terminalId", "layoutId", "commissioned", "networkMode", "routeReputation", "reputationProgressCycles", "fixtures", "upgradeLevels", "automationPolicies", "parLevels", "inventory", "expansionIds"],
+      "properties": {
+        "terminalId": { "$ref": "#/$defs/id" }, "layoutId": { "$ref": "#/$defs/id" },
+        "commissioned": { "type": "boolean" },
+        "networkMode": { "enum": ["active", "automated", "standby"] },
+        "routeReputation": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "reputationProgressCycles": { "type": "integer", "minimum": 0, "maximum": 2 },
+        "fixtures": { "type": "array", "maxItems": 96, "items": { "$ref": "#/$defs/fixture" } },
+        "upgradeLevels": { "type": "object", "maxProperties": 256, "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" }, "additionalProperties": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 } },
+        "automationPolicies": { "type": "object", "maxProperties": 256, "propertyNames": { "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$" }, "additionalProperties": { "$ref": "#/$defs/id" } },
+        "parLevels": { "type": "array", "maxItems": 256, "items": { "type": "object", "additionalProperties": false, "required": ["itemId", "par"], "properties": { "itemId": { "$ref": "#/$defs/id" }, "par": { "type": "integer", "minimum": 0, "maximum": 12 } } } },
+        "inventory": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/itemQuantity" } },
+        "expansionIds": { "type": "array", "uniqueItems": true, "maxItems": 2, "items": { "$ref": "#/$defs/id" } }
+      }
+    },
+    "claim": {
+      "type": "object", "additionalProperties": false, "required": ["scopeType", "scopeId", "terminalId", "eventId", "claimId", "claimKind"],
+      "properties": {
+        "scopeType": { "enum": ["authored-operation", "network-cycle"] }, "scopeId": { "$ref": "#/$defs/id" },
+        "terminalId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }, "partyId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] }, "eventId": { "$ref": "#/$defs/id" },
+        "claimId": { "$ref": "#/$defs/id" }, "claimKind": { "enum": ["fare", "sale", "stock-consumption", "first-clear", "mastery"] }
+      },
+      "allOf": [{
+        "if": { "properties": { "scopeType": { "const": "network-cycle" } }, "required": ["scopeType"] },
+        "then": { "properties": { "terminalId": { "$ref": "#/$defs/id" }, "claimKind": { "enum": ["fare", "sale", "stock-consumption"] } } },
+        "else": { "properties": { "claimKind": { "enum": ["fare", "sale", "stock-consumption", "first-clear", "mastery"] } } }
+      }]
+    },
+    "networkCycleClaim": {
+      "allOf": [
+        { "$ref": "#/$defs/claim" },
+        {
+          "required": ["partyId"],
+          "properties": {
+            "scopeType": { "const": "network-cycle" },
+            "terminalId": { "$ref": "#/$defs/id" },
+            "partyId": { "$ref": "#/$defs/id" },
+            "claimKind": { "enum": ["fare", "sale", "stock-consumption"] }
+          }
+        }
+      ]
+    },
+    "partyScore": {
+      "type": "object", "additionalProperties": false,
+      "required": ["partyId", "onTimePeople", "totalPeople"],
+      "properties": {
+        "partyId": { "$ref": "#/$defs/id" },
+        "onTimePeople": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "totalPeople": { "type": "integer", "minimum": 1, "maximum": 32 }
+      }
+    },
+    "terminalCycleResult": {
+      "type": "object", "additionalProperties": false,
+      "required": ["terminalId", "scenarioId", "outcome", "onTimePeople", "totalPeople", "reportSummary"],
+      "properties": {
+        "terminalId": { "$ref": "#/$defs/id" }, "scenarioId": { "$ref": "#/$defs/id" },
+        "outcome": { "enum": ["cleared", "failed"] },
+        "onTimePeople": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "totalPeople": { "type": "integer", "minimum": 0, "maximum": 32 },
+        "partyResults": { "type": "array", "maxItems": 32, "items": { "$ref": "#/$defs/partyScore" } },
+        "reportSummary": { "$ref": "#/$defs/reportSummary" }
+      }
+    },
+    "charterTerminalCycleResult": {
+      "allOf": [
+        { "$ref": "#/$defs/terminalCycleResult" },
+        { "required": ["partyResults"], "properties": { "partyResults": { "maxItems": 32 } } }
+      ]
+    },
+    "charterCycleRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cycleNumber", "cycleId", "cycleSequence", "networkContractId", "focusTerminalId", "seed", "generatorVersion", "terminalResults"],
+      "properties": {
+        "cycleNumber": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "cycleId": { "$ref": "#/$defs/id" },
+        "cycleSequence": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "networkContractId": { "enum": ["regional-connection", "market-transfer", "weather-rush"] },
+        "focusTerminalId": { "$ref": "#/$defs/id" },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "generatorVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "terminalResults": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/charterTerminalCycleResult" } }
+      }
+    },
+    "orderedCharterCycles": {
+      "type": "array",
+      "prefixItems": [
+        { "allOf": [{ "$ref": "#/$defs/charterCycleRecord" }, { "properties": { "cycleNumber": { "const": 1 } } }] },
+        { "allOf": [{ "$ref": "#/$defs/charterCycleRecord" }, { "properties": { "cycleNumber": { "const": 2 } } }] },
+        { "allOf": [{ "$ref": "#/$defs/charterCycleRecord" }, { "properties": { "cycleNumber": { "const": 3 } } }] },
+        { "allOf": [{ "$ref": "#/$defs/charterCycleRecord" }, { "properties": { "cycleNumber": { "const": 4 } } }] },
+        { "allOf": [{ "$ref": "#/$defs/charterCycleRecord" }, { "properties": { "cycleNumber": { "const": 5 } } }] }
+      ],
+      "items": { "$ref": "#/$defs/charterCycleRecord" }
+    },
+    "charterTerminalScore": {
+      "type": "object", "additionalProperties": false,
+      "required": ["terminalId", "uniqueOnTimePeople", "uniqueGeneratedPeople"],
+      "properties": {
+        "terminalId": { "$ref": "#/$defs/id" },
+        "uniqueOnTimePeople": { "type": "integer", "minimum": 0, "maximum": 160 },
+        "uniqueGeneratedPeople": { "type": "integer", "minimum": 0, "maximum": 160 }
+      }
+    },
+    "coastalCharterBestRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runId", "medalId", "networkUniqueOnTimePeople", "networkUniqueGeneratedPeople", "focusOrder", "terminalScores", "cycleResults"],
+      "properties": {
+        "runId": { "$ref": "#/$defs/id" },
+        "medalId": { "enum": ["bronze", "silver", "gold"] },
+        "networkUniqueOnTimePeople": { "type": "integer", "minimum": 0, "maximum": 800 },
+        "networkUniqueGeneratedPeople": { "type": "integer", "minimum": 0, "maximum": 800 },
+        "focusOrder": { "type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "terminalScores": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/charterTerminalScore" } },
+        "cycleResults": { "$ref": "#/$defs/orderedCharterCycles", "minItems": 5, "maxItems": 5 }
+      }
+    },
+    "coastalCharterAttemptRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runId", "medalId", "networkUniqueOnTimePeople", "networkUniqueGeneratedPeople", "focusOrder", "terminalScores", "cycleResults"],
+      "properties": {
+        "runId": { "$ref": "#/$defs/id" },
+        "medalId": { "enum": ["none", "bronze", "silver", "gold"] },
+        "networkUniqueOnTimePeople": { "type": "integer", "minimum": 0, "maximum": 800 },
+        "networkUniqueGeneratedPeople": { "type": "integer", "minimum": 0, "maximum": 800 },
+        "focusOrder": { "type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "terminalScores": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/charterTerminalScore" } },
+        "cycleResults": { "$ref": "#/$defs/orderedCharterCycles", "minItems": 5, "maxItems": 5 }
+      }
+    },
+    "activeCoastalCharter": {
+      "type": "object", "additionalProperties": false,
+      "required": ["runId", "nextCycleNumber", "focusOrder", "cycleResults"],
+      "properties": {
+        "runId": { "$ref": "#/$defs/id" },
+        "nextCycleNumber": { "type": "integer", "minimum": 1, "maximum": 5 },
+        "focusOrder": { "type": "array", "minItems": 5, "maxItems": 5, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "cycleResults": { "$ref": "#/$defs/orderedCharterCycles", "maxItems": 4 }
+      },
+      "allOf": [
+        { "if": { "properties": { "cycleResults": { "maxItems": 0 } }, "required": ["cycleResults"] }, "then": { "properties": { "nextCycleNumber": { "const": 1 } } } },
+        { "if": { "properties": { "cycleResults": { "minItems": 1, "maxItems": 1 } }, "required": ["cycleResults"] }, "then": { "properties": { "nextCycleNumber": { "const": 2 } } } },
+        { "if": { "properties": { "cycleResults": { "minItems": 2, "maxItems": 2 } }, "required": ["cycleResults"] }, "then": { "properties": { "nextCycleNumber": { "const": 3 } } } },
+        { "if": { "properties": { "cycleResults": { "minItems": 3, "maxItems": 3 } }, "required": ["cycleResults"] }, "then": { "properties": { "nextCycleNumber": { "const": 4 } } } },
+        { "if": { "properties": { "cycleResults": { "minItems": 4, "maxItems": 4 } }, "required": ["cycleResults"] }, "then": { "properties": { "nextCycleNumber": { "const": 5 } } } }
+      ]
+    },
+    "result": {
+      "type": "object", "additionalProperties": false, "required": ["resultId", "resultKind", "mutationSequence", "scenarioId", "attemptIndex", "outcome", "onTimePeople", "totalPeople", "reportSummary", "terminalResults"],
+      "properties": {
+        "resultId": { "$ref": "#/$defs/id" }, "resultKind": { "enum": ["authored-operation", "network-cycle", "coastal-charter-cycle", "challenge", "free-play", "endgame"] },
+        "scenarioId": { "$ref": "#/$defs/id" }, "networkCycleId": { "$ref": "#/$defs/id" }, "networkCycleSequence": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "charterRunId": { "$ref": "#/$defs/id" }, "charterCycleNumber": { "type": "integer", "minimum": 1, "maximum": 5 }, "focusTerminalId": { "$ref": "#/$defs/id" },
+        "terminalResults": { "type": "array", "maxItems": 5, "items": { "$ref": "#/$defs/terminalCycleResult" }, "description": "Network-cycle results contain one entry per participating terminal; semantic validation enforces focus plus commissioned automated terminals." },
+        "cycleClaims": { "type": "array", "maxItems": 480, "items": { "$ref": "#/$defs/networkCycleClaim" }, "description": "Event-level claims for this cycle, retained only with bounded result history. Permanent sequence watermarks prevent replay after pruning." },
+        "attemptIndex": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "mutationSequence": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "outcome": { "enum": ["cleared", "failed", "resolved"] }, "onTimePeople": { "type": "integer", "minimum": 0, "maximum": 160 },
+        "totalPeople": { "type": "integer", "minimum": 0, "maximum": 160 }, "medalId": { "$ref": "#/$defs/id" },
+        "reportSummary": { "$ref": "#/$defs/reportSummary" }
+      },
+      "allOf": [{
+        "if": { "properties": { "resultKind": { "enum": ["network-cycle", "coastal-charter-cycle"] } }, "required": ["resultKind"] },
+        "then": {
+          "required": ["networkCycleId", "networkCycleSequence", "cycleClaims"],
+          "properties": {
+            "outcome": { "const": "resolved" },
+            "terminalResults": { "minItems": 1, "maxItems": 5, "items": { "properties": { "reportSummary": { "properties": { "trustChange": { "const": 0 } } } } } },
+            "cycleClaims": { "maxItems": 480 },
+            "reportSummary": { "properties": { "trustChange": { "const": 0 } } }
+          }
+        },
+        "else": {
+          "properties": { "outcome": { "enum": ["cleared", "failed"] }, "terminalResults": { "maxItems": 0 }, "cycleClaims": { "maxItems": 0 } },
+          "not": { "anyOf": [{ "required": ["networkCycleId"] }, { "required": ["networkCycleSequence"] }, { "required": ["charterRunId"] }, { "required": ["charterCycleNumber"] }, { "required": ["focusTerminalId"] }] }
+        }
+      }, {
+        "if": { "properties": { "resultKind": { "const": "coastal-charter-cycle" } }, "required": ["resultKind"] },
+        "then": {
+          "required": ["charterRunId", "charterCycleNumber", "focusTerminalId"],
+          "properties": { "terminalResults": { "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/charterTerminalCycleResult" } } }
+        },
+        "else": {
+          "not": { "anyOf": [{ "required": ["charterRunId"] }, { "required": ["charterCycleNumber"] }, { "required": ["focusTerminalId"] }] }
+        }
+      }]
+    },
+    "reportSummary": {
+      "type": "object", "additionalProperties": false,
+      "required": ["peopleServed", "peopleBoarded", "departuresMet", "departuresMissed", "completedSales", "salesCredits", "creditsChange", "trustChange", "openingStockCrates", "stockConsumedCrates", "closingStockCrates", "stockPurchaseCredits", "dispatchOrdersUsed", "dispatchOrderTypes", "queueMarshalPivotUsed", "queueDelayTicks", "topCauseIds", "cutoffTimes"],
+      "properties": {
+        "peopleServed": { "type": "integer", "minimum": 0, "maximum": 160 },
+        "peopleBoarded": { "type": "integer", "minimum": 0, "maximum": 160 },
+        "departuresMet": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "departuresMissed": { "type": "integer", "minimum": 0, "maximum": 10 },
+        "completedSales": { "type": "integer", "minimum": 0, "maximum": 160 },
+        "salesCredits": { "type": "integer", "minimum": 0, "maximum": 999999 },
+        "creditsChange": { "type": "integer", "minimum": -999999, "maximum": 999999 },
+        "trustChange": { "type": "integer", "minimum": -60, "maximum": 60 },
+        "openingStockCrates": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "stockConsumedCrates": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "closingStockCrates": { "type": "integer", "minimum": 0, "maximum": 24 },
+        "stockPurchaseCredits": { "type": "integer", "minimum": 0, "maximum": 999999 },
+        "dispatchOrdersUsed": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "dispatchOrderTypes": { "type": "array", "maxItems": 4, "items": { "enum": ["Reroute", "PriorityCall"] } },
+        "queueMarshalPivotUsed": { "type": "boolean" },
+        "queueDelayTicks": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "topCauseIds": { "type": "array", "maxItems": 5, "uniqueItems": true, "items": { "$ref": "#/$defs/id" } },
+        "cutoffTimes": {
+          "type": "array", "maxItems": 10,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["departureId", "authoredCutoffSeconds", "effectiveCutoffSeconds"],
+            "properties": {
+              "departureId": { "$ref": "#/$defs/id" },
+              "authoredCutoffSeconds": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+              "effectiveCutoffSeconds": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+            }
+          }
+        }
+      }
+    },
+    "resolvedFailureCount": {
+      "type": "object", "additionalProperties": false, "required": ["operationId", "count"],
+      "properties": {
+        "operationId": { "$ref": "#/$defs/id", "description": "Must identify an authored campaign operation; validate against the content bundle." },
+        "count": { "type": "integer", "minimum": 1, "maximum": 8 }
+      }
+    },
+    "openNetworkCycle": {
+      "type": "object", "additionalProperties": false,
+      "required": ["activityKind", "cycleId", "cycleSequence", "contractId", "focusTerminalId", "seed", "generatorVersion"],
+      "properties": {
+        "activityKind": { "enum": ["network-cycle", "coastal-charter-cycle"] },
+        "cycleId": { "$ref": "#/$defs/id" },
+        "cycleSequence": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "contractId": { "enum": ["regional-connection", "market-transfer", "weather-rush"] },
+        "focusTerminalId": { "$ref": "#/$defs/id" },
+        "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "generatorVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "charterRunId": { "$ref": "#/$defs/id" },
+        "charterCycleNumber": { "type": "integer", "minimum": 1, "maximum": 5 }
+      },
+      "allOf": [{
+        "if": { "properties": { "activityKind": { "const": "coastal-charter-cycle" } }, "required": ["activityKind"] },
+        "then": { "required": ["charterRunId", "charterCycleNumber"] },
+        "else": { "not": { "anyOf": [{ "required": ["charterRunId"] }, { "required": ["charterCycleNumber"] }] } }
+      }]
+    },
+    "freePlayRecord": {
+      "type": "object", "additionalProperties": false,
+      "required": ["templateId", "generatorVersion", "intensityBandId", "seed", "medalRank", "onTimePeople", "totalPeople", "mandatoryServicesCompleted", "optionalRequestsServed", "dispatchOrdersRemaining", "lastPlayedSequence"],
+      "properties": {
+        "templateId": { "$ref": "#/$defs/id" }, "generatorVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "intensityBandId": { "$ref": "#/$defs/id" }, "seed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "medalRank": { "enum": ["none", "bronze", "silver", "gold"] },
+        "onTimePeople": { "type": "integer", "minimum": 0, "maximum": 48 }, "totalPeople": { "type": "integer", "minimum": 1, "maximum": 48 },
+        "mandatoryServicesCompleted": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }, "optionalRequestsServed": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "dispatchOrdersRemaining": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "lastPlayedSequence": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    },
+    "payload": {
+      "type": "object", "additionalProperties": false,
+      "required": ["campaignId", "campaignStatus", "campaignSeed", "currentTerminalId", "nextShiftId", "nextShiftPlan", "committedMutationSequence", "nextNetworkCycleSequence", "openNetworkCycle", "activeCoastalCharter", "coastalCharterAttempts", "coastalCharterBest", "pendingReportId", "completedShiftIds", "unlockedIds", "unlockedAchievementIds", "milestoneIds", "wallet", "warehouse", "terminals", "settledResults", "claims", "challengeRecords", "freePlayRecords", "endgameRecord", "transactionIds", "migrationHistory"],
+      "properties": {
+        "campaignId": { "$ref": "#/$defs/id" }, "campaignStatus": { "enum": ["active", "complete"] },
+        "campaignSeed": { "type": "integer", "minimum": 0, "maximum": 4294967295 },
+        "currentTerminalId": { "$ref": "#/$defs/id" }, "nextShiftId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "committedMutationSequence": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+        "nextNetworkCycleSequence": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+        "openNetworkCycle": { "oneOf": [{ "$ref": "#/$defs/openNetworkCycle" }, { "type": "null" }] },
+        "activeCoastalCharter": { "oneOf": [{ "$ref": "#/$defs/activeCoastalCharter" }, { "type": "null" }] },
+        "coastalCharterAttempts": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/coastalCharterAttemptRecord" } },
+        "coastalCharterBest": { "oneOf": [{ "$ref": "#/$defs/coastalCharterBestRecord" }, { "type": "null" }] },
+        "pendingReportId": { "oneOf": [{ "$ref": "#/$defs/id" }, { "type": "null" }] },
+        "nextShiftPlan": { "oneOf": [{ "type": "null" }, { "type": "object", "additionalProperties": false, "required": ["shiftId", "dispatchOrderLoadout"], "properties": { "shiftId": { "$ref": "#/$defs/id" }, "dispatchOrderLoadout": { "type": "array", "maxItems": 4, "items": { "enum": ["Reroute", "PriorityCall"] } } } }] },
+        "completedShiftIds": { "type": "array", "uniqueItems": true, "maxItems": 30, "items": { "$ref": "#/$defs/id" } }, "unlockedIds": { "$ref": "#/$defs/idList" }, "unlockedAchievementIds": { "$ref": "#/$defs/idList" }, "milestoneIds": { "$ref": "#/$defs/idList" },
+        "wallet": { "type": "object", "additionalProperties": false, "required": ["credits", "trust"], "properties": { "credits": { "type": "integer", "minimum": 0, "maximum": 999999 }, "trust": { "type": "integer", "minimum": 0, "maximum": 60 } } },
+        "warehouse": { "type": "array", "maxItems": 256, "items": { "$ref": "#/$defs/itemQuantity" } },
+        "terminals": { "type": "array", "minItems": 5, "maxItems": 5, "items": { "$ref": "#/$defs/terminal" } },
+        "settledResults": { "type": "array", "maxItems": 64, "items": { "$ref": "#/$defs/result" } },
+        "claims": { "type": "array", "maxItems": 4096, "items": { "$ref": "#/$defs/claim" } },
+        "challengeRecords": { "type": "array", "maxItems": 12, "items": { "type": "object", "additionalProperties": false, "required": ["scenarioId", "medalIds"], "properties": { "scenarioId": { "$ref": "#/$defs/id" }, "medalIds": { "$ref": "#/$defs/idList" }, "bestScore": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 } } } },
+        "freePlayRecords": { "type": "array", "maxItems": 1000, "items": { "$ref": "#/$defs/freePlayRecord" } },
+        "endgameRecord": { "oneOf": [{ "type": "null" }, { "type": "object", "additionalProperties": false, "required": ["medalId", "score"], "properties": { "medalId": { "$ref": "#/$defs/id" }, "score": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 } } }] },
+        "transactionIds": { "type": "array", "uniqueItems": true, "maxItems": 1024, "items": { "$ref": "#/$defs/id" } },
+        "migrationHistory": { "type": "array", "maxItems": 16, "items": { "type": "object", "additionalProperties": false, "required": ["fromVersion", "toVersion", "migratedUtc", "contentBundleHash"], "properties": { "fromVersion": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }, "toVersion": { "type": "integer", "minimum": 2, "maximum": 9007199254740991 }, "migratedUtc": { "type": "string", "format": "date-time", "maxLength": 64 }, "contentBundleHash": { "type": "string", "pattern": "^[a-f0-9]{64}$" } } } },
+        "resolvedFailureCounts": { "type": "array", "minItems": 1, "maxItems": 30, "description": "Nonzero normally resolved failure counts by authored operation; omit when empty.", "items": { "$ref": "#/$defs/resolvedFailureCount" } }
+      }
+    }
+  }
+}

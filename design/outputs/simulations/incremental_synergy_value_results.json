@@ -1,0 +1,1739 @@
+{
+  "cases": [
+    {
+      "activation": {
+        "baselineActive": false,
+        "treatmentActive": true,
+        "treatmentActiveSynergyIds": [
+          "synergy-flow-remote-service"
+        ]
+      },
+      "activationTargetNodeId": "flow-service-tempo",
+      "capex": {
+        "additionalFixtureCapexCredits": 0,
+        "baselineCreditsAfterSetup": 539,
+        "baselineResearchCapexCredits": 145,
+        "baselineSetupCredits": 145,
+        "researchCapexByNodeAndScope": [
+          {
+            "costCredits": 65,
+            "nodeId": "automation-gate-assignment",
+            "scopeId": "global"
+          },
+          {
+            "costCredits": 80,
+            "nodeId": "automation-remote-throughput",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 70,
+            "nodeId": "flow-service-tempo",
+            "scopeId": "tinbell"
+          }
+        ],
+        "supportingStockOrderCostCredits": 0,
+        "targetNodeCostCredits": 70,
+        "targetNodeId": "flow-service-tempo",
+        "totalTreatmentSetupCredits": 215,
+        "treatmentCreditsAfterSetup": 469,
+        "treatmentResearchCapexCredits": 215
+      },
+      "checkpoint": {
+        "classification": "synthetic_design_checkpoint",
+        "commissionedTerminalIds": [
+          "tinbell",
+          "slate-steps",
+          "gull-market"
+        ],
+        "completedShiftCount": 18,
+        "earnedCredits": 684,
+        "earnedTrust": 27,
+        "milestoneWaveId": "GULL_06"
+      },
+      "gates": {
+        "additionalFixtureCapexCredits": 0,
+        "creditsAvailable": 684,
+        "requiredResearchCapexCredits": 215,
+        "supportingStockOrderCostCredits": 0,
+        "treatmentAffordable": true,
+        "trustAvailable": 27
+      },
+      "limitations": [
+        "The paired arm contains the authored target node plus its synergy; the metric delta also includes the target node's ordinary effect.",
+        "The simulator resolves a single deterministic cycle and does not model player comprehension, preference, or long-run payback.",
+        "The earned campaign checkpoint is synthetic and is not a live save.",
+        "The gate-capacity case uses an explicit reputation/open-cycle-seed sensitivity overlay; that overlay is not campaign-earned progression evidence.",
+        "The stock-transfer case uses the authored GULL_06 warehouse plus an explicit 23 CR stock-order setup shared by both arms."
+      ],
+      "name": "Coordinated Service Tempo",
+      "operationalOutcome": {
+        "baseline": {
+          "boardedPeople": 19,
+          "boardingCapacityByGate": {
+            "gate-a": 20
+          },
+          "demandPeople": 24,
+          "missedParties": 4,
+          "netOperatingCashFlowCredits": 38,
+          "onTimePeople": 19,
+          "onTimePercent": 79,
+          "operatingMargin": 38,
+          "queueOverflowParties": 4,
+          "saleCredits": 0,
+          "serviceWaitTicks": 904,
+          "stockConsumed": {},
+          "stockRunnerCratesTransferred": 0
+        },
+        "delta": {
+          "boardedPeople": 1,
+          "missedParties": -1,
+          "netOperatingCashFlowCredits": 2,
+          "onTimePeople": 1,
+          "operatingMargin": 2,
+          "queueOverflowParties": 0,
+          "saleCredits": 0,
+          "serviceWaitTicks": -17,
+          "stockRunnerCratesTransferred": 0
+        },
+        "interpretation": "One deterministic physical cycle; the result is conditional on this seeded checkpoint and does not establish player value.",
+        "treatment": {
+          "boardedPeople": 20,
+          "boardingCapacityByGate": {
+            "gate-a": 20
+          },
+          "demandPeople": 24,
+          "missedParties": 3,
+          "netOperatingCashFlowCredits": 40,
+          "onTimePeople": 20,
+          "onTimePercent": 83,
+          "operatingMargin": 40,
+          "queueOverflowParties": 4,
+          "saleCredits": 0,
+          "serviceWaitTicks": 887,
+          "stockConsumed": {},
+          "stockRunnerCratesTransferred": 0
+        }
+      },
+      "requiredNodeDetails": [
+        {
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "prerequisites": [],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 3,
+          "scopeId": "global"
+        },
+        {
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "prerequisites": [
+            {
+              "nodeId": "automation-gate-assignment",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 7,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "prerequisites": [],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 0,
+          "scopeId": "tinbell"
+        }
+      ],
+      "requiredNodeLevels": [
+        {
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scopeId": "global"
+        },
+        {
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scopeId": "tinbell"
+        }
+      ],
+      "resolvedMetric": {
+        "authoredSynergyAddition": 300,
+        "baselineValue": 500,
+        "delta": 800,
+        "includesOtherPairedNodeEffects": true,
+        "metricId": "serviceTimeReductionBasisPoints",
+        "treatmentValue": 1300
+      },
+      "scenario": {
+        "baselineDemandIdentity": {
+          "contractId": "weather-rush",
+          "demandPeople": 24,
+          "fixedPartyMixOverride": false,
+          "layoutId": "layout-tinbell-12x8",
+          "partyMix": [
+            {
+              "partyCount": 5,
+              "passengerProfileId": "commuter"
+            },
+            {
+              "partyCount": 5,
+              "passengerProfileId": "transfer"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "family"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "access-traveler"
+            },
+            {
+              "partyCount": 5,
+              "passengerProfileId": "late-arrival"
+            }
+          ],
+          "seed": 3444636014,
+          "sequence": 1,
+          "terminalId": "tinbell"
+        },
+        "baselineOpeningSetup": {
+          "fixtures": [
+            {
+              "cell": {
+                "x": 2,
+                "y": 1
+              },
+              "fixtureId": "ticket-desk",
+              "instanceId": "ticket-desk",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 2
+              },
+              "fixtureId": "tea-counter",
+              "instanceId": "tea-counter",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 2
+              },
+              "fixtureId": "snack-stall",
+              "instanceId": "snack-stall",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 1
+              },
+              "fixtureId": "information-post",
+              "instanceId": "information-post",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-west",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-east",
+              "orientation": 0
+            }
+          ],
+          "inventory": {},
+          "layoutId": "layout-tinbell-12x8",
+          "parLevels": {},
+          "warehouse": {
+            "parcel": 0,
+            "snack": 2,
+            "tea": 4
+          }
+        },
+        "contractId": "weather-rush",
+        "focusTerminalId": "gull-market",
+        "layoutId": "layout-tinbell-12x8",
+        "mode": "Automated",
+        "sameDemandIdentity": true,
+        "sameGeneratedPersonIds": true,
+        "sameLayout": true,
+        "sameOpeningStockAndFixtures": true,
+        "seed": 3444636014,
+        "sensitivityOverlay": null,
+        "sequence": 1,
+        "terminalId": "tinbell",
+        "treatmentDemandIdentity": {
+          "contractId": "weather-rush",
+          "demandPeople": 24,
+          "fixedPartyMixOverride": false,
+          "layoutId": "layout-tinbell-12x8",
+          "partyMix": [
+            {
+              "partyCount": 5,
+              "passengerProfileId": "commuter"
+            },
+            {
+              "partyCount": 5,
+              "passengerProfileId": "transfer"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "family"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "access-traveler"
+            },
+            {
+              "partyCount": 5,
+              "passengerProfileId": "late-arrival"
+            }
+          ],
+          "seed": 3444636014,
+          "sequence": 1,
+          "terminalId": "tinbell"
+        },
+        "treatmentOpeningSetup": {
+          "fixtures": [
+            {
+              "cell": {
+                "x": 2,
+                "y": 1
+              },
+              "fixtureId": "ticket-desk",
+              "instanceId": "ticket-desk",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 2
+              },
+              "fixtureId": "tea-counter",
+              "instanceId": "tea-counter",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 2
+              },
+              "fixtureId": "snack-stall",
+              "instanceId": "snack-stall",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 1
+              },
+              "fixtureId": "information-post",
+              "instanceId": "information-post",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-west",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-east",
+              "orientation": 0
+            }
+          ],
+          "inventory": {},
+          "layoutId": "layout-tinbell-12x8",
+          "parLevels": {},
+          "warehouse": {
+            "parcel": 0,
+            "snack": 2,
+            "tea": 4
+          }
+        }
+      },
+      "synergyId": "synergy-flow-remote-service"
+    },
+    {
+      "activation": {
+        "baselineActive": false,
+        "treatmentActive": true,
+        "treatmentActiveSynergyIds": [
+          "synergy-commerce-stock-transfer"
+        ]
+      },
+      "activationTargetNodeId": "automation-stock-transfer",
+      "capex": {
+        "additionalFixtureCapexCredits": 100,
+        "baselineCreditsAfterSetup": 216,
+        "baselineResearchCapexCredits": 345,
+        "baselineSetupCredits": 468,
+        "researchCapexByNodeAndScope": [
+          {
+            "costCredits": 75,
+            "nodeId": "automation-dispatch-capacity",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 65,
+            "nodeId": "automation-gate-assignment",
+            "scopeId": "global"
+          },
+          {
+            "costCredits": 80,
+            "nodeId": "automation-remote-throughput",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 105,
+            "nodeId": "automation-stock-transfer",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 65,
+            "nodeId": "commerce-concession-throughput",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 60,
+            "nodeId": "commerce-stock-par",
+            "scopeId": "tinbell"
+          }
+        ],
+        "supportingStockOrderCostCredits": 23,
+        "targetNodeCostCredits": 105,
+        "targetNodeId": "automation-stock-transfer",
+        "totalTreatmentSetupCredits": 573,
+        "treatmentCreditsAfterSetup": 111,
+        "treatmentResearchCapexCredits": 450
+      },
+      "checkpoint": {
+        "classification": "synthetic_design_checkpoint",
+        "commissionedTerminalIds": [
+          "tinbell",
+          "slate-steps",
+          "gull-market"
+        ],
+        "completedShiftCount": 18,
+        "earnedCredits": 684,
+        "earnedTrust": 27,
+        "milestoneWaveId": "GULL_06"
+      },
+      "gates": {
+        "additionalFixtureCapexCredits": 100,
+        "creditsAvailable": 684,
+        "positivePar": {
+          "snack": 4,
+          "tea": 4
+        },
+        "requiredResearchCapexCredits": 450,
+        "startingWarehouse": {
+          "parcel": 0,
+          "snack": 5,
+          "tea": 6
+        },
+        "stockRunnerFixtureInstalled": true,
+        "supportingStockOrder": {
+          "costCredits": 23,
+          "snack": 3,
+          "tea": 2
+        },
+        "supportingStockOrderCostCredits": 23,
+        "treatmentAffordable": true,
+        "trustAvailable": 27
+      },
+      "limitations": [
+        "The paired arm contains the authored target node plus its synergy; the metric delta also includes the target node's ordinary effect.",
+        "The simulator resolves a single deterministic cycle and does not model player comprehension, preference, or long-run payback.",
+        "The earned campaign checkpoint is synthetic and is not a live save.",
+        "The gate-capacity case uses an explicit reputation/open-cycle-seed sensitivity overlay; that overlay is not campaign-earned progression evidence.",
+        "The stock-transfer case uses the authored GULL_06 warehouse plus an explicit 23 CR stock-order setup shared by both arms."
+      ],
+      "name": "Prepared Market Stock",
+      "operationalOutcome": {
+        "baseline": {
+          "boardedPeople": 18,
+          "boardingCapacityByGate": {
+            "gate-a": 20
+          },
+          "demandPeople": 20,
+          "missedParties": 2,
+          "netOperatingCashFlowCredits": 55,
+          "onTimePeople": 18,
+          "onTimePercent": 90,
+          "operatingMargin": 59,
+          "queueOverflowParties": 4,
+          "saleCredits": 42,
+          "serviceWaitTicks": 906,
+          "stockConsumed": {
+            "snack": 3,
+            "tea": 1
+          },
+          "stockRunnerCratesTransferred": 4
+        },
+        "delta": {
+          "boardedPeople": 0,
+          "missedParties": 0,
+          "netOperatingCashFlowCredits": 9,
+          "onTimePeople": 0,
+          "operatingMargin": 5,
+          "queueOverflowParties": 0,
+          "saleCredits": 9,
+          "serviceWaitTicks": 0,
+          "stockRunnerCratesTransferred": 1
+        },
+        "interpretation": "One deterministic physical cycle; the result is conditional on this seeded checkpoint and does not establish player value.",
+        "treatment": {
+          "boardedPeople": 18,
+          "boardingCapacityByGate": {
+            "gate-a": 20
+          },
+          "demandPeople": 20,
+          "missedParties": 2,
+          "netOperatingCashFlowCredits": 64,
+          "onTimePeople": 18,
+          "onTimePercent": 90,
+          "operatingMargin": 64,
+          "queueOverflowParties": 4,
+          "saleCredits": 51,
+          "serviceWaitTicks": 906,
+          "stockConsumed": {
+            "snack": 3,
+            "tea": 2
+          },
+          "stockRunnerCratesTransferred": 5
+        }
+      },
+      "requiredNodeDetails": [
+        {
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "prerequisites": [
+            {
+              "nodeId": "automation-remote-throughput",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 11,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "prerequisites": [],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 3,
+          "scopeId": "global"
+        },
+        {
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "prerequisites": [
+            {
+              "nodeId": "automation-gate-assignment",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 7,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "automation-stock-transfer",
+          "prerequisites": [
+            {
+              "nodeId": "automation-dispatch-capacity",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 15,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "prerequisites": [],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 0,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "prerequisites": [
+            {
+              "nodeId": "commerce-concession-throughput",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 4,
+          "scopeId": "tinbell"
+        }
+      ],
+      "requiredNodeLevels": [
+        {
+          "level": 1,
+          "nodeId": "automation-dispatch-capacity",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "automation-gate-assignment",
+          "scopeId": "global"
+        },
+        {
+          "level": 1,
+          "nodeId": "automation-remote-throughput",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "automation-stock-transfer",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scopeId": "tinbell"
+        }
+      ],
+      "resolvedMetric": {
+        "authoredSynergyAddition": 2,
+        "baselineValue": 0,
+        "delta": 4,
+        "includesOtherPairedNodeEffects": true,
+        "metricId": "stockRunnerCratesPerCycleAdd",
+        "treatmentValue": 4
+      },
+      "scenario": {
+        "baselineDemandIdentity": {
+          "contractId": "market-transfer",
+          "demandPeople": 20,
+          "fixedPartyMixOverride": false,
+          "layoutId": "layout-tinbell-12x8",
+          "partyMix": [
+            {
+              "partyCount": 4,
+              "passengerProfileId": "commuter"
+            },
+            {
+              "partyCount": 4,
+              "passengerProfileId": "day-tripper"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "parcel-pickup"
+            },
+            {
+              "partyCount": 2,
+              "passengerProfileId": "transfer"
+            },
+            {
+              "partyCount": 2,
+              "passengerProfileId": "family"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "access-traveler"
+            }
+          ],
+          "seed": 3444636014,
+          "sequence": 1,
+          "terminalId": "tinbell"
+        },
+        "baselineOpeningSetup": {
+          "fixtures": [
+            {
+              "cell": {
+                "x": 2,
+                "y": 1
+              },
+              "fixtureId": "ticket-desk",
+              "instanceId": "ticket-desk",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 2
+              },
+              "fixtureId": "tea-counter",
+              "instanceId": "tea-counter",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 2
+              },
+              "fixtureId": "snack-stall",
+              "instanceId": "snack-stall",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 1
+              },
+              "fixtureId": "information-post",
+              "instanceId": "information-post",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-west",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-east",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 1,
+                "y": 1
+              },
+              "fixtureId": "stock-runner",
+              "instanceId": "synergy-stock-runner",
+              "orientation": 0
+            }
+          ],
+          "inventory": {},
+          "layoutId": "layout-tinbell-12x8",
+          "parLevels": {
+            "snack": 4,
+            "tea": 4
+          },
+          "warehouse": {
+            "parcel": 0,
+            "snack": 5,
+            "tea": 6
+          }
+        },
+        "contractId": "market-transfer",
+        "focusTerminalId": "gull-market",
+        "layoutId": "layout-tinbell-12x8",
+        "mode": "Automated",
+        "sameDemandIdentity": true,
+        "sameGeneratedPersonIds": true,
+        "sameLayout": true,
+        "sameOpeningStockAndFixtures": true,
+        "seed": 3444636014,
+        "sensitivityOverlay": null,
+        "sequence": 1,
+        "terminalId": "tinbell",
+        "treatmentDemandIdentity": {
+          "contractId": "market-transfer",
+          "demandPeople": 20,
+          "fixedPartyMixOverride": false,
+          "layoutId": "layout-tinbell-12x8",
+          "partyMix": [
+            {
+              "partyCount": 4,
+              "passengerProfileId": "commuter"
+            },
+            {
+              "partyCount": 4,
+              "passengerProfileId": "day-tripper"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "parcel-pickup"
+            },
+            {
+              "partyCount": 2,
+              "passengerProfileId": "transfer"
+            },
+            {
+              "partyCount": 2,
+              "passengerProfileId": "family"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "access-traveler"
+            }
+          ],
+          "seed": 3444636014,
+          "sequence": 1,
+          "terminalId": "tinbell"
+        },
+        "treatmentOpeningSetup": {
+          "fixtures": [
+            {
+              "cell": {
+                "x": 2,
+                "y": 1
+              },
+              "fixtureId": "ticket-desk",
+              "instanceId": "ticket-desk",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 2
+              },
+              "fixtureId": "tea-counter",
+              "instanceId": "tea-counter",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 2
+              },
+              "fixtureId": "snack-stall",
+              "instanceId": "snack-stall",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 1
+              },
+              "fixtureId": "information-post",
+              "instanceId": "information-post",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-west",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-east",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 1,
+                "y": 1
+              },
+              "fixtureId": "stock-runner",
+              "instanceId": "synergy-stock-runner",
+              "orientation": 0
+            }
+          ],
+          "inventory": {},
+          "layoutId": "layout-tinbell-12x8",
+          "parLevels": {
+            "snack": 4,
+            "tea": 4
+          },
+          "warehouse": {
+            "parcel": 0,
+            "snack": 5,
+            "tea": 6
+          }
+        }
+      },
+      "synergyId": "synergy-commerce-stock-transfer"
+    },
+    {
+      "activation": {
+        "baselineActive": false,
+        "treatmentActive": true,
+        "treatmentActiveSynergyIds": [
+          "synergy-flow-expanded-gate"
+        ]
+      },
+      "activationTargetNodeId": "flow-gate-throughput",
+      "capex": {
+        "additionalFixtureCapexCredits": 0,
+        "baselineCreditsAfterSetup": 229,
+        "baselineResearchCapexCredits": 455,
+        "baselineSetupCredits": 455,
+        "researchCapexByNodeAndScope": [
+          {
+            "costCredits": 320,
+            "nodeId": "east-wing-expansion",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 110,
+            "nodeId": "flow-gate-throughput",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 65,
+            "nodeId": "flow-queue-resilience",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 70,
+            "nodeId": "flow-service-tempo",
+            "scopeId": "tinbell"
+          }
+        ],
+        "supportingStockOrderCostCredits": 0,
+        "targetNodeCostCredits": 110,
+        "targetNodeId": "flow-gate-throughput",
+        "totalTreatmentSetupCredits": 565,
+        "treatmentCreditsAfterSetup": 119,
+        "treatmentResearchCapexCredits": 565
+      },
+      "checkpoint": {
+        "classification": "synthetic_design_checkpoint",
+        "commissionedTerminalIds": [
+          "tinbell",
+          "slate-steps",
+          "gull-market"
+        ],
+        "completedShiftCount": 18,
+        "earnedCredits": 684,
+        "earnedTrust": 27,
+        "milestoneWaveId": "GULL_06"
+      },
+      "gates": {
+        "additionalFixtureCapexCredits": 0,
+        "creditsAvailable": 684,
+        "requiredResearchCapexCredits": 565,
+        "supportingStockOrderCostCredits": 0,
+        "treatmentAffordable": true,
+        "trustAvailable": 27
+      },
+      "limitations": [
+        "The paired arm contains the authored target node plus its synergy; the metric delta also includes the target node's ordinary effect.",
+        "The simulator resolves a single deterministic cycle and does not model player comprehension, preference, or long-run payback.",
+        "The earned campaign checkpoint is synthetic and is not a live save.",
+        "The gate-capacity case uses an explicit reputation/open-cycle-seed sensitivity overlay; that overlay is not campaign-earned progression evidence.",
+        "The stock-transfer case uses the authored GULL_06 warehouse plus an explicit 23 CR stock-order setup shared by both arms."
+      ],
+      "name": "Expanded Gate Approach",
+      "operationalOutcome": {
+        "baseline": {
+          "boardedPeople": 17,
+          "boardingCapacityByGate": {
+            "gate-a": 20
+          },
+          "demandPeople": 32,
+          "missedParties": 15,
+          "netOperatingCashFlowCredits": 34,
+          "onTimePeople": 17,
+          "onTimePercent": 53,
+          "operatingMargin": 34,
+          "queueOverflowParties": 17,
+          "saleCredits": 0,
+          "serviceWaitTicks": 2247,
+          "stockConsumed": {},
+          "stockRunnerCratesTransferred": 0
+        },
+        "delta": {
+          "boardedPeople": 0,
+          "missedParties": 0,
+          "netOperatingCashFlowCredits": 0,
+          "onTimePeople": 0,
+          "operatingMargin": 0,
+          "queueOverflowParties": 0,
+          "saleCredits": 0,
+          "serviceWaitTicks": 0,
+          "stockRunnerCratesTransferred": 0
+        },
+        "interpretation": "One deterministic physical cycle; the result is conditional on this seeded checkpoint and does not establish player value.",
+        "treatment": {
+          "boardedPeople": 17,
+          "boardingCapacityByGate": {
+            "gate-a": 24
+          },
+          "demandPeople": 32,
+          "missedParties": 15,
+          "netOperatingCashFlowCredits": 34,
+          "onTimePeople": 17,
+          "onTimePercent": 53,
+          "operatingMargin": 34,
+          "queueOverflowParties": 17,
+          "saleCredits": 0,
+          "serviceWaitTicks": 2247,
+          "stockConsumed": {},
+          "stockRunnerCratesTransferred": 0
+        }
+      },
+      "requiredNodeDetails": [
+        {
+          "level": 1,
+          "nodeId": "east-wing-expansion",
+          "prerequisites": [],
+          "requiredCampaignMilestone": "TINBELL_06_CLEARED",
+          "requiredTrust": 12,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "prerequisites": [
+            {
+              "nodeId": "flow-queue-resilience",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 6,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "prerequisites": [
+            {
+              "nodeId": "flow-service-tempo",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 3,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "prerequisites": [],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 0,
+          "scopeId": "tinbell"
+        }
+      ],
+      "requiredNodeLevels": [
+        {
+          "level": 1,
+          "nodeId": "east-wing-expansion",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "flow-gate-throughput",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "flow-queue-resilience",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "flow-service-tempo",
+          "scopeId": "tinbell"
+        }
+      ],
+      "resolvedMetric": {
+        "authoredSynergyAddition": 2,
+        "baselineValue": 0,
+        "delta": 4,
+        "includesOtherPairedNodeEffects": true,
+        "metricId": "gateBoardingCapacityPeopleAdd",
+        "treatmentValue": 4
+      },
+      "scenario": {
+        "baselineDemandIdentity": {
+          "contractId": "weather-rush",
+          "demandPeople": 32,
+          "fixedPartyMixOverride": false,
+          "layoutId": "layout-tinbell-14x8",
+          "partyMix": [
+            {
+              "partyCount": 13,
+              "passengerProfileId": "commuter"
+            },
+            {
+              "partyCount": 5,
+              "passengerProfileId": "transfer"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "family"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "access-traveler"
+            },
+            {
+              "partyCount": 5,
+              "passengerProfileId": "late-arrival"
+            }
+          ],
+          "seed": 520225428,
+          "sequence": 1,
+          "terminalId": "tinbell"
+        },
+        "baselineOpeningSetup": {
+          "fixtures": [
+            {
+              "cell": {
+                "x": 2,
+                "y": 1
+              },
+              "fixtureId": "ticket-desk",
+              "instanceId": "ticket-desk",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 2
+              },
+              "fixtureId": "tea-counter",
+              "instanceId": "tea-counter",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 2
+              },
+              "fixtureId": "snack-stall",
+              "instanceId": "snack-stall",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 1
+              },
+              "fixtureId": "information-post",
+              "instanceId": "information-post",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-west",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-east",
+              "orientation": 0
+            }
+          ],
+          "inventory": {},
+          "layoutId": "layout-tinbell-14x8",
+          "parLevels": {},
+          "warehouse": {
+            "parcel": 0,
+            "snack": 2,
+            "tea": 4
+          }
+        },
+        "contractId": "weather-rush",
+        "focusTerminalId": "gull-market",
+        "layoutId": "layout-tinbell-14x8",
+        "mode": "Automated",
+        "sameDemandIdentity": true,
+        "sameGeneratedPersonIds": true,
+        "sameLayout": true,
+        "sameOpeningStockAndFixtures": true,
+        "seed": 520225428,
+        "sensitivityOverlay": {
+          "openCycleSeed": 520225428,
+          "reason": "Deterministic high-load routing sensitivity over the earned GULL_06 checkpoint; not a claim that the campaign earned Reputation 4.",
+          "reputation": 4
+        },
+        "sequence": 1,
+        "terminalId": "tinbell",
+        "treatmentDemandIdentity": {
+          "contractId": "weather-rush",
+          "demandPeople": 32,
+          "fixedPartyMixOverride": false,
+          "layoutId": "layout-tinbell-14x8",
+          "partyMix": [
+            {
+              "partyCount": 13,
+              "passengerProfileId": "commuter"
+            },
+            {
+              "partyCount": 5,
+              "passengerProfileId": "transfer"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "family"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "access-traveler"
+            },
+            {
+              "partyCount": 5,
+              "passengerProfileId": "late-arrival"
+            }
+          ],
+          "seed": 520225428,
+          "sequence": 1,
+          "terminalId": "tinbell"
+        },
+        "treatmentOpeningSetup": {
+          "fixtures": [
+            {
+              "cell": {
+                "x": 2,
+                "y": 1
+              },
+              "fixtureId": "ticket-desk",
+              "instanceId": "ticket-desk",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 2
+              },
+              "fixtureId": "tea-counter",
+              "instanceId": "tea-counter",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 2
+              },
+              "fixtureId": "snack-stall",
+              "instanceId": "snack-stall",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 1
+              },
+              "fixtureId": "information-post",
+              "instanceId": "information-post",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-west",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-east",
+              "orientation": 0
+            }
+          ],
+          "inventory": {},
+          "layoutId": "layout-tinbell-14x8",
+          "parLevels": {},
+          "warehouse": {
+            "parcel": 0,
+            "snack": 2,
+            "tea": 4
+          }
+        }
+      },
+      "synergyId": "synergy-flow-expanded-gate"
+    },
+    {
+      "activation": {
+        "baselineActive": false,
+        "treatmentActive": true,
+        "treatmentActiveSynergyIds": [
+          "synergy-network-commerce-forecast"
+        ]
+      },
+      "activationTargetNodeId": "network-demand-forecast",
+      "capex": {
+        "additionalFixtureCapexCredits": 0,
+        "baselineCreditsAfterSetup": 374,
+        "baselineResearchCapexCredits": 310,
+        "baselineSetupCredits": 310,
+        "researchCapexByNodeAndScope": [
+          {
+            "costCredits": 65,
+            "nodeId": "commerce-concession-throughput",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 60,
+            "nodeId": "commerce-stock-par",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 110,
+            "nodeId": "commerce-warehouse-capacity",
+            "scopeId": "global"
+          },
+          {
+            "costCredits": 70,
+            "nodeId": "network-demand-forecast",
+            "scopeId": "tinbell"
+          },
+          {
+            "costCredits": 75,
+            "nodeId": "network-reputation-hold",
+            "scopeId": "tinbell"
+          }
+        ],
+        "supportingStockOrderCostCredits": 0,
+        "targetNodeCostCredits": 70,
+        "targetNodeId": "network-demand-forecast",
+        "totalTreatmentSetupCredits": 380,
+        "treatmentCreditsAfterSetup": 304,
+        "treatmentResearchCapexCredits": 380
+      },
+      "checkpoint": {
+        "classification": "synthetic_design_checkpoint",
+        "commissionedTerminalIds": [
+          "tinbell",
+          "slate-steps",
+          "gull-market"
+        ],
+        "completedShiftCount": 18,
+        "earnedCredits": 684,
+        "earnedTrust": 27,
+        "milestoneWaveId": "GULL_06"
+      },
+      "gates": {
+        "additionalFixtureCapexCredits": 0,
+        "creditsAvailable": 684,
+        "requiredResearchCapexCredits": 380,
+        "supportingStockOrderCostCredits": 0,
+        "treatmentAffordable": true,
+        "trustAvailable": 27
+      },
+      "limitations": [
+        "The paired arm contains the authored target node plus its synergy; the metric delta also includes the target node's ordinary effect.",
+        "The simulator resolves a single deterministic cycle and does not model player comprehension, preference, or long-run payback.",
+        "The earned campaign checkpoint is synthetic and is not a live save.",
+        "The gate-capacity case uses an explicit reputation/open-cycle-seed sensitivity overlay; that overlay is not campaign-earned progression evidence.",
+        "The stock-transfer case uses the authored GULL_06 warehouse plus an explicit 23 CR stock-order setup shared by both arms."
+      ],
+      "name": "Network Inventory Preview",
+      "operationalOutcome": {
+        "baseline": {
+          "boardedPeople": 18,
+          "boardingCapacityByGate": {
+            "gate-a": 20
+          },
+          "demandPeople": 20,
+          "missedParties": 2,
+          "netOperatingCashFlowCredits": 36,
+          "onTimePeople": 18,
+          "onTimePercent": 90,
+          "operatingMargin": 36,
+          "queueOverflowParties": 4,
+          "saleCredits": 0,
+          "serviceWaitTicks": 966,
+          "stockConsumed": {},
+          "stockRunnerCratesTransferred": 0
+        },
+        "delta": {
+          "boardedPeople": 0,
+          "missedParties": 0,
+          "netOperatingCashFlowCredits": 0,
+          "onTimePeople": 0,
+          "operatingMargin": 0,
+          "queueOverflowParties": 0,
+          "saleCredits": 0,
+          "serviceWaitTicks": 0,
+          "stockRunnerCratesTransferred": 0
+        },
+        "interpretation": "The current network-cycle simulator does not consume demandForecastCyclesAdd; this comparison verifies resolver context only.",
+        "treatment": {
+          "boardedPeople": 18,
+          "boardingCapacityByGate": {
+            "gate-a": 20
+          },
+          "demandPeople": 20,
+          "missedParties": 2,
+          "netOperatingCashFlowCredits": 36,
+          "onTimePeople": 18,
+          "onTimePercent": 90,
+          "operatingMargin": 36,
+          "queueOverflowParties": 4,
+          "saleCredits": 0,
+          "serviceWaitTicks": 966,
+          "stockConsumed": {},
+          "stockRunnerCratesTransferred": 0
+        }
+      },
+      "requiredNodeDetails": [
+        {
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "prerequisites": [],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 0,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "prerequisites": [
+            {
+              "nodeId": "commerce-concession-throughput",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 4,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "prerequisites": [
+            {
+              "nodeId": "commerce-stock-par",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 8,
+          "scopeId": "global"
+        },
+        {
+          "level": 1,
+          "nodeId": "network-demand-forecast",
+          "prerequisites": [
+            {
+              "nodeId": "network-reputation-hold",
+              "requiredLevel": 1
+            }
+          ],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 18,
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "prerequisites": [],
+          "requiredCampaignMilestone": null,
+          "requiredTrust": 12,
+          "scopeId": "tinbell"
+        }
+      ],
+      "requiredNodeLevels": [
+        {
+          "level": 1,
+          "nodeId": "commerce-concession-throughput",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "commerce-stock-par",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "commerce-warehouse-capacity",
+          "scopeId": "global"
+        },
+        {
+          "level": 1,
+          "nodeId": "network-demand-forecast",
+          "scopeId": "tinbell"
+        },
+        {
+          "level": 1,
+          "nodeId": "network-reputation-hold",
+          "scopeId": "tinbell"
+        }
+      ],
+      "resolvedMetric": {
+        "authoredSynergyAddition": 1,
+        "baselineValue": 0,
+        "delta": 2,
+        "includesOtherPairedNodeEffects": true,
+        "metricId": "demandForecastCyclesAdd",
+        "treatmentValue": 2
+      },
+      "scenario": {
+        "baselineDemandIdentity": {
+          "contractId": "market-transfer",
+          "demandPeople": 20,
+          "fixedPartyMixOverride": false,
+          "layoutId": "layout-tinbell-12x8",
+          "partyMix": [
+            {
+              "partyCount": 4,
+              "passengerProfileId": "commuter"
+            },
+            {
+              "partyCount": 4,
+              "passengerProfileId": "day-tripper"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "parcel-pickup"
+            },
+            {
+              "partyCount": 2,
+              "passengerProfileId": "transfer"
+            },
+            {
+              "partyCount": 2,
+              "passengerProfileId": "family"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "access-traveler"
+            }
+          ],
+          "seed": 3444636014,
+          "sequence": 1,
+          "terminalId": "tinbell"
+        },
+        "baselineOpeningSetup": {
+          "fixtures": [
+            {
+              "cell": {
+                "x": 2,
+                "y": 1
+              },
+              "fixtureId": "ticket-desk",
+              "instanceId": "ticket-desk",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 2
+              },
+              "fixtureId": "tea-counter",
+              "instanceId": "tea-counter",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 2
+              },
+              "fixtureId": "snack-stall",
+              "instanceId": "snack-stall",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 1
+              },
+              "fixtureId": "information-post",
+              "instanceId": "information-post",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-west",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-east",
+              "orientation": 0
+            }
+          ],
+          "inventory": {},
+          "layoutId": "layout-tinbell-12x8",
+          "parLevels": {},
+          "warehouse": {
+            "parcel": 0,
+            "snack": 2,
+            "tea": 4
+          }
+        },
+        "contractId": "market-transfer",
+        "focusTerminalId": "gull-market",
+        "layoutId": "layout-tinbell-12x8",
+        "mode": "Automated",
+        "sameDemandIdentity": true,
+        "sameGeneratedPersonIds": true,
+        "sameLayout": true,
+        "sameOpeningStockAndFixtures": true,
+        "seed": 3444636014,
+        "sensitivityOverlay": null,
+        "sequence": 1,
+        "terminalId": "tinbell",
+        "treatmentDemandIdentity": {
+          "contractId": "market-transfer",
+          "demandPeople": 20,
+          "fixedPartyMixOverride": false,
+          "layoutId": "layout-tinbell-12x8",
+          "partyMix": [
+            {
+              "partyCount": 4,
+              "passengerProfileId": "commuter"
+            },
+            {
+              "partyCount": 4,
+              "passengerProfileId": "day-tripper"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "parcel-pickup"
+            },
+            {
+              "partyCount": 2,
+              "passengerProfileId": "transfer"
+            },
+            {
+              "partyCount": 2,
+              "passengerProfileId": "family"
+            },
+            {
+              "partyCount": 3,
+              "passengerProfileId": "access-traveler"
+            }
+          ],
+          "seed": 3444636014,
+          "sequence": 1,
+          "terminalId": "tinbell"
+        },
+        "treatmentOpeningSetup": {
+          "fixtures": [
+            {
+              "cell": {
+                "x": 2,
+                "y": 1
+              },
+              "fixtureId": "ticket-desk",
+              "instanceId": "ticket-desk",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 2
+              },
+              "fixtureId": "tea-counter",
+              "instanceId": "tea-counter",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 2
+              },
+              "fixtureId": "snack-stall",
+              "instanceId": "snack-stall",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 1
+              },
+              "fixtureId": "information-post",
+              "instanceId": "information-post",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 2,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-west",
+              "orientation": 0
+            },
+            {
+              "cell": {
+                "x": 8,
+                "y": 5
+              },
+              "fixtureId": "waiting-bench",
+              "instanceId": "waiting-bench-east",
+              "orientation": 0
+            }
+          ],
+          "inventory": {},
+          "layoutId": "layout-tinbell-12x8",
+          "parLevels": {},
+          "warehouse": {
+            "parcel": 0,
+            "snack": 2,
+            "tea": 4
+          }
+        }
+      },
+      "synergyId": "synergy-network-commerce-forecast"
+    }
+  ],
+  "evidenceKind": "matched deterministic physical-reference-model sensitivity; not player or Unity runtime evidence",
+  "reportVersion": 1,
+  "sourceCheckpoint": "GULL_06",
+  "sourceHashes": {
+    "content_database.json": "9bb4e798776c808e2cc457c84aef65cd220b9ffa508c9087f447a241a88f1ce1",
+    "economy.json": "0082f8a3deba7458acbafcebc3b2afc55320ddbf451549a45ef9d18de2971b22",
+    "incremental_campaign_checkpoint_adapter.py": "9b46ae11c60db28143d33d69392fa2f8c605797e12bcc7d5b1a470442ed845bc",
+    "incremental_network_simulator.py": "bfe4317d3ecda8ed557e01380217910492f5c9bc180f54f956468c2539078f65",
+    "no_purchase_campaign_simulator.py": "956eb74e7942846936ef8611a17403e06230d67a4c1780bfb1cfcfa4b3937a8d",
+    "test_incremental_synergy_value_cases.py": "8f3acd18c0c70cb81b740bd2d920751c1758233462850430ca7e70d11ef2e68d"
+  },
+  "status": "completed"
+}
