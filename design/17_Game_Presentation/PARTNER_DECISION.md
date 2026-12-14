@@ -2,7 +2,19 @@
 
 ## Decision requested
 
-Should the approved incremental redesign contract serve as the working baseline for economy calibration and prototype planning? This decision does not approve full production, a budget, or public commercial claims. Please identify any material design change before prototype work and agree what evidence would justify the next gate.
+The D-041–D-051 mechanics baseline / contract revision 1.8 is selected. The visual setting is still open. Please choose Resonant Biome, Listening Garden, or Night Signal Cooperative; request a revision; choose another of the six candidates; or reject the slate. Then decide whether to build the bounded first playable slice under the chosen direction, or keep the slice neutral while revising the visual proposal. This decision does not approve full production, a budget, or public commercial claims.
+
+## Visual direction review
+
+The six setting images and nine shortlisted progression studies are generated environment concepts. They do not change game mechanics and do not establish exact layouts, runtime appearance, player preference, market fit, or production feasibility. Independent image-only reviews scored the six single-image packets 47–53.5/100. Expanded packets scored Listening Garden 51, Resonant Biome 53.5, and Night Signal Cooperative 57; all are below the 65-point advancement threshold. These scores are structured reviewer judgments, not player research.
+
+The author recommends Resonant Biome for partner review based on its memorable seed-pod silhouette, rigid service modules, familiar ferry network, and proposed reusable kit. Listening Garden offers the closest ferry-continuity alternative; Night Signal Cooperative makes routes and dispatch signals visually prominent. These are tradeoffs to discuss, not tested preferences. The nine generated progression scenes do not accurately show 12×8→14×8→16×8, +16 legal cells and one fixture-slot pair per purchased stage, or complete Charter status and results. The authored [progression diagram](outputs/gameplay/08_progression_sheet.svg) and [Charter diagram](outputs/gameplay/07_coastal_service_charter.svg) carry those mechanics; exact rules remain in the [Visual Progression Specification](../09_Art_and_Audio/VISUAL_PROGRESSION_SPEC.md).
+
+## Proposed first playable slice
+
+Keep the initial playable proof bounded: neutral 12×8 graybox, one authored Tinbell `TINBELL_01` operation, three passenger parties, ticket service, one Gate A departure at 90 simulated seconds, pause/start controls, and a result report derived from resolved state. Setting-specific assets remain on hold until a direction is chosen. If completed, this slice could show whether the opening operation and its feedback are readable and whether the connected prototype behaves consistently.
+
+It would not establish the five-terminal network, expansion progression, research economy, Charter, long-term balance, player enjoyment, production cost, market demand, or performance on an unnamed target machine. It would not approve full-game production. See the [First Audiovisual Prototype Scope](FIRST_VERTICAL_SLICE.md) for proof boundaries and acceptance evidence.
 
 ## Proposed player experience
 

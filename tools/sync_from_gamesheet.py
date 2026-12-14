@@ -76,6 +76,8 @@ def collect_sources(source_root: Path) -> set[Path]:
         current = pending.pop().resolve()
         if current in collected:
             continue
+        if current.name.casefold() == "agents.md":
+            continue
         if current == (source_root / OLD_PRESENTATION).resolve():
             continue
         if not current.is_file() or source_root not in current.parents:
@@ -155,6 +157,13 @@ def update_landing_page(html: str) -> str:
         "../../MASTER_GAME_DESIGN.md": Path("MASTER_GAME_DESIGN.md"),
         "../GAME_OVERVIEW.md": Path("17_Game_Presentation/GAME_OVERVIEW.md"),
         "../PARTNER_DECISION.md": Path("17_Game_Presentation/PARTNER_DECISION.md"),
+        "../FIRST_VERTICAL_SLICE.md": Path("17_Game_Presentation/FIRST_VERTICAL_SLICE.md"),
+        "../ASSET_PROVENANCE.md": Path("17_Game_Presentation/ASSET_PROVENANCE.md"),
+        "../../09_Art_and_Audio/CREATIVE_DIRECTION_CANDIDATES.md": Path("09_Art_and_Audio/CREATIVE_DIRECTION_CANDIDATES.md"),
+        "../../09_Art_and_Audio/CREATIVE_DIRECTION_RESEARCH.md": Path("09_Art_and_Audio/CREATIVE_DIRECTION_RESEARCH.md"),
+        "../../09_Art_and_Audio/ART_DIRECTION.md": Path("09_Art_and_Audio/ART_DIRECTION.md"),
+        "../../09_Art_and_Audio/GAME_FEEL_AND_FEEDBACK.md": Path("09_Art_and_Audio/GAME_FEEL_AND_FEEDBACK.md"),
+        "../../09_Art_and_Audio/VISUAL_PROGRESSION_SPEC.md": Path("09_Art_and_Audio/VISUAL_PROGRESSION_SPEC.md"),
         "../../05_Economy_and_Balancing/ECONOMY_AND_BALANCING.md": Path("05_Economy_and_Balancing/ECONOMY_AND_BALANCING.md"),
         "../../06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md": Path("06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md"),
         "../../13_Production_Planning/PRODUCTION_ROADMAP.md": Path("13_Production_Planning/PRODUCTION_ROADMAP.md"),

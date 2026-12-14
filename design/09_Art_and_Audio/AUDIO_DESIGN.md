@@ -1,6 +1,6 @@
 # Audio Design — Full Game Concept
 
-**Status:** Full-release audio specification; no audio assets, mixes, or runtime behavior have been validated.
+**Status:** Event and mix specification for the full release; no audio assets, mixes, or runtime behavior have been validated. Setting-dependent sound identity remains provisional while the six creative directions are reviewed.
 
 Audio asset IDs and import requirements are listed in [Asset Requirements](../10_Asset_Requirements/ASSET_REQUIREMENTS.md); the interface equivalents are in [UI/UX Design](../08_UI_UX/UI_UX_DESIGN.md).
 
@@ -10,7 +10,7 @@ Audio makes the ferry network feel inhabited and dependable, confirms useful act
 
 ## Sound identity
 
-Use a restrained coastal palette: small brass bells, muted mechanical clicks, paper and stamp textures, low rope/wood movement, and soft water/harbor ambience. Keep the mix warm and calm. Use short, clean transients for operational information and a limited melodic theme for ownership of the growing network.
+Keep the mix warm, calm, and legible, with short, clean transients for operational information and a limited melodic theme for ownership of the growing network. The old brass, paper, rope, wood, and harbor-water palette describes the previous coastal comparator; it is not locked. If the partner chooses Resonant Biome, test a restrained palette of soft water, lightly resonant ceramic, manufactured wood/metal latches, and a linked three-note signal motif. Other setting choices need a matching foley palette. This is a direction proposal only; keep essential feedback tied to the same authoritative event contract below.
 
 Music shares one memorable motif across all five terminals. Arrangement grows from a sparse solo instrument at Tinbell Pier to a small ensemble at Lantern Harbor. Terminal identity comes from a subtle timbral variation, not five unrelated themes. During a live shift, music remains steady; the game should not turn routine queue pressure into a high-stress action soundtrack.
 
@@ -47,16 +47,16 @@ The only Dispatch Order types are **Reroute** and **Priority Call**. The player 
 
 ## Ambience and music states
 
-- **Main menu and campaign map:** quiet surf and harbor air, with the shared theme at low intensity.
+- **Main menu and campaign map:** a low-intensity location bed that matches the approved setting, with the shared theme beneath it.
 - **Terminal planning:** local ambience only; no ticking clock while the shift is stopped.
-- **Live shift:** water, gulls at low density, distant vessel/rope detail, service-specific sounds, and the shared music bed.
+- **Live shift:** the selected location bed, restrained transport/structure movement, service-specific sounds, and the shared music bed. Do not retain gulls, ropes, or other coastal details unless the selected setting supports them.
 - **Pause:** simulation sounds stop immediately; a low neutral ambience may remain.
 - **After-action report:** reduce world ambience and let the ledger interaction sit clearly in front.
 - **Network Operations:** let the shared theme expand as terminals join the persistent network; return to the local terminal mix when the player leaves the network map.
 - **Coastal Service Charter:** reveal the linked theme across its five fixed cycles and return to the standard network mix on attempt results; a retry attempt begins a new five-cycle sequence.
 - **Regional Signal Network:** use a brief map motif only when the player opens or changes its stock-coverage recommendation; no periodic background alert.
 
-Use five terminal ambience beds built from a small reusable pool: sheltered pier, cliffside landing, market quay, exposed quay, and large central harbor. Wind and rain layers are conditional on the authored weather state.
+Use five terminal ambience profiles assembled from a small shared pool that matches the eventual setting. The five locations should share a recognizable acoustic identity while differing in one or two authored environmental details. Wind and rain layers are conditional on the authored weather state. Do not author setting-specific recordings before the partner's creative choice.
 
 ## Mixing and priority
 
@@ -78,7 +78,7 @@ No spoken narration is required. All spoken or nonverbal alerts must have an equ
 
 - One title/end-credit theme with a loopable campaign variant.
 - One shared live-shift music motif with three intensity stems.
-- Five short terminal ambience loops assembled from reusable harbor recordings or authored foley.
+- Five short terminal ambience loops assembled from reusable recordings or authored foley after the setting choice.
 - Twenty-four core interface and operation cue families: campaign/terminal open, fixture placement, upgrade, automation-policy change, Queue Marshal routing, Stock Runner transfer, weather forecast, cover installation, gate assignment/exception, service, queue warning, departure ready, scheduled ferry departure, Reroute, Priority Call, order-unavailable, boarding, missed departure, shift result, network commissioning, Charter transition, achievement unlock, and Regional Signal Network forecast. Confirmation/cancel use the interface cue pair within this set.
 - Ten reusable environmental recordings: water, ropes/wood, dock creak, light wind, sheltered rain, exposed rain, gull call, low crowd, medium crowd, busy crowd.
 - Service-specific secondary variations for ticket, information, snack, parcel, and locker interactions.
