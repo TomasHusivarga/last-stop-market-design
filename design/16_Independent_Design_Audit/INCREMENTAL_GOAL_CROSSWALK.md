@@ -1,6 +1,6 @@
 # Incremental Gameplay, Economy and Progression Goal Crosswalk
 
-**Source objective:** `the project's original goal brief`, read directly for this crosswalk.
+**Source objective:** Original project task brief, read directly for this crosswalk; the Codex attachment is not included in this repository.
 
 **Snapshot:** 2026-12-14. This crosswalk maps all seven numbered objective sections and all 14 completion bullets. Evidence states are distinguished as **decision**, **specification**, **data/schema**, **static**, **model**, **test**, **render**, **player**, **runtime**, **commercial**, and **production**. Current verification passed simulation 204/204 in 213.067 seconds, schema 8/8 and research importer/data 96/96; the research validator and both report builders also passed. The milestone ledger and post-Slate probe were regenerated, and four synergy effects have resolver/gating regressions. Root verified current source hashes for network, no-purchase, payback, upgrade, layout and Queue Marshal outputs; gate sensitivity was freshly generated and its suite passes; campaign-budget Markdown was rerun. After the SVG fix, standalone HTML checks found 4 embedded images, 0 unembedded images, 0 relative SVG image references, and 0 missing local links. Headless Edge review covered the hero and concepts 05 Stock Runner, 06 Late Gate, 07 Charter, and 08 Progression; badges were legible at the 1600×900 viewBoxes. This was bounded concept review, not review of every asset or gameplay/runtime. These are design/concept checks, not player/runtime/commercial validation.
 

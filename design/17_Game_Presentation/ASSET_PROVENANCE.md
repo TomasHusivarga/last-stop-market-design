@@ -2,16 +2,28 @@
 
 ## Current design and decision status
 
-The presentation reflects D-041–D-051 and contract revision 1.8. The mechanics baseline is selected; the visual setting is pending partner review. Resonant Biome is the author recommendation for that discussion, with Listening Garden and Night Signal Cooperative shortlisted as alternatives. No setting is partner-approved, production-locked, player-tested, or runtime-validated.
+Spectral River Harbor is the selected visual direction for *Last Stop Market*, and the owner has approved the three visible previews as its concept set. Their shared atmosphere, palette, silhouette language and network-scale progression are locked for visual direction. The supplied production reference PNG remains the primary target for asset-level execution. The Unity project has serialized URP assignments for PC/Standalone, but no Editor, Player, rendered-scene, performance, player, commercial, or production acceptance is claimed here.
 
-D-044 requires the installed Stock Runner and positive configured par; it transfers owned stock only and never orders stock. D-045 assigns Coastal Squall's two-tick delay per exposed cell to weather-rush, with Coastal Cover removing one tick globally and a covered walkway removing one additional tick only under its footprint. The new generated images are environment concepts only. They do not accurately show 12×8→14×8→16×8, +16 legal cells and one fixture-slot pair per purchased expansion, or full Charter status and results. The partner HTML pairs them with authored `outputs/gameplay/08_progression_sheet.svg` and `outputs/gameplay/07_coastal_service_charter.svg` for the common mechanics illustrations.
+D-044 requires the installed Stock Runner and positive configured par; it transfers owned stock only and never orders stock. D-045 assigns Coastal Squall's two-tick delay per exposed cell to weather-rush, with Coastal Cover removing one tick globally and a covered walkway removing one additional tick only under its footprint. These rules and the 12×8→14×8→16×8 expansions, +16 legal cells and one build-slot pair per purchase, and five-cycle Charter remain unchanged.
 
-## Creative direction image record
+## Current Spectral River Harbor concept previews
+
+The local [partner presentation source](https://tomashusivarga.github.io/last-stop-market-design/) already includes the following three hosted image-generation previews. The owner-approved set has distinct roles: river-wide key art for the harbor and regional mood; a close terminal view for the terminal, spirits and ferry; and a five-site network finale for the connected network's culmination. Together they lock visual direction while remaining concept art: they are not runtime screenshots, exact gameplay layouts, production assets, or evidence of gameplay, performance, readability, or player preference. After source QA, the standalone artifact and public mirror still need refresh to represent this update; this record does not claim either has been refreshed or deployed.
+
+- **Generated:** 2026-12-14.
+- **Service:** OpenAI hosted image-generation tool exposed as `image_gen` in Codex.
+- **Exact model/version:** Not exposed by the tool interface.
+- **Current preview files:** [Harbor key-art concept](outputs/concept-art-preview/spectral-river-harbor-key-art-01.png), [terminal concept](outputs/concept-art-preview/spectral-river-harbor-terminal-concept-02.png), and [Charter finale concept](outputs/concept-art-preview/spectral-river-harbor-charter-finale-03.png).
+- **Terms reference:** The OpenAI [Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) was checked on 2026-12-14. Its output-ownership language applies subject to applicable law and potentially other service/business terms; it also notes outputs may not be unique. This is a retained reference, not legal advice or a clearance decision. Recheck terms applicable to the account and service before production use.
+
+## Historical concept-selection image record (superseded)
+
+The following archived concept gallery predates the approved Spectral River Harbor selection. It remains provenance for historical creative exploration only and is not part of the current partner presentation or production authority.
 
 - **Generated:** 2026-12-14, based on the source image file timestamps.
 - **Service:** OpenAI hosted image-generation tool exposed as `image_gen` in Codex.
 - **Exact model/version:** Not exposed by the tool interface.
-- **Use:** Six exploratory environment setting concepts and nine early/midgame/Charter environment studies for partner review. They are not gameplay captures, exact fixture/layout references, production-approved assets, or evidence of player preference.
+- **Historical use:** Six exploratory environment setting concepts and nine early/midgame/Charter environment studies. They are not gameplay captures, exact fixture/layout references, production-approved assets, or evidence of player preference.
 - **Terms reference:** The OpenAI [Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) was checked on 2026-12-14. Its output-ownership language applies subject to applicable law and potentially other service/business terms; it also notes outputs may not be unique. This is a retained reference, not legal advice or a clearance decision. Recheck terms applicable to the account and service before production use.
 - **Prompt record:** The six concepts use a shared early-operation composition with the fictional setting varied; the nine follow-up studies carry the shortlisted settings through early, midgame, and Charter scenes. All prompt variants included: “Remove the AI-generated look from this image so it looks natural — for a photographic image, like it was taken with an iPhone 12 camera.” They also clarified that, for these stylized concepts, “natural” means plausible material response and coherent lighting while preserving the concept-art style. This summary is not a verbatim per-image prompt log.
 - **Delivery conversion:** The original PNGs remain under `GameSheet/outputs/creative-direction/`. Partner-facing HTML references the matching JPEG derivatives under `GameSheet/outputs/creative-direction/web/`; these were converted from PNG to JPEG at quality 88 to reduce standalone page size. Source PNGs remain intact. Do not copy the originals into the public mirror for this gallery.

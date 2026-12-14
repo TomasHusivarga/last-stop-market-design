@@ -15,7 +15,7 @@ Feedback must make the simulation readable before it makes it expressive. The fi
 - **During an operating sequence:** make arrival → route assignment → queue/service → gate/cutoff traceable with persistent party and departure state. At faster speed, compress transient decoration but retain event summaries and inspectable history.
 - **Across a session:** preview consequences, commit a plan, run a bounded operation, settle actual receipts and causes, then present the next available investment or operation. Routine repetition stays low intensity; upgrades and campaign/network milestones receive brief emphasis.
 
-All durations, frequencies and effects below are **design targets**, not measured UX or performance claims. Six candidate-scene concepts and nine early/mid/Charter progression studies now exist, but no setting is approved. Use a neutral reusable feedback vocabulary (outline, route trace, state icon, short transient, event row, tonal motif) and adapt material, color, ambience and prop animation after the partner choice. Do not select or imply a setting through this specification.
+All durations, frequencies and effects below are **design targets**, not measured UX or performance claims. The approved visual direction is Spectral River Harbor: a quiet afterlife harbor of dark stone, practical amber lanterns, spectral cyan wayfinding, ferry service infrastructure, and a restrained river presence. Apply those materials to a reusable feedback vocabulary (outline, route trace, state icon, short transient, event row, tonal motif). Keep playable surfaces and the board unobscured.
 
 ## 2. State model and event ownership
 
@@ -47,7 +47,7 @@ All durations, frequencies and effects below are **design targets**, not measure
 |---|---|---|---|
 | Select fixture, party, queue, timetable, policy or panel (VH) | Click, confirm or focus immediately outlines target and opens its inspector; hover alone does not select. | Persistent name/state/details and focus ring; optional quiet UI tick on explicit selection only. | P3. No pulse; keyboard/controller focus matches mouse. |
 | Placement/move preview (H) | Grid-snapped ghost follows input; rotate supported preview by 90°; update footprint, service access, route, queue/capacity and step-free overlays. | Legal/invalid symbol, pattern and text identify exact conflict before commit. No plan mutation until confirm. | P2. Quiet tick only when validity changes; no rapid repeated sound during drag. Respect current cancel/undo contract. |
-| Commit construction/place/move (H) | Confirm focused legal preview. | UI updates object, cost (or free move), slot and access/capacity result immediately. Optional 120–180 ms small settle and short wood/metal set-down. | P2. Reduced motion is instant/static. No invented construction time, worker, debris, resource or animation lock. |
+| Commit construction/place/move (H) | Confirm focused legal preview. | UI updates object, cost (or free move), slot and access/capacity result immediately. Optional 120–180 ms small settle and short stone/metal set-down. | P2. Reduced motion is instant/static. No invented construction time, worker, debris, resource or animation lock. |
 | Rotate (H) | Orientation and affected access recompute immediately in preview. | Orientation label and updated footprint; commit receives lower-intensity placement confirmation. | P2. Snap, do not spin; announce textually. Unsupported rotation retains orientation and explains why. |
 | Demolish/remove (M) | Show affected route/policy/capacity and any applicable salvage result before commit. Confirm only when meaningful consequence exists. | Update plan and exact recovery amount; optional short retract/fade and muted dismantle tick. | P2. Preserve 80% pre-shift salvage and no post-start layout edits. No dramatic collapse or implied refund outside rule. |
 | Upgrade/research purchase (M) | Show eligibility, prerequisite, price, scope, current/new effect, cap, activation conditions, conditional no-change. | On transaction commit update CR and node/module; brief latch/branch-line emphasis and restrained tonal rise. Later report states realized effect if any. | P2 purchase, P1 for unlock transition. No fanfare for a merely conditional level; no claim of payback absent model evidence. |
@@ -68,17 +68,19 @@ All durations, frequencies and effects below are **design targets**, not measure
 
 Priority tiers: **P0** is input focus/legality and immediate control response (persistent, no audio dependency); **P1** is deadlines, accepted critical commands, settlement and durable milestones; **P2** is planning commits, purchases, policy and useful state transitions; **P3** is routine passenger/service ambience. At capacity, preserve P0/P1 text and state, keep the latest relevant P2 event, and drop/defer duplicate P3 decoration. Never queue stale transient feedback to play after its state has changed.
 
+After the fifth Charter slot commits, the proposed skippable finale presents only saved terminal state, recorded events and the committed medal/report; see the [Visual Progression Specification](VISUAL_PROGRESSION_SPECIFICATION.md). Reduced Motion resolves directly to the same map/result state, and captions plus persistent visual equivalents preserve every cue.
+
 ## 5. Visual, audio and UI behavior
 
 ### Visual system
 
 Use reusable sprites/material parameters and a compact semantic palette, with redundant shape, pattern, icon and label. Route traces, selection outlines, queue badges, progress bars, footprint ghosts, status chips and brief local highlights should share meanings across terminals. Color is supplementary. Keep contrast and text size adjustable, preserve stable positions for key indicators, and avoid moving the camera to communicate routine events. Use one localized light/material pulse instead of several stacked effects. No screen shake, full-screen flash, strobe or persistent sparkle is required.
 
-The choice of local material response, ambient color and environmental prop variation is intentionally open until the six matched concept sheets resolve setting. Keep the system configurable by semantic event and asset family; do not bake feedback meaning into one setting-specific prop.
+Use warm, low-key lantern light against cool stone and Spectral Cyan river reflections. Route traces and interface marks should resemble practical harbor signaling and engraved service notation. Keep local event feedback compact; no mist, water reflection, lantern bloom, or spectral accent may obscure board content or imply an uncommitted outcome.
 
 ### Audio system
 
-Follow [Audio Design](AUDIO_DESIGN.md): master, music, environment, world effects, interface and alert buses; adapt the provisional sound palette after the setting choice. Provide master and per-bus control, alert mute, captions/labels and a quiet mix. Pause stops simulation-bound passenger, queue, service and dispatch cues immediately; ambience may remain. Routine queue/service/stock cues never duck music. Queue warnings fire on threshold crossing with ≥3-second repeat interval; cap service cues at four concurrent sources, dropping lower-priority duplicates. No critical sound relies on stereo position. Every sound pairs with visible state/text.
+Follow [Audio Design](AUDIO_DESIGN.md): master, music, environment, world effects, interface and alert buses; use the approved Spectral River Harbor palette. Provide master and per-bus control, alert mute, captions/labels and a quiet mix. Pause stops simulation-bound passenger, queue, service and dispatch cues immediately; ambience may remain. Routine queue/service/stock cues never duck music. Queue warnings fire on threshold crossing with ≥3-second repeat interval; cap service cues at four concurrent sources, dropping lower-priority duplicates. No critical sound relies on stereo position. Every sound pairs with visible state/text.
 
 ### UI and controls
 
@@ -120,7 +122,7 @@ These are future implementation/QA criteria, not passed results. Verify in a rep
 
 ## 9. Source map and evidence status
 
-This file is a proposal, not proof of enjoyment, accessibility certification, runtime parity, sound mix quality, or frame performance. Current master status says gameplay has not been tested with players and production is not approved. Six first-pass setting images and nine progression studies exist as concepts; setting-specific production art/audio choices still await partner review.
+This file is a proposal for the approved Spectral River Harbor direction, not proof of enjoyment, accessibility certification, runtime parity, sound mix quality, or frame performance. Gameplay has not been tested with players, and no Unity runtime presentation or production asset has been validated or approved by this specification.
 
 - Internal GameSheet instructions: authority, design gate, deterministic simulation/presentation boundary, evidence status.
 - [Master Game Design](../MASTER_GAME_DESIGN.md): §§1, 3–5, 8, 10–13; identity, pillars, loop, simulation contract, progression/Charter, art/audio/interface direction, technical and validation status.
@@ -129,5 +131,6 @@ This file is a proposal, not proof of enjoyment, accessibility certification, ru
 - [UI/UX Design](../08_UI_UX/UI_UX_DESIGN.md): experience model, planning layout/interaction, live shift/dispatch, controls, settings, accessibility and acceptance criteria.
 - [Audio Design](AUDIO_DESIGN.md): goals, event cues, ambience/music states, mix/priority, asset inventory and acceptance criteria.
 - [Partner Discussion Brief](../17_Game_Presentation/PARTNER_DECISION.md): proposed player experience, growth/unlocks/recovery, Charter, and evidence boundaries.
-- [Creative direction candidates](CREATIVE_DIRECTION_CANDIDATES.md): setting-specific presentation choices remain pending partner review.
-- [Visual progression specification](VISUAL_PROGRESSION_SPEC.md): nine-stage visual state ladder and endgame presentation.
+- [Spectral River Harbor Art Direction Bible](ART_DIRECTION_BIBLE.md): approved style, material, palette, composition, and readability rules.
+- [Visual Reference Index](Visual_References/VISUAL_REFERENCE_INDEX.md): primary production reference and indexed source provenance.
+- [Visual progression specification](VISUAL_PROGRESSION_SPECIFICATION.md): nine-stage visual state ladder and endgame presentation.

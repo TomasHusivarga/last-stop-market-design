@@ -17,7 +17,7 @@
   "passengerTypes": [
     {
       "id": "commuter",
-      "name": "Commuter",
+      "name": "Harbor wisp",
       "partySize": 1,
       "patienceSeconds": 24,
       "mandatoryServices": [
@@ -29,7 +29,7 @@
     },
     {
       "id": "day-tripper",
-      "name": "Day-tripper",
+      "name": "Day-trip spirit",
       "partySize": 1,
       "patienceSeconds": 48,
       "mandatoryServices": [
@@ -43,7 +43,7 @@
     },
     {
       "id": "parcel-pickup",
-      "name": "Parcel pickup",
+      "name": "Parcel-carrying spirit",
       "partySize": 1,
       "patienceSeconds": 54,
       "mandatoryServices": [
@@ -57,7 +57,7 @@
     },
     {
       "id": "transfer",
-      "name": "Transfer traveler",
+      "name": "Transfer spirit",
       "partySize": 1,
       "patienceSeconds": 36,
       "mandatoryServices": [
@@ -70,7 +70,7 @@
     },
     {
       "id": "family",
-      "name": "Family group",
+      "name": "Spirit family",
       "partySize": 2,
       "patienceSeconds": 54,
       "mandatoryServices": [
@@ -84,7 +84,7 @@
     },
     {
       "id": "access-traveler",
-      "name": "Access traveler",
+      "name": "Step-free traveler",
       "partySize": 1,
       "patienceSeconds": 60,
       "mandatoryServices": [
@@ -98,7 +98,7 @@
     },
     {
       "id": "late-arrival",
-      "name": "Late arrival",
+      "name": "Late-arriving spirit",
       "partySize": 1,
       "patienceSeconds": 12,
       "mandatoryServices": [
@@ -115,8 +115,8 @@
       "name": "Tinbell Pier",
       "chapter": 1,
       "layoutId": "layout-tinbell-12x8",
-      "theme": "weathered timber pier and blue ticket shed",
-      "storyBeat": "The evening service has restarted after months of quiet.",
+      "theme": "reopened low river landing, compact stone registration shrine, one pointed arch, quiet quay",
+      "storyBeat": "The quiet crossing opens again as the first spirits return to the river landing.",
       "waves": [
         {
           "id": "TINBELL_01",
@@ -514,8 +514,8 @@
       "name": "Slate Steps",
       "chapter": 2,
       "layoutId": "layout-slate-12x8",
-      "theme": "stone walls, narrow concourse, yellow wayfinding",
-      "storyBeat": "A school group and the harbor's evening commuters now share the hall.",
+      "theme": "slate river steps with continuous ramp and landing, carved route lectern",
+      "storyBeat": "Step-free slate ramps bring transfer travelers through the river hall.",
       "waves": [
         {
           "id": "SLATE_01",
@@ -1015,8 +1015,8 @@
       "name": "Gull Market",
       "chapter": 3,
       "layoutId": "layout-gull-12x8",
-      "theme": "bright produce awnings, parcel wall, painted dock numbers",
-      "storyBeat": "The harbor exchange adds parcels to the evening route.",
+      "theme": "Gothic river market arcade, amber refreshment counter, parcel niches",
+      "storyBeat": "Parcel niches and an amber counter serve the growing river market.",
       "waves": [
         {
           "id": "GULL_01",
@@ -1521,8 +1521,8 @@
       "name": "Driftwood Quay",
       "chapter": 4,
       "layoutId": "layout-driftwood-12x8",
-      "theme": "wind flags, covered boardwalk, dark blue storm glass",
-      "storyBeat": "Changing weather makes exposed paths matter to the whole route.",
+      "theme": "exposed timber-and-slate quay with modular canopy, rain-darkened river",
+      "storyBeat": "Rain sweeps the exposed quay, making covered paths important to the shared schedule.",
       "waves": [
         {
           "id": "DRIFT_01",
@@ -2058,8 +2058,8 @@
       "name": "Lantern Harbor",
       "chapter": 5,
       "layoutId": "layout-lantern-12x8",
-      "theme": "two illuminated gates, warm market arcade, distant island lights",
-      "storyBeat": "The islands agree to keep one shared evening connection running.",
+      "theme": "largest connected spectral settlement, bridge arches, lantern-lit quay, two departure gates",
+      "storyBeat": "Five river settlements now keep one shared evening connection running.",
       "waves": [
         {
           "id": "LANTERN_01",
@@ -3711,27 +3711,27 @@
   "services": [
     {
       "id": "ticket",
-      "name": "Ticket service",
+      "name": "River crossing registration",
       "kind": "mandatory"
     },
     {
       "id": "information",
-      "name": "Information service",
+      "name": "River route information",
       "kind": "mandatory_for_transfers"
     },
     {
       "id": "tea-or-snack",
-      "name": "Optional tea or snack purchase",
+      "name": "Optional harbor tea or snack",
       "kind": "optional_market"
     },
     {
       "id": "parcel",
-      "name": "Optional parcel pickup",
+      "name": "Optional parcel pickup service",
       "kind": "optional_market"
     },
     {
       "id": "snack",
-      "name": "Optional snack purchase",
+      "name": "Optional oat cake purchase",
       "kind": "optional_market"
     }
   ],

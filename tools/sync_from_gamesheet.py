@@ -13,7 +13,7 @@ from urllib.parse import unquote, urlsplit
 OWNER = "TomasHusivarga"
 REPOSITORY = "last-stop-market-design"
 BRANCH = "main"
-PAGE_SOURCE = Path("17_Game_Presentation/outputs/GAME_PRESENTATION_STANDALONE.html")
+PAGE_SOURCE = Path("17_Game_Presentation/GAME_PRESENTATION.html")
 OLD_PRESENTATION = Path("17_Game_Presentation/GAME_PRESENTATION.html")
 START_FILES = (
     Path("MASTER_GAME_DESIGN.md"),
@@ -78,7 +78,7 @@ def collect_sources(source_root: Path) -> set[Path]:
             continue
         if current.name.casefold() == "agents.md":
             continue
-        if current == (source_root / OLD_PRESENTATION).resolve():
+        if current == (source_root / OLD_PRESENTATION).resolve() and current != (source_root / PAGE_SOURCE).resolve():
             continue
         if not current.is_file() or source_root not in current.parents:
             continue
@@ -150,28 +150,43 @@ def update_markdown_links(text: str, source_file: Path, source_root: Path) -> st
     return text
 
 
-def update_landing_page(html: str) -> str:
-    """Point the presentation's source links at the mirrored design files."""
-    source_links = {
-        "../../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md": Path("15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md"),
-        "../../MASTER_GAME_DESIGN.md": Path("MASTER_GAME_DESIGN.md"),
-        "../GAME_OVERVIEW.md": Path("17_Game_Presentation/GAME_OVERVIEW.md"),
-        "../PARTNER_DECISION.md": Path("17_Game_Presentation/PARTNER_DECISION.md"),
-        "../FIRST_VERTICAL_SLICE.md": Path("17_Game_Presentation/FIRST_VERTICAL_SLICE.md"),
-        "../ASSET_PROVENANCE.md": Path("17_Game_Presentation/ASSET_PROVENANCE.md"),
-        "../../09_Art_and_Audio/CREATIVE_DIRECTION_CANDIDATES.md": Path("09_Art_and_Audio/CREATIVE_DIRECTION_CANDIDATES.md"),
-        "../../09_Art_and_Audio/CREATIVE_DIRECTION_RESEARCH.md": Path("09_Art_and_Audio/CREATIVE_DIRECTION_RESEARCH.md"),
-        "../../09_Art_and_Audio/ART_DIRECTION.md": Path("09_Art_and_Audio/ART_DIRECTION.md"),
-        "../../09_Art_and_Audio/GAME_FEEL_AND_FEEDBACK.md": Path("09_Art_and_Audio/GAME_FEEL_AND_FEEDBACK.md"),
-        "../../09_Art_and_Audio/VISUAL_PROGRESSION_SPEC.md": Path("09_Art_and_Audio/VISUAL_PROGRESSION_SPEC.md"),
-        "../../05_Economy_and_Balancing/ECONOMY_AND_BALANCING.md": Path("05_Economy_and_Balancing/ECONOMY_AND_BALANCING.md"),
-        "../../06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md": Path("06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md"),
-        "../../13_Production_Planning/PRODUCTION_ROADMAP.md": Path("13_Production_Planning/PRODUCTION_ROADMAP.md"),
-        "../../14_Quality_Assurance/QA_AND_TESTING_PLAN.md": Path("14_Quality_Assurance/QA_AND_TESTING_PLAN.md"),
-    }
-    for old_target, file_path in source_links.items():
-        html = html.replace(f'href="{old_target}"', f'href="{public_file_url(file_path)}"')
-    return html
+def update_landing_page(html: str, source_root: Path) -> str:
+    """Route document links to GitHub and image sources to copied site assets."""
+    source_page = (source_root / PAGE_SOURCE).resolve()
+
+    def public_target(raw_target: str, image_source: bool) -> str:
+        """Map one local HTML target while preserving its query and fragment."""
+        parsed = urlsplit(raw_target)
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            return raw_target
+        resolved = (source_page.parent / unquote(parsed.path)).resolve()
+        if source_root not in resolved.parents:
+            return raw_target
+        relative = resolved.relative_to(source_root)
+        if image_source:
+            target = "design/" + "/".join(part.replace(" ", "%20") for part in relative.parts)
+        elif resolved == source_page:
+            target = f"https://{OWNER.lower()}.github.io/{REPOSITORY}/"
+        else:
+            target = public_file_url(relative)
+        if parsed.query:
+            target += f"?{parsed.query}"
+        if parsed.fragment:
+            target += f"#{parsed.fragment}"
+        return target
+
+    html = re.sub(
+        r'(<img\b[^>]*\bsrc=")(?!data:)([^"]+)(")',
+        lambda match: f"{match.group(1)}{public_target(match.group(2), True)}{match.group(3)}",
+        html,
+        flags=re.IGNORECASE,
+    )
+    return re.sub(
+        r'(<a\b[^>]*\bhref=")(?!#)([^"]+)(")',
+        lambda match: f"{match.group(1)}{public_target(match.group(2), False)}{match.group(3)}",
+        html,
+        flags=re.IGNORECASE,
+    )
 
 
 def write_readme(site_root: Path) -> None:
@@ -232,7 +247,7 @@ def build_site(source_root: Path, site_root: Path) -> tuple[int, int]:
         copied += 1
 
     page_html = page_source.read_text(encoding="utf-8")
-    (site_root / "index.html").write_text(update_landing_page(page_html), encoding="utf-8")
+    (site_root / "index.html").write_text(update_landing_page(page_html, source_root), encoding="utf-8")
     research_note = (
         "# Research references\n\n"
         "The game's research sources, sampled reviews and source ledgers remain in a separate project workspace and are not copied into this public design mirror. "

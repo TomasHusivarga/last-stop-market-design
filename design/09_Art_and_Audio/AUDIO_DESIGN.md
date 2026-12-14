@@ -1,6 +1,6 @@
 # Audio Design — Full Game Concept
 
-**Status:** Event and mix specification for the full release; no audio assets, mixes, or runtime behavior have been validated. Setting-dependent sound identity remains provisional while the six creative directions are reviewed.
+**Status:** Event and mix specification for the full release; no audio assets, mixes, or runtime behavior have been validated. The approved sound identity is Spectral River Harbor.
 
 Audio asset IDs and import requirements are listed in [Asset Requirements](../10_Asset_Requirements/ASSET_REQUIREMENTS.md); the interface equivalents are in [UI/UX Design](../08_UI_UX/UI_UX_DESIGN.md).
 
@@ -10,7 +10,7 @@ Audio makes the ferry network feel inhabited and dependable, confirms useful act
 
 ## Sound identity
 
-Keep the mix warm, calm, and legible, with short, clean transients for operational information and a limited melodic theme for ownership of the growing network. The old brass, paper, rope, wood, and harbor-water palette describes the previous coastal comparator; it is not locked. If the partner chooses Resonant Biome, test a restrained palette of soft water, lightly resonant ceramic, manufactured wood/metal latches, and a linked three-note signal motif. Other setting choices need a matching foley palette. This is a direction proposal only; keep essential feedback tied to the same authoritative event contract below.
+Keep the mix calm, legible, and quietly otherworldly. Use soft river wash, distant ferry hull and rope, low stone-room reflections, restrained lantern-like tonal warmth, and brief spectral overtones on signal events. Operational cues remain crisp and short; spectral color is reserved for wayfinding, network links, and committed milestones. Avoid horror drones, ghost voices, ominous stingers, and continuous supernatural effects. Every cue remains tied to the authoritative event contract below.
 
 Music shares one memorable motif across all five terminals. Arrangement grows from a sparse solo instrument at Tinbell Pier to a small ensemble at Lantern Harbor. Terminal identity comes from a subtle timbral variation, not five unrelated themes. During a live shift, music remains steady; the game should not turn routine queue pressure into a high-stress action soundtrack.
 
@@ -19,13 +19,13 @@ Music shares one memorable motif across all five terminals. Arrangement grows fr
 | Event | Proposed cue | Rule and visual equivalent |
 |---|---|---|
 | Campaign or terminal opens | Brief bell and warm chord | Play once on the unlocked-state transition; show the same unlock in the campaign map |
-| Fixture placed or moved | Soft wood/metal set-down | Play only after a legal placement is committed; show the footprint confirmation |
+| Fixture placed or moved | Soft stone/metal set-down | Play only after a legal placement is committed; show the footprint confirmation |
 | Upgrade installed | Distinct mechanical latch followed by a short tonal rise | Play after the transaction commits; display the before/after effect and cost |
 | Automation policy changed | Quiet switch/click and a two-note confirmation | Play once when Queue Marshal, Stock Runner, kiosk, or Dispatch Board policy changes; show policy name and effect |
 | Queue Marshal changes route | Soft directional bell pair | Trigger when a party is assigned to a queue by the selected deterministic policy; show party and chosen queue |
 | Stock Runner transfers stock | Short crate slide and inventory tick | Trigger once when a pre-shift par transfer commits; show good, available warehouse stock, destination and amount; never imply that the fixture bought stock |
 | Weather warning enters forecast | Brief low wind texture | Trigger when the authored forecast becomes active; show affected exposed cells and covered route |
-| Covered route upgrade installed | Warm timber latch | Trigger after the upgrade commits; show which exposed cells lose weather delay |
+| Covered route upgrade installed | Low stone/metal latch with a spectral overtone | Trigger after the upgrade commits; show which exposed cells lose weather delay |
 | Gate assignment or exception changes | Distinct gate-number chime | Trigger when Dispatch Board auto-assignment commits or a valid player exception changes assignment; show gate and affected party |
 | Passenger reaches a service | Short ticket, map, or parcel cue by service type | Low-volume, one-shot; cap overlap so a busy hall does not become a stream of clicks |
 | Queue crosses a warning threshold | Soft paired pulse | Trigger on threshold crossing, then cooldown; persistent queue state remains visible |
@@ -48,15 +48,15 @@ The only Dispatch Order types are **Reroute** and **Priority Call**. The player 
 ## Ambience and music states
 
 - **Main menu and campaign map:** a low-intensity location bed that matches the approved setting, with the shared theme beneath it.
-- **Terminal planning:** local ambience only; no ticking clock while the shift is stopped.
-- **Live shift:** the selected location bed, restrained transport/structure movement, service-specific sounds, and the shared music bed. Do not retain gulls, ropes, or other coastal details unless the selected setting supports them.
+- **Terminal planning:** local stone-hall and river ambience only; no ticking clock while the shift is stopped.
+- **Live shift:** the selected location bed, restrained transport/structure movement, service-specific sounds, and the shared music bed. Use the approved river, ferry, stone infrastructure, and lantern palette; avoid unrelated coastal bird calls.
 - **Pause:** simulation sounds stop immediately; a low neutral ambience may remain.
 - **After-action report:** reduce world ambience and let the ledger interaction sit clearly in front.
 - **Network Operations:** let the shared theme expand as terminals join the persistent network; return to the local terminal mix when the player leaves the network map.
 - **Coastal Service Charter:** reveal the linked theme across its five fixed cycles and return to the standard network mix on attempt results; a retry attempt begins a new five-cycle sequence.
 - **Regional Signal Network:** use a brief map motif only when the player opens or changes its stock-coverage recommendation; no periodic background alert.
 
-Use five terminal ambience profiles assembled from a small shared pool that matches the eventual setting. The five locations should share a recognizable acoustic identity while differing in one or two authored environmental details. Wind and rain layers are conditional on the authored weather state. Do not author setting-specific recordings before the partner's creative choice.
+Use five terminal ambience profiles assembled from a small shared pool of river, stone-hall, ferry and lantern textures. The five locations should share a recognizable acoustic identity while differing in one or two authored environmental details. Wind and rain layers are conditional on the authored weather state. Author recordings and synthesis for the approved Spectral River Harbor direction.
 
 ## Mixing and priority
 
@@ -78,9 +78,9 @@ No spoken narration is required. All spoken or nonverbal alerts must have an equ
 
 - One title/end-credit theme with a loopable campaign variant.
 - One shared live-shift music motif with three intensity stems.
-- Five short terminal ambience loops assembled from reusable recordings or authored foley after the setting choice.
+- Five short terminal ambience loops assembled from reusable recordings or authored foley for the approved setting.
 - Twenty-four core interface and operation cue families: campaign/terminal open, fixture placement, upgrade, automation-policy change, Queue Marshal routing, Stock Runner transfer, weather forecast, cover installation, gate assignment/exception, service, queue warning, departure ready, scheduled ferry departure, Reroute, Priority Call, order-unavailable, boarding, missed departure, shift result, network commissioning, Charter transition, achievement unlock, and Regional Signal Network forecast. Confirmation/cancel use the interface cue pair within this set.
-- Ten reusable environmental recordings: water, ropes/wood, dock creak, light wind, sheltered rain, exposed rain, gull call, low crowd, medium crowd, busy crowd.
+- Ten reusable environmental recordings: quiet river wash, ferry hull/rope settle, stone quay resonance, light wind, sheltered rain, exposed rain, lantern mechanism, low crowd, medium crowd, busy crowd.
 - Service-specific secondary variations for ticket, information, snack, parcel, and locker interactions.
 - Optional short endgame motif transition using the shared theme.
 
