@@ -1,6 +1,6 @@
 # Last Stop Market — Creative Direction Candidates
 
-**Status:** Exploratory setting slate. These six alternatives are not ranked, recommended, selected, or approved.
+**Status:** Exploratory setting slate. No candidate is selected or approved. [Art Direction](ART_DIRECTION.md) records a nonbinding author recommendation for partner review; it is not evidence of player preference or a production decision.
 
 ## Shared design and comparison constraints
 
