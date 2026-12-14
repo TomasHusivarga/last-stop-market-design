@@ -2,7 +2,7 @@
 
 **Selected direction:** Spectral River Harbor. The approved visual language is specified in the [Art Direction Bible](ART_DIRECTION_BIBLE.md), which is the authority for style, palette, composition, readability, and tone. This index routes production work to the detailed specifications; it does not reopen concept selection.
 
-The primary visual target is the user-supplied production reference at `Visual_References/00_Spectral_River_Harbor_Production_Reference.png`. Keep that file internal; do not link it from documents included in the public partner mirror. The [Visual Reference Index](Visual_References/VISUAL_REFERENCE_INDEX.md) records external research sources, attribution, extracted principles, and evidence limits. Generated concepts are mood and composition references only, not runtime screenshots, exact layouts, or production-approved assets.
+The primary visual target is the private owner-supplied production reference sheet. Keep it internal and do not link it from documents included in the public partner mirror. The [Visual Reference Index](Visual_References/VISUAL_REFERENCE_INDEX.md) records external research sources, attribution, extracted principles, and evidence limits. Generated concepts are mood and composition references only, not runtime screenshots, exact layouts, or production-approved assets.
 
 ## Production specifications
 

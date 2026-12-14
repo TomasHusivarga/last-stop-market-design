@@ -14,7 +14,7 @@
 
 ## Audience and positioning hypothesis
 
-The proposed audience is players interested in active logistics/management, compact spatial planning, and visible automation in a cozy island setting. The positioning hypothesis is: build a small ferry network shift by shift, improve terminals through reinvestment, then automate routine flow and intervene with limited dispatch orders. Existing retail-management and timetable-puzzle games establish adjacency only. The research does not establish a market gap, demand, or advantage.
+The proposed audience is players interested in active logistics/management, compact spatial planning, and visible automation in a mysterious afterlife settlement linked by spectral river ferries. The positioning hypothesis is: build a small terminal network shift by shift, improve each stop through reinvestment, then automate routine flow and intervene with limited dispatch orders. Existing retail-management and timetable-puzzle games establish adjacency only. The research does not establish a market gap, demand, or advantage.
 
 ## Proposed product values
 
@@ -66,7 +66,7 @@ Do not claim sales, demand, proven retention, replayability, a market gap, seaml
 
 ## Store page positioning — hypothesis
 
-Proposed short description: **Build an island ferry network shift by shift. Lay out compact terminals, serve passenger needs, automate queue and stock routines, and use limited dispatch orders when departures conflict.** This describes the current design; test the wording with unfamiliar players before adoption. Lead the page with the visible decision loop and one-to-five-node growth, then explain the fixed 12×8 halls, authored campaign, automation, and endgame. Avoid superlatives, unverified comparisons, price/value claims, and unsupported platform badges. The title, capsule, tags, description, and feature list need a final evidence and localization review before publication.
+Proposed short description: **Build a ferry network across a spectral afterlife river. Shape compact terminals, serve the spirits passing through, automate queues and supplies, and step in when departures clash.** This describes the current design; test the wording with unfamiliar players before adoption. Lead the page with the visible decision loop and one-to-five-node growth, then explain the fixed 12×8 halls, authored campaign, automation, and endgame. Avoid superlatives, unverified comparisons, price/value claims, and unsupported platform badges. The title, capsule, tags, description, and feature list need a final evidence and localization review before publication.
 
 ## Trailer concepts — capture only verified builds
 

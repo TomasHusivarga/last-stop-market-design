@@ -2,7 +2,7 @@
 
 **Status:** Provisional production brief. The supplied reference establishes the art direction; vessel meshes, animation, audio, integration, and performance have not been produced or validated.
 
-This document defines the visual family for the existing vessel assets. It does not change timetables, routes, passenger behavior, boarding rules, fares, or player controls. The supplied harbor reference at `Visual_References/00_Spectral_River_Harbor_Production_Reference.png` is the style anchor for a low-poly afterlife river harbor: dark timber and aged bronze, warm amber lantern light, restrained cyan spectral water, readable forms, and a mysterious but welcoming mood. Keep that internal image out of public mirror links. Historical Venetian gondola construction is a silhouette and craft reference only: use a long shallow hull and lifted ends as broad inspiration. Do not copy a particular gondola, ornament, photograph, diagram, or other protected design.
+This document defines the visual family for the existing vessel assets. It does not change timetables, routes, passenger behavior, boarding rules, fares, or player controls. The private owner-supplied harbor reference is the style anchor for a low-poly afterlife river harbor: dark timber and aged bronze, warm amber lantern light, restrained cyan spectral water, readable forms, and a mysterious but welcoming mood. Keep that reference out of the public mirror. Historical Venetian gondola construction is a silhouette and craft reference only: use a long shallow hull and lifted ends as broad inspiration. Do not copy a particular gondola, ornament, photograph, diagram, or other protected design.
 
 ## Design contract
 

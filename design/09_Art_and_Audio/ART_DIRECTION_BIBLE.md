@@ -4,7 +4,7 @@
 
 ## Evidence and how to use this bible
 
-The production sheet at `Visual_References/00_Spectral_River_Harbor_Production_Reference.png` is the primary target for asset-level shape, color relationship, surface and atmosphere. Consult the [visual reference index](Visual_References/VISUAL_REFERENCE_INDEX.md) for current source provenance and extracted principles. Historical architecture is construction inspiration; game screenshots are technique and readability references. Neither is permission to copy protected designs or imagery.
+The private owner-supplied production reference sheet is the primary target for asset-level shape, color relationship, surface and atmosphere. Consult the [visual reference index](Visual_References/VISUAL_REFERENCE_INDEX.md) for current source provenance and extracted principles. Historical architecture is construction inspiration; game screenshots are technique and readability references. Neither is permission to copy protected designs or imagery.
 
 The owner-approved three-preview concept set locks the shared atmosphere, palette, silhouette language and network-scale progression described here. The river-wide key art establishes the harbor and regional mood; the close terminal study establishes the terminal, spirits and ferry; the five-site network finale establishes the connected network's larger-scale culmination. These are approved visual direction concepts for production reference, not runtime screenshots, exact gameplay layouts, UI evidence, production assets, or proof of performance or player response. The supplied production reference PNG remains the primary target for asset-level execution. Verify any resulting asset against its owning specification and inspect it in the target Unity project before acceptance.
 
