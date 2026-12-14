@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="A full-game concept and design proposal for Last Stop Market, an active ferry-network management game.">
-  <title>Last Stop Market — Full Game Proposal</title>
+  <title>Last Stop Market — The game idea</title>
   <style>
     :root {
       color-scheme: light;
@@ -243,176 +243,176 @@
     <div class="wrap topbar-inner">
       <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span>LAST STOP MARKET</a>
       <nav aria-label="Presentation sections">
-        <a href="#quick-read">In a minute</a><a href="#play">Gameplay</a><a href="#visual-direction">Selected setting</a><a href="#journey">Journey</a><a href="#screens">Charter</a><a href="#first-milestone">First milestone</a><a href="#systems">Evidence</a>
+        <a href="#quick-read">The idea</a><a href="#play">How it works</a><a href="#journey">Getting bigger</a><a href="#visual-direction">The look</a><a href="#first-milestone">First build</a><a href="#screens">Big challenge</a><a href="#systems">What's next</a>
       </nav>
     </div>
   </header>
 
   <section class="hero" id="top" aria-labelledby="page-title">
-    <img class="hero-image" src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-key-art-01.png" alt="AI-assisted Spectral River Harbor key-art concept; not a Unity render or gameplay screenshot">
+    <img class="hero-image" src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-key-art-01.png" alt="Concept art: a wide view across the afterlife harbor">
     <div class="wrap hero-content">
-      <div class="eyebrow">Full-game design proposal · 14 December 2026</div>
-      <h1 id="page-title">Build a ferry network, one busy shift at a time.</h1>
-      <p class="lede">Plan a terminal, operate a deterministic shift, and grow a dependable ferry network through active service and automation.</p>
+      <div class="eyebrow">The game idea · 14 December 2026</div>
+      <h1 id="page-title">Run the ferry stops. Help spirits catch the right boat.</h1>
+      <p class="lede">Last Stop Market is a management game about building a ferry service in the afterlife. Set up each station, run the shifts, and connect them into a working network.</p>
       <div class="hero-meta" aria-label="Project status">
-        <span class="chip">Mechanics baseline selected</span><span class="chip">Visual direction locked</span><span class="chip">30 campaign operations</span><span class="chip">Production not approved</span>
+        <span class="chip">Game rules picked</span><span class="chip">Look picked</span><span class="chip">30 story missions</span><span class="chip">Not built yet</span>
       </div>
-      <p class="hero-note">Spectral River Harbor is locked from the owner-approved concept set; established mechanics remain the design baseline. Review the bounded first playable slice, not another setting selection. This does not approve full production. Research and model results do not establish player enjoyment, market demand, pricing, sales, or commercial viability.</p>
+      <p class="hero-note">We have picked the game rules and the look. The three pictures show the style we want; they are not screenshots. This page asks whether the small first version is worth building, not whether we should make the whole game.</p>
     </div>
   </section>
 
   <main class="wrap" id="main-content">
     <section class="quick-read" id="quick-read" aria-labelledby="quick-read-title">
-      <div class="label">The game in everyday language</div>
-      <h2 id="quick-read-title">Run a little station well, then connect a whole region.</h2>
-      <p>You do not steer the ferries. You arrange the places where people catch them: put ticketing and useful services where they can reach them, keep the accessible route clear, and decide how queues should work. Then you start a short scheduled shift, watch what happens, and use the report to choose what to improve next.</p>
+      <div class="label">The idea in a minute</div>
+      <h2 id="quick-read-title">You run the stations, not the boats.</h2>
+      <p>Spirits arrive at your station, use the services they need, and try to catch a ferry before it leaves. You choose where the ticket desk, queues, and supplies go. Keep a step-free route open, start the shift, and help the station run smoothly.</p>
       <div class="plain-loop" aria-label="The basic play loop">
-        <article><strong>Set the place up</strong><span>Choose where services, queues, and supplies go before the clock starts.</span></article>
-        <article><strong>Run the shift</strong><span>People arrive in groups, use the services they need, and head for the scheduled departure.</span></article>
-        <article><strong>See what worked</strong><span>The report shows who boarded, what sold, and where time was lost.</span></article>
-        <article><strong>Grow the network</strong><span>Improve a terminal, open more room, or let saved rules run other active stations.</span></article>
+        <article><strong>Set up the station</strong><span>Place the ticket desk, queues, and supplies before the shift.</span></article>
+        <article><strong>Start the shift</strong><span>Spirits arrive, use the services they need, and head for the ferry.</span></article>
+        <article><strong>See how it went</strong><span>Check who got on, what sold, and where people had to wait.</span></article>
+        <article><strong>Make the next shift better</strong><span>Spend your earnings on upgrades, more room, or rules for other stations.</span></article>
       </div>
-      <p class="note" style="margin-top:14px"><strong>One important boundary:</strong> stations earn only when you start an operation. There is no money ticking up while the game is closed or paused between shifts.</p>
+      <p class="note" style="margin-top:14px"><strong>No idle money:</strong> a station only earns during a shift you start. It earns nothing while the game is closed or between shifts.</p>
     </section>
     <section id="concept">
-      <div class="section-heading"><div><div class="label">01 · The proposal</div><h2>A ferry network that grows through active service.</h2><p class="subhead">Last Stop Market is a proposed premium, single-player management game. Players improve five ferry terminals through deterministic operations, useful upgrades, and automation they configure.</p></div></div>
+      <div class="section-heading"><div><div class="label">01 · The game</div><h2>You start with one station and work up to five.</h2><p class="subhead">Ferries follow a set schedule. Your job is to make each stop ready for the spirits who show up, then build up the network one shift at a time.</p></div></div>
       <div class="hero-grid">
-        <article class="card"><h3>Player role</h3><p>Plan a terminal, start its operation, and step in when passenger flows or departures compete. As routes open, choose one terminal to focus while other commissioned terminals run under policies you set.</p><h3>Income boundary</h3><p>Only player-started operations produce income. Paused time between operations and closed-game time produce none. Fares and concession sales settle from actual modeled service, once per cycle-scoped event.</p></article>
-        <article class="card decision-card"><div class="label">Design status</div><h3>Selected baseline and visual direction</h3><p>The D-041–D-051 mechanics contract and Spectral River Harbor setting are selected. The setting changes presentation, not operating rules. Deterministic reference models use synthetic campaign checkpoints; they are design projections, not runtime or player evidence. No playable build or player study establishes whether the systems are fun or balanced.</p><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md">Read the current mechanics contract →</a></article>
+        <article class="card"><h3>Your job</h3><p>Set up each station so spirits can get what they need and reach the right ferry. During a shift, you can step in when queues or departures compete. Later, choose one station to manage while the others follow rules you have saved.</p><h3>How you earn</h3><p>You earn fares when people catch their ferry and money when they finish a service. Story missions can also give you Trust, which unlocks research. You need to run another shift to earn money again; there is no money while you are away.</p></article>
+        <article class="card decision-card"><div class="label">What we have decided</div><h3>The game rules and the look are picked.</h3><p>We have a written plan and models to help check the numbers, but no playable game yet. We still need to build it and see whether the shifts are fun and fair.</p><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md">See the full game rules →</a></article>
       </div>
       <div class="fact-grid" aria-label="Proposed scope and boundaries">
-        <div class="fact"><strong>5 terminals</strong><span>12×8 footprint, expandable to 14×8 and 16×8</span></div>
-        <div class="fact"><strong>30 operations</strong><span>Six authored operations in each of five acts</span></div>
-        <div class="fact"><strong>12 challenges</strong><span>Authored restrictions and local results</span></div>
-        <div class="fact"><strong>3 templates</strong><span>Bounded free play; Network Cycle contracts reuse deterministic generation</span></div>
-        <div class="fact"><strong>180 seconds</strong><span>Two departures per player-started Network Cycle</span></div>
-        <div class="fact"><strong>4 research branches</strong><span>Passenger Flow, Commerce, Automation, Network</span></div>
-        <div class="fact"><strong>Premium · single-player</strong><span>No ads, microtransactions, or live-service requirement</span></div>
-        <div class="fact"><strong>No offline income</strong><span>No earnings while paused between operations or while closed</span></div>
+        <div class="fact"><strong>5 ferry stops</strong><span>Each starts small and can grow twice, if you buy the space.</span></div>
+        <div class="fact"><strong>30 story missions</strong><span>Five chapters, with six missions in each.</span></div>
+        <div class="fact"><strong>12 challenges</strong><span>Extra missions with their own rules.</span></div>
+        <div class="fact"><strong>3 open-play setups</strong><span>Try different shifts outside the story.</span></div>
+        <div class="fact"><strong>3-minute network shift</strong><span>Ferries leave at 1:30 and again at 3:00.</span></div>
+        <div class="fact"><strong>4 research areas</strong><span>Passenger flow, shops, automation, and the network.</span></div>
+        <div class="fact"><strong>Paid single-player</strong><span>No ads or microtransactions planned; no price picked yet.</span></div>
+        <div class="fact"><strong>No idle earnings</strong><span>Money comes from shifts you actually run.</span></div>
       </div>
     </section>
 
     <section id="play">
-      <div class="section-heading"><div><div class="label">02 · Network Operations</div><h2>One focused terminal. Automated service across the network.</h2><p class="subhead">After clearing TINBELL_06, the player can start a deterministic contract cycle. The same 180-second clock runs the focus station and every commissioned station set to Automated.</p></div></div>
+      <div class="section-heading"><div><div class="label">02 · Running more stations</div><h2>You manage one stop while your saved rules run the others.</h2><p class="subhead">After the first six Tinbell missions, you can open up network shifts. One shift lasts three minutes. You manage one station yourself while other stations that are ready to operate follow the rules you saved.</p></div></div>
       <div class="loop-grid">
-        <article class="loop-card"><div class="loop-step">01</div><h3>Choose a contract</h3><p>Select one of three deterministic contract templates. Each cycle has departures at 90 and 180 seconds and uses the existing seeded generator.</p></article>
-        <article class="loop-card"><div class="loop-step">02</div><h3>Choose the focus</h3><p>Select one commissioned terminal for normal player interventions. Other commissioned terminals can run matching local operations under saved policies or stay in Standby.</p></article>
-        <article class="loop-card"><div class="loop-step">03</div><h3>Run the network</h3><p>Automated terminals operate during the same cycle using their legal layout, stock, upgrades, and policies. Standby terminals do not operate or earn.</p></article>
-        <article class="loop-card"><div class="loop-step">04</div><h3>Review cycle settlement</h3><p>Settle fares for on-time passengers and sales for completed requests. There is no flat stipend, repeatable cycles award no Trust, and duplicate claims cannot pay twice.</p></article>
+        <article class="loop-card"><div class="loop-step">01</div><h3>Pick the kind of shift</h3><p>Choose one of three shift types. The ferries leave halfway through and at the end.</p></article>
+        <article class="loop-card"><div class="loop-step">02</div><h3>Choose where to focus</h3><p>Pick one station to manage this time. You can choose a different one next shift.</p></article>
+        <article class="loop-card"><div class="loop-step">03</div><h3>Let the others run</h3><p>Other stations use the layouts, supplies, and rules you have saved. Stations you put aside stay still and earn nothing.</p></article>
+        <article class="loop-card"><div class="loop-step">04</div><h3>Check what you earned</h3><p>You get fares from people who catch the ferry and money from services they finish. The same shift cannot pay you twice.</p></article>
       </div>
-      <div class="callout" style="margin-top:16px"><strong>Earn, then reinvest:</strong> A new resolved operation is required for every repeatable earning cycle. Use settled Credits to buy stock, research, service or automation upgrades, and functional expansion; those choices change the capacity and policies available on later cycles. Player setup time is outside the simulation clock and earns nothing. The scale of any income gain remains a model question, not a promised return.</div>
-      <div class="callout" style="margin-top:12px"><strong>Coastal Squall · weather-rush:</strong> Each exposed cell adds two movement ticks. Coastal Cover research removes one tick globally; a covered walkway removes one additional tick only beneath its footprint. Departures remain at 90 and 180 seconds.</div>
+      <div class="callout" style="margin-top:16px"><strong>Spend what you earn:</strong> Buy supplies, research, upgrades, or more room. These give you new options for later shifts. Time spent planning does not use up a shift or earn money.</div>
+      <div class="callout" style="margin-top:12px"><strong>Weather can change your plan:</strong> A storm slows people down on open paths. Research and covered walkways can help, but only where the cover applies.</div>
     </section>
 
     <section id="journey">
-      <div class="section-heading"><div><div class="label">03 · Growth and recovery</div><h2>More demand brings a service opportunity and a capacity choice.</h2><p class="subhead">Every mechanic below is part of the selected design contract. Numerical costs, effects, pacing, and payback remain subject to model calibration.</p></div></div>
+      <div class="section-heading"><div><div class="label">03 · Getting bigger</div><h2>More people bring more business—and more to handle.</h2><p class="subhead">As you play, you open up new services, research, and ways to run other stations. We still need to check the costs and balance.</p></div></div>
       <div class="stage-grid">
-        <article class="stage-card"><div class="act">Terminal growth</div><h3>Two functional expansions</h3><p>Each terminal grows from 12×8 to 14×8, then at most 16×8. Each stage adds 16 legal cells, one fixture slot, and one build slot. Expansion itself does not grant throughput.</p></article>
-        <article class="stage-card"><div class="act">Route Reputation</div><h3>Demand follows service</h3><p>Three resolved cycles at 80% or better on-time raise a terminal by one reputation level, up to 4. Each level adds two deterministic contract passengers, capped at 32 per local operation. Reputation does not decay.</p></article>
-        <article class="stage-card"><div class="act">Research</div><h3>Four operating branches</h3><p>Passenger Flow, Commerce, Automation, and Network contain 24 distinct nodes, six per branch, and 36 unique purchase levels, available through up to 144 optional scoped instances. At least four capped, deterministic synergies connect branches.</p></article>
-        <article class="stage-card"><div class="act">Recoverable mastery</div><h3>One-time 95% Trust</h3><p>A later replay can recover an unclaimed mastery Trust for a cleared authored operation when the result reaches 95%. It cannot repeat Credits, sales, or stock claims.</p></article>
-        <article class="stage-card"><div class="act">Campaign boundary</div><h3>30 authored operations</h3><p>Five acts of six operations introduce and combine the service, stock, access, weather, dispatch, and automation decisions that prepare the regional network.</p></article>
+        <article class="stage-card"><div class="act">More room</div><h3>Grow each station twice</h3><p>Stations start at 12×8. You can buy space to grow them to 14×8, then 16×8. That gives you room for more services; it does not make the station faster by itself.</p></article>
+        <article class="stage-card"><div class="act">Reputation</div><h3>Good service brings more people</h3><p>When a station finishes three shifts at 80% on time or better, its reputation rises. More reputation brings more people, up to a limit. That can mean more business and a busier station to manage.</p></article>
+        <article class="stage-card"><div class="act">Research</div><h3>Learn four useful things</h3><p>Research helps with passenger flow, shops, automation, and planning the wider network. The detailed design explains each upgrade and its cost.</p></article>
+        <article class="stage-card"><div class="act">A reward to earn later</div><h3>One-time mastery bonus</h3><p>Each story mission has a one-time Trust bonus for a very strong result. If you miss it, you can replay that mission and try to reach 95%. You can earn that bonus later, but the same mission will not pay regular money twice.</p></article>
+        <article class="stage-card"><div class="act">The story</div><h3>30 missions in five chapters</h3><p>The missions introduce services, supplies, step-free routes, weather, dispatch, and automation a bit at a time.</p></article>
       </div>
-      <div class="callout" style="margin-top:16px"><strong>Recovery requirement:</strong> Reputation growth must not create an unrecoverable demand step. The model must show that legal investments and operating choices can restore at least the contract's recovery threshold.</div>
+      <div class="callout" style="margin-top:16px"><strong>Something we still need to prove:</strong> More reputation brings more passengers. Before building the full game, we need to make sure that growth never leaves you stuck with a station you cannot fix.</div>
     </section>
 
     <section id="visual-direction">
-      <div class="section-heading"><div><div class="label">04 · Selected visual direction</div><h2>Spectral River Harbor gives the ferry network its world.</h2><p class="subhead">A calm afterlife crossing where spirit passengers travel between dark stone terminals by scheduled ferry. Gothic maritime forms, cyan spectral wayfinding, and warm amber lanterns shape the presentation; the selected mechanics remain unchanged.</p></div></div>
-      <div class="callout"><strong>Concept art status:</strong> The owner approved these three AI-assisted concepts as the locked visual-direction set: river-wide key art, a close terminal with spirits and ferry, and the five-site network finale. They remain concept art, not Unity renders, exact gameplay screenshots, or production assets. Authored diagrams below show the progression and Charter rules.</div>
-      <div class="gallery gameplay-gallery" aria-label="AI-assisted Spectral River Harbor concept art">
-        <figure><img src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-terminal-concept-02.png" alt="AI-assisted Spectral River Harbor terminal concept art showing a supernatural ferry crossing; not an exact gameplay view" loading="lazy"><figcaption><strong>AI-assisted concept art · terminal</strong><span>Visual direction study only; not a Unity render, exact gameplay screenshot, or approved production asset.</span></figcaption></figure>
-        <figure><img src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-key-art-01.png" alt="AI-assisted Spectral River Harbor key-art concept; not a Unity render or gameplay screenshot" loading="lazy"><figcaption><strong>AI-assisted concept art · key art</strong><span>World and mood study only; not a Unity render, exact gameplay screenshot, or approved production asset.</span></figcaption></figure>
-        <figure><img src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-charter-finale-03.png" alt="AI-assisted Spectral River Harbor Coastal Service Charter finale concept; not a Unity render or gameplay screenshot" loading="lazy"><figcaption><strong>AI-assisted concept art · Charter finale</strong><span>Endgame atmosphere study only; not a Unity render, exact gameplay screenshot, or approved production asset.</span></figcaption></figure>
+      <div class="section-heading"><div><div class="label">04 · The look</div><h2>A peaceful afterlife harbor—not a horror game.</h2><p class="subhead">Spirits catch ferries between dark stone docks. Teal light shows the supernatural side of the world; warm lanterns make it feel lived-in. The mood should be mysterious and welcoming.</p></div></div>
+      <div class="callout"><strong>You picked these three pictures.</strong> The wide view sets the harbor mood, the close-up shows the station, spirits, and ferry, and the last shows the network at its biggest. They guide the art; they are not screenshots or finished game assets.</div>
+      <div class="gallery gameplay-gallery" aria-label="The three chosen concept images">
+        <figure><img src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-terminal-concept-02.png" alt="Concept art of a lantern-lit dock with spirits and a ferry" loading="lazy"><figcaption><strong>The station up close</strong><span>The dock, spirits, and ferry set the look for a single station.</span></figcaption></figure>
+        <figure><img src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-key-art-01.png" alt="Wide concept-art view of the Spectral River Harbor" loading="lazy"><figcaption><strong>The harbor</strong><span>This sets the overall colors and feeling.</span></figcaption></figure>
+        <figure><img src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-charter-finale-03.png" alt="Concept art of five connected harbor stops" loading="lazy"><figcaption><strong>The whole route</strong><span>This shows what a connected network could feel like.</span></figcaption></figure>
       </div>
-      <div class="callout concept-note"><strong>Mechanics remain authored separately:</strong> Each terminal begins at 12×8. Each purchased expansion adds 16 legal cells and one fixture-slot pair, first to 14×8 and then to 16×8; expansion alone grants no throughput. The five-cycle Charter requires five active terminals in every slot: one Focus terminal and four Automated terminals, with no Standby; Focus rotates across the network. Concept art does not depict exact layouts, schedules, retry rules, scores, or results.</div>
+      <div class="callout concept-note"><strong>The pictures show the feeling, not the rules.</strong> The written game plan sets the station sizes, ferry times, and five-shift challenge. The diagrams below explain those parts.</div>
       <div class="mechanic-gallery" aria-label="Authored design mockups for progression and the Coastal Service Charter">
-        <figure><img src="design/17_Game_Presentation/outputs/gameplay/08_progression_sheet.svg" alt="Authored design mockup showing terminal network growth, functional expansion stages, research branches, and Charter" loading="lazy"><figcaption><strong>Authored design mockup · progression</strong><span>Data-authored diagram for 12×8, 14×8, and 16×8 expansion framing; it is not a Unity capture.</span></figcaption></figure>
-        <figure><img src="design/17_Game_Presentation/outputs/gameplay/07_coastal_service_charter.svg" alt="Authored design mockup of five Charter cycles with one Focus and four Automated terminals in every cycle" loading="lazy"><figcaption><strong>Authored design mockup · Coastal Service Charter</strong><span>Shows the common Focus rotation and active-terminal rule; it is not a Unity capture.</span></figcaption></figure>
+        <figure><img src="design/17_Game_Presentation/outputs/gameplay/08_progression_sheet.svg" alt="Diagram showing how a station grows and what upgrades become available" loading="lazy"><figcaption><strong>How a station can grow</strong><span>This shows the two size upgrades and some options they open up.</span></figcaption></figure>
+        <figure><img src="design/17_Game_Presentation/outputs/gameplay/07_coastal_service_charter.svg" alt="Diagram showing five shifts with all five stations active and your focus changing" loading="lazy"><figcaption><strong>The five-shift challenge</strong><span>All five stations run each time; you manage one and your saved rules handle the rest.</span></figcaption></figure>
       </div>
     </section>
     <section id="first-milestone">
-      <div class="section-heading"><div><div class="label">First playable slice</div><h2>Review a bounded Tinbell operation in the selected setting.</h2><p class="subhead">The proposed first slice keeps the existing mechanics scope: one 12×8 board and Tinbell <code>TINBELL_01</code>, with three passenger parties, ticket service, one Gate A departure at 90 simulated seconds, pause/start controls, and a report derived from resolved state.</p></div></div>
-      <article class="card"><p>The locked Spectral River Harbor direction guides the visual treatment of this slice. The first playable proof remains limited to the opening operation and its readability and connected behavior. It does not validate the five-terminal network, expansions, research economy, Charter, long-term balance, player enjoyment, production cost, market demand, or performance on an unnamed target machine.</p><p><strong>Partner review:</strong> Decide whether to proceed with the bounded first playable slice and identify any mechanics changes needed before it. The visual setting is locked; this decision covers the slice only, while full-production approval remains separate.</p><p><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/FIRST_UNITY_REFERENCE_SCENE.md">Read the First Unity Reference Scene plan →</a> No Unity implementation has been run.</p></article>
+      <div class="section-heading"><div><div class="label">05 · The first build</div><h2>Start with one short shift.</h2><p class="subhead">The first version would be Tinbell's opening mission: one small station, three groups of passengers, a ticket desk, and one ferry leaving after 90 seconds.</p></div></div>
+      <article class="card"><p>We would add basic start and pause controls, then show a clear report when the shift ends. That is enough to see if setting up a station, running it, and understanding what happened makes sense.</p><p>It would not tell us whether the whole campaign is fun, whether all five stations work well together, or whether the game runs well on the computers we want to support. Those need later builds and tests.</p><p><strong>Would you build this first?</strong> If there is a game rule we should change before starting, tell me which one. This is just the first small step, not a decision to build the whole game.</p><p><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/FIRST_UNITY_REFERENCE_SCENE.md">See the first-build plan →</a> Nothing has been built in Unity yet.</p></article>
     </section>
 
     <section id="screens">
-      <div class="section-heading"><div><div class="label">05 · Endgame and replay</div><h2>The Coastal Service Charter tests the whole network.</h2><p class="subhead">The Charter is a five-cycle regional operating objective using the persistent campaign network. Active Network Operations remains available afterward.</p></div></div>
+      <div class="section-heading"><div><div class="label">06 · The big challenge</div><h2>Can you keep all five stations working together?</h2><p class="subhead">The Coastal Service Charter is the main network challenge. It uses the stations you have already built, and regular network shifts stay available afterward.</p></div></div>
       <div class="split">
-        <article class="card"><h3>Five-cycle Charter</h3><p>All five terminals use their actual saved layouts, upgrades, stock, reputation, and automation. Each attempt has five ordered immutable slots, and each slot resolves all five terminal operations. All five terminals are active in every slot: one Focus and four Automated, with no Standby. Four Automated remotes are an entry requirement for every slot and every medal, not an extra Gold check. The focus rotates once through the network.</p><p>Only an unresolved interrupted slot resumes with the same IDs and seed, without settlement. A committed result, even a poor one, is final. Complete all remaining ordered slots before starting another five-slot attempt; mid-attempt abandon/restart is unavailable. A new attempt uses new cycle IDs while preserving prior settlements, assets, and attempt records. Each attempt's network rate pools unique on-time people over unique generated people across its 25 terminal-cycles; terminal rates use the same person-weighted calculation over each terminal's five results. Keep scores and medals within each attempt; store the best completed medal separately and never combine attempts.</p><p><strong>Bronze:</strong> at least 75% network on-time, with no terminal below 60%. <strong>Silver:</strong> at least 85% network-wide and 75% at every terminal. <strong>Gold:</strong> at least 95% network-wide and 85% at every terminal, plus valid step-free paths in every terminal-cycle result.</p><p class="note">These are proposed mechanics, not runtime-validated behavior.</p></article>
-        <article class="card"><h3>Beyond the campaign</h3><p>The scope retains 12 authored challenges and three bounded free-play templates. Network Operations remains available for active repeatable income. Challenges and templates keep separate local records and do not award campaign Credits or Trust.</p><p class="note">Reference models cover the network cycle and Charter; a playable integration and player validation remain open.</p></article>
+        <article class="card"><h3>Five shifts, five stations</h3><p>In every shift, all five stations are running. You manage one and the other four follow the rules you saved. The station you manage changes each time. Your layouts, supplies, and upgrades carry over, so the challenge is to make the whole network work together.</p><p>If a shift is interrupted before it is finished, you can continue that same shift. Once it is finished, the result stays—even if it went badly. Finish all five shifts before starting a new try, so you cannot erase a poor result halfway through.</p><p>Your medal depends on how many people catch their ferries on time across the network and at each station. Gold also needs a step-free route at every station, every time. The full design has the exact cutoffs.</p><p class="note">This challenge is designed on paper; it has not been built or tested in a playable game.</p></article>
+        <article class="card"><h3>After the story</h3><p>There are 12 extra challenges and three ways to set up an open-ended shift. You can keep running the network after the campaign, but you still have to start a shift to earn money.</p><p class="note">The exact rules are in the design links below.</p></article>
       </div>
-      <div class="callout" style="margin-top:16px"><strong>Visual evidence:</strong> Existing terminal art is concept material. Older screen mockups show superseded mechanics, so they are not presented here as illustrations of the approved network contract or as gameplay captures.</div>
+      <div class="callout" style="margin-top:16px"><strong>About these diagrams:</strong> They help explain the rules, but they are mockups. They are not finished art or game footage.</div>
       <div class="gallery gameplay-gallery" aria-label="Current design concept mockups">
         <figure>
-          <img src="design/17_Game_Presentation/outputs/gameplay/05_stock_runner.svg" alt="Schematic active-cycle ledger joining focus-terminal and automated-terminal fares and completed sales, with one cycle-scoped settlement">
-          <figcaption><strong>Active-cycle ledger · concept mockup</strong><span>Shows event-based income from the focus and automated runs, settled once after resolution. No earnings amounts are claimed.</span></figcaption>
+          <img src="design/17_Game_Presentation/outputs/gameplay/05_stock_runner.svg" alt="Diagram showing fares and completed service sales counted at the end of a shift">
+          <figcaption><strong>Where the money comes from</strong><span>Fares and completed services pay after a shift ends. There is no free payout.</span></figcaption>
         </figure>
         <figure>
-          <img src="design/17_Game_Presentation/outputs/gameplay/07_coastal_service_charter.svg" alt="Five Coastal Service Charter cycles with focus rotating from Tinbell to Slate, Gull, Driftwood, and Lantern; all five terminals active each cycle, one Focus, four Automated, no Standby">
-          <figcaption><strong>Coastal Service Charter · concept mockup</strong><span>All five terminals run every cycle: one Focus terminal and four Automated terminals, with no Standby. Focus rotates once through the network.</span></figcaption>
+          <img src="design/17_Game_Presentation/outputs/gameplay/07_coastal_service_charter.svg" alt="Diagram of five shifts with all five stations running and the station you manage changing each time">
+          <figcaption><strong>How the network challenge works</strong><span>All five stations run each shift. You manage one; your saved rules handle four.</span></figcaption>
         </figure>
         <figure>
-          <img src="design/17_Game_Presentation/outputs/gameplay/08_progression_sheet.svg" alt="Per-terminal expansion concept showing 12 by 8, 14 by 8, and 16 by 8 layouts with functional build slots, four research branches, and the five-cycle Charter">
-          <figcaption><strong>Growth, research, and network journey · concept mockup</strong><span>Each terminal expands only when purchased; slots follow the content layout data. Research branches are Passenger Flow, Commerce, Automation, and Network.</span></figcaption>
+          <img src="design/17_Game_Presentation/outputs/gameplay/08_progression_sheet.svg" alt="Diagram showing a station growing in size and opening room for more services">
+          <figcaption><strong>Room to grow</strong><span>Buy more floor space and research new ways to run your stations.</span></figcaption>
         </figure>
       </div>
     </section>
 
     <section id="systems">
-      <div class="section-heading"><div><div class="label">06 · Product and evidence</div><h2>Design direction selected; implementation and validation remain open.</h2><p class="subhead">The concept is a proposed premium, single-player game with no online dependency for play and no offline progression. Platform, price, player appeal, production effort, and commercial viability are unvalidated.</p></div></div>
+      <div class="section-heading"><div><div class="label">07 · What is decided</div><h2>We have the plan. We have not built the game yet.</h2><p class="subhead">This is a single-player game. We have not picked a platform or price, and we have not tested it with players.</p></div></div>
       <div class="validation-grid" aria-label="Validation state">
-        <div class="status-card complete"><strong>Mechanics baseline</strong><span>D-041–D-051 selected; runtime behavior remains unvalidated.</span></div>
-        <div class="status-card complete"><strong>Visual setting</strong><span>Spectral River Harbor and its three concepts are owner-approved as the art direction; runtime appearance and Unity integration remain unvalidated.</span></div>
-        <div class="status-card partial"><strong>Economy and model</strong><span>Deterministic model reports are available; runtime calibration and player validation remain open.</span></div>
-        <div class="status-card open"><strong>Runtime</strong><span>No playable build or runtime validation.</span></div>
-        <div class="status-card open"><strong>Players</strong><span>No playtest; enjoyment and comprehension are hypotheses.</span></div>
-        <div class="status-card open"><strong>Commercial</strong><span>Demand, price, sales, and production approval are not established.</span></div>
+        <div class="status-card complete"><strong>Game rules</strong><span>Written down. Not checked in a playable game yet.</span></div>
+        <div class="status-card complete"><strong>The look</strong><span>You picked the three concepts. No finished in-game art yet.</span></div>
+        <div class="status-card partial"><strong>The numbers</strong><span>Models help us plan; they do not prove the game is balanced.</span></div>
+        <div class="status-card open"><strong>Playable game</strong><span>Not built yet.</span></div>
+        <div class="status-card open"><strong>Player tests</strong><span>No one has tried it yet.</span></div>
+        <div class="status-card open"><strong>Price and sales</strong><span>No price or market test yet.</span></div>
       </div>
       <div class="split" style="margin-top:18px">
-        <article class="card"><h3>What research can support</h3><p>Targeted game cases and selected reviews can frame questions about progression, legibility, automation, repetition, and recovery. Their samples are bounded and nonrepresentative; they cannot establish audience demand, market uniqueness, sales, or causal design effects.</p></article>
-        <article class="card"><h3>Next evidence gate</h3><p>Validate runtime settlement, demand caps, both expansion stages, branch effects, recoverable mastery, strategy diversity, and the five-cycle Charter in a playable build. Then test comprehension and enjoyment with representative players before making production or commercial claims.</p></article>
+        <article class="card"><h3>What the research tells us</h3><p>We looked at other games and some player comments for ideas. That helps us ask better questions; it cannot tell us whether people will like or buy this game.</p></article>
+        <article class="card"><h3>What to do next</h3><p>Build one shift, check that it follows the written rules, then let a few people play it. See whether they understand what to do and enjoy the choices before deciding how much more to build.</p></article>
       </div>
     </section>
 
     <section id="review">
-      <div class="section-heading"><div><div class="label">07 · Partner decision</div><h2>Review the selected direction and the first slice.</h2><p class="subhead">The mechanics baseline and Spectral River Harbor setting are selected. Review the bounded first playable slice and identify mechanics changes needed before it; full-production approval remains separate.</p></div></div>
+      <div class="section-heading"><div><div class="label">08 · Your take</div><h2>Would you want to make this game?</h2><p class="subhead">The main idea and the look are picked. Before building more, I want your honest take on the game and the first small version.</p></div></div>
       <div class="split">
-        <article class="card"><h3>Player responsibility</h3><p>Does focusing one terminal while automated terminals operate create a meaningful role throughout a 180-second cycle?</p></article>
-        <article class="card"><h3>Progression and recovery</h3><p>Do reputation-driven demand, two functional expansions, and the four-branch tree create clear choices without trapping a poor investment?</p></article>
-        <article class="card"><h3>Network endgame</h3><p>Does the five-cycle Charter test the network and leave active Network Operations useful afterward?</p></article>
-        <article class="card"><h3>Slice review</h3><p>Is the bounded Tinbell operation the right next proof? Identify any specific mechanics changes needed before it. This decision covers the slice only; it is not full-production approval.</p></article>
+        <article class="card"><h3>During a shift</h3><p>Would it be fun to manage one station while the others follow your saved rules?</p></article>
+        <article class="card"><h3>Getting bigger</h3><p>Do reputation, more room, and research sound like choices you would enjoy?</p></article>
+        <article class="card"><h3>The big challenge</h3><p>Does trying to keep all five stations running together sound satisfying?</p></article>
+        <article class="card"><h3>The first build</h3><p>Is one Tinbell shift a good first thing to build? What would you change before we start?</p></article>
       </div>
     </section>
 
     <section id="documents">
-      <div class="section-heading"><div><div class="label">Design package</div><h2>Review the selected design, visual specifications, and first-slice plan.</h2></div></div>
+      <div class="section-heading"><div><div class="label">Want the details?</div><h2>Here are the full rules and production plans.</h2></div></div>
       <ul class="link-list">
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md">Incremental Redesign Contract</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/MASTER_GAME_DESIGN.md">Master Game Design</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/GAME_OVERVIEW.md">Partner Overview</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/PARTNER_DECISION.md">Partner Discussion Brief</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/FIRST_VERTICAL_SLICE.md">First Audiovisual Prototype Scope</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/ART_DIRECTION_BIBLE.md">Art Direction Bible</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/ASSET_PROVENANCE.md">Visual Asset Provenance</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/GAME_FEEL_SPECIFICATION.md">Game Feel Specification</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/VISUAL_PROGRESSION_SPECIFICATION.md">Visual Progression Specification</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/COLOR_AND_LIGHTING_BIBLE.md">Color and Lighting Bible</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/ARCHITECTURAL_KIT_SPECIFICATION.md">Architectural Kit Specification</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/CHARACTER_DESIGN_GUIDE.md">Character Design Guide</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/SPECTRAL_VESSEL_DESIGN.md">Spectral Vessel Design</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/MATERIAL_AND_SHADER_SPECIFICATION.md">Material and Shader Specification</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/Visual_References/VISUAL_REFERENCE_INDEX.md">Visual Reference Index</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/FIRST_UNITY_REFERENCE_SCENE.md">First Unity Reference Scene plan</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/10_Asset_Requirements/ASSET_MANIFEST.csv">Asset Manifest</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/AUDIO_DESIGN.md">Audio Design</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/05_Economy_and_Balancing/ECONOMY_AND_BALANCING.md">Economy and Balancing</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md">Progression and Content</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/13_Production_Planning/PRODUCTION_ROADMAP.md">Production Roadmap</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/14_Quality_Assurance/QA_AND_TESTING_PLAN.md">QA Plan</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md">Full game rules</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/MASTER_GAME_DESIGN.md">Full game design</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/GAME_OVERVIEW.md">Game overview</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/PARTNER_DECISION.md">Questions for you</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/FIRST_VERTICAL_SLICE.md">First build plan</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/ART_DIRECTION_BIBLE.md">Visual style guide</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/ASSET_PROVENANCE.md">Where the images came from</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/GAME_FEEL_SPECIFICATION.md">Game feedback and animation</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/VISUAL_PROGRESSION_SPECIFICATION.md">How places change as you progress</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/COLOR_AND_LIGHTING_BIBLE.md">Colors and lighting</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/ARCHITECTURAL_KIT_SPECIFICATION.md">Building pieces</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/CHARACTER_DESIGN_GUIDE.md">Spirits and passengers</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/SPECTRAL_VESSEL_DESIGN.md">Ferry designs</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/MATERIAL_AND_SHADER_SPECIFICATION.md">How materials should look</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/Visual_References/VISUAL_REFERENCE_INDEX.md">Art references</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/FIRST_UNITY_REFERENCE_SCENE.md">First playable scene plan</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/10_Asset_Requirements/ASSET_MANIFEST.csv">Asset list</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/AUDIO_DESIGN.md">Sounds and music</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/05_Economy_and_Balancing/ECONOMY_AND_BALANCING.md">Money and balance</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md">Missions and unlocks</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/13_Production_Planning/PRODUCTION_ROADMAP.md">Development plan</a></li>
+        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/14_Quality_Assurance/QA_AND_TESTING_PLAN.md">Testing plan</a></li>
       </ul>
     </section>
   </main>
 
-  <footer class="footer"><div class="wrap"><p><strong>Last Stop Market</strong> is a provisional working title with a selected D-041–D-051 mechanics baseline and Spectral River Harbor visual direction. AI-assisted images are concept art, not Unity renders, exact gameplay screenshots, or approved production assets. Authored diagrams are design mockups, not runtime captures. The proposal is not runtime- or player-validated. Review the <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md" style="color:#f3c878">current mechanics contract</a> for the authored rules.</p></div></footer>
+  <footer class="footer"><div class="wrap"><p><strong>Last Stop Market</strong> is a working title. The pictures show the look we're aiming for, and the diagrams explain the plan. For exact rules, see the <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md" style="color:#f3c878">full game plan</a>.</p></div></footer>
 </body>
 </html>

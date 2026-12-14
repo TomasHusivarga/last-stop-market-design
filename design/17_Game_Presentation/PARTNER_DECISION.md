@@ -1,60 +1,38 @@
-# Partner Discussion Brief — Last Stop Market
+# A quick partner check
 
-## Decision requested
+I picked the look for the game, so I am not asking you to choose between pictures. I want to know whether the game sounds worth making and whether the first small build is a good place to start.
 
-The D-041–D-051 mechanics baseline / contract revision 1.8 and the Spectral River Harbor setting are selected. Please review whether to build the bounded first playable slice described below and identify any mechanics changes needed before it. This decision does not approve full production, a budget, or public commercial claims.
+## The game in a few words
 
-## Visual direction review
+You run ferry stations in a peaceful afterlife harbor. Set up the ticket desks, services, queues, and supplies. Start a shift, help spirits catch their ferries, then use what you earned to improve the next shift. You do not drive the boats; they run on a set schedule.
 
-The selected setting is **Spectral River Harbor**, a quiet supernatural crossing where spirit passengers travel between dark stone terminals by scheduled ferry. The owner-approved three-preview set locks the shared atmosphere, palette, silhouette language and network-scale progression: river-wide key art for the harbor and regional mood; a close terminal view for the terminal, spirits and ferry; and a five-site network finale for the connected network's culmination. The supplied production reference PNG remains the primary target for asset-level execution. These are approved visual direction concepts, not gameplay footage, a Unity render, exact gameplay layouts, production assets, or performance/player validation. The direction preserves the fixed gameplay camera/grid, authored IDs and mechanics, and welcoming no-horror tone. Gothic maritime forms, cyan spectral wayfinding, and warm amber lanterns give the terminals a consistent visual identity. The setting affects presentation only; the established management, economy, progression, and operations rules remain those in the design contract. This partner review does not ask for a new setting selection.
+After the first six Tinbell missions, you can manage one station while the others follow rules you have saved. Each network shift lasts three minutes. The money comes from fares and services during shifts you start—nothing earns while you are away.
 
-The images below are **owner-approved AI-assisted visual direction concepts**. They are not gameplay footage, a Unity render, exact gameplay layouts, production assets, or performance/player validation. The authored [progression diagram](outputs/gameplay/08_progression_sheet.svg), [Charter diagram](outputs/gameplay/07_coastal_service_charter.svg), and [Visual Progression Specification](../09_Art_and_Audio/VISUAL_PROGRESSION_SPECIFICATION.md) define the mechanics. Historical research images and the supplied production reference sheet are not reproduced here.
+The full plan has 30 story missions, 12 extra challenges, and three open-play setups. The big network challenge asks you to run all five stations for five shifts. You manage a different station each time while your saved rules handle the other four. The station layouts and upgrades carry over, and you finish all five shifts before starting another try.
 
-![Owner-approved direction concept: close Spectral River Harbor terminal with spirits and ferry](outputs/concept-art-preview/spectral-river-harbor-terminal-concept-02.png)
+## The look we picked
 
-![Owner-approved direction concept: river-wide Spectral River Harbor key art](outputs/concept-art-preview/spectral-river-harbor-key-art-01.png)
+The setting is **Spectral River Harbor**: spirit passengers, dark stone docks, teal spectral light, and warm lanterns. It should feel mysterious and welcoming, not scary. The setting changes how the game looks, not how the rules work.
 
-![Owner-approved direction concept: five-site Spectral River Harbor network finale](outputs/concept-art-preview/spectral-river-harbor-charter-finale-03.png)
+These are the three pictures you approved. They guide the art, but they are not screenshots or finished game assets.
 
-## Proposed first playable slice
+![Concept art of a lantern-lit dock with spirits and a ferry](outputs/concept-art-preview/spectral-river-harbor-terminal-concept-02.png)
 
-Keep the initial playable proof bounded: a 12×8 graybox presented in the selected Spectral River Harbor direction, one authored Tinbell `TINBELL_01` operation, three passenger parties, ticket service, one Gate A departure at 90 simulated seconds, pause/start controls, and a result report derived from resolved state. If completed, this slice could show whether the opening operation and its feedback are readable and whether the connected prototype behaves consistently. The generated concept art is not approved production content.
+![Wide concept-art view of the Spectral River Harbor](outputs/concept-art-preview/spectral-river-harbor-key-art-01.png)
 
-It would not establish the five-terminal network, expansion progression, research economy, Charter, long-term balance, player enjoyment, production cost, market demand, or performance on an unnamed target machine. It would not approve full-game production. See the [First Audiovisual Prototype Scope](FIRST_VERTICAL_SLICE.md) for proof boundaries and acceptance evidence.
+![Concept art of five connected harbor stops](outputs/concept-art-preview/spectral-river-harbor-charter-finale-03.png)
 
-## Proposed player experience
+## The first thing to build
 
-Last Stop Market is a premium, single-player ferry-network management game. The five-terminal campaign contains 30 authored operations. Players arrange passenger services, manage bounded stock, set policies, and make dispatch decisions during deterministic operations. After clearing `TINBELL_06`, Network Operations adds repeatable income through player-started **180-second Network Cycles**.
+The proposed first build is one short Tinbell mission: one small station, three groups of passengers, a ticket desk, and a ferry leaving after 90 seconds. We would add start and pause controls and show a report at the end.
 
-For each cycle, the player selects a deterministic contract and one commissioned terminal to focus. That terminal accepts normal player interventions. Every commissioned terminal marked **Automated** runs one matching local operation during the same cycle, using its saved legal layout, stock, upgrades, and policies. Other commissioned terminals can remain in **Standby**, which earns nothing. The player can change the focus terminal on a later cycle. All operations use two departures, at 90 and 180 seconds.
+That would help us see whether the basic loop makes sense: set up a station, run a shift, and understand the result. It would not prove that the full game is fun or ready to produce. We have not built a playable version or tested it with players yet, and we have not picked a platform or price.
 
-Income follows modeled service: fares pay for on-time passengers and sales pay only for completed concession requests. There is no flat repeat-cycle stipend. Cycle-scoped claims prevent duplicate settlement, repeatable cycles grant no Trust, and passenger demand and stock have explicit caps. Paused time and closed-game time earn nothing.
+## What do you think?
 
-## Growth, unlocks, and recovery
+- Would you want to play a shift like this?
+- Does managing one station while your saved rules run the others sound fun?
+- Does the five-shift challenge sound like a good goal?
+- Is this a good first thing to build? What would you change before we start?
 
-Each terminal expands from **12×8** to **14×8** and then **16×8**, adding 16 legal cells and a functional fixture/build pair at each stage. Expansion alone does not increase throughput.
-
-Route Reputation is local to each terminal. Three resolved cycles at 80% or better on-time raise it by one level, up to level 4; each level adds two people to deterministic contract demand, capped at 32 people per terminal operation. Reputation does not decay. Capacity, gates, expansion, and automation prepare players for demand growth; model tests must show that no step traps progression.
-
-The research tree has four branches—Passenger Flow, Commerce, Automation, and Network—with 24 distinct nodes and **36 unique purchase levels, available through up to 144 optional scoped instances**. Nodes and at least four capped, additive synergies must change real operating choices or service outcomes. The economy data owns exact costs, effects, prerequisites, scope, and stacking; payback remains a model result, not a promise.
-
-Trust remains cumulative and non-spendable. A player can recover one missed 95% mastery Trust reward by replaying its cleared authored operation and meeting the threshold. That replay pays no repeat Credits, sales, or stock claims. A legal no-purchase path through the 60% authored campaign remains part of the contract.
-
-## Content and endgame
-
-The scope retains **30 authored operations, 12 authored challenges, and three bounded free-play templates**. The proposed five-cycle **Coastal Service Charter** uses all five commissioned terminals and their actual campaign state; it has not been runtime-validated. Each attempt has five ordered, immutable result slots; each slot resolves all five terminal operations. All terminals are active in every slot: one Focus and four Automated, with no Standby. Automation is an entry requirement for every slot and every medal, not an extra Gold check. Focus rotates through the five terminals. Only an unresolved interrupted slot resumes with its same IDs and seed, without settlement. A committed result, even a poor one, is final. Complete the remaining ordered slots before a new five-slot attempt can start; mid-attempt abandon/restart is unavailable. A new attempt uses new cycle IDs while preserving prior settlements, assets, and attempt records. Score the network by unique on-time people divided by unique generated people across its 25 terminal-cycles, and each terminal across its five results. Keep each score and medal within its attempt and store the best completed medal separately; never combine attempts. The Charter records medals and one-time achievement progress, while repeatable Network Operations remains available for active earnings.
-
-## Product and evidence boundaries
-
-The business model is premium, single-player, with no ads, microtransactions, or live-service requirement. The game has no offline or paused-time earnings. “Offline-capable” refers only to not requiring an online service; it does not mean background progression.
-
-This remains a proposed design. Deterministic strategy, payback, and counterfactual models have run against synthetic campaign checkpoints; their results do not establish runtime balance or player value. The network cycle, recovery, expansions, tree, and Charter have no playable runtime validation. There is no human playtest or commercial validation. Targeted competitor research and selected reviews are nonrepresentative and cannot prove enjoyment, demand, price, sales, or market differentiation.
-
-## Discussion questions
-
-1. Does the focus-plus-automation cycle create enough meaningful player responsibility across five terminals?
-2. Are reputation-driven demand, two functional expansion stages, and four upgrade branches a coherent progression, with adequate recovery when a player invests poorly?
-3. Does the five-cycle Charter provide a clear network-level milestone while leaving active Network Operations useful afterward?
-4. Which model, prototype, player-comprehension, production, and commercial results should be required before a production decision?
-
-Please say whether this bounded slice is the right next proof and list any specific contract changes needed before it. This is a review of the selected working baseline for calibration/prototype planning, not approval of full production. See the [approved redesign contract](../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md), [Partner Overview](GAME_OVERVIEW.md), and [Master Game Design](../MASTER_GAME_DESIGN.md).
+This is not a decision to build the whole game. It is just a check on the idea and the first small step. If you want all the details, start with the [game overview](GAME_OVERVIEW.md), [full rules](../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md), or [first-build plan](FIRST_VERTICAL_SLICE.md).

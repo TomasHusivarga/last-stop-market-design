@@ -8,7 +8,7 @@ D-044 requires the installed Stock Runner and positive configured par; it transf
 
 ## Current Spectral River Harbor concept previews
 
-The local [partner presentation source](https://tomashusivarga.github.io/last-stop-market-design/), rebuilt standalone copy, and [published partner site](https://tomashusivarga.github.io/last-stop-market-design/?v=9d3051a) include the three hosted image-generation previews. The owner-approved set has distinct roles: river-wide key art for the harbor and regional mood; a close terminal view for the terminal, spirits and ferry; and a five-site network finale for the connected network's culmination. Together they lock visual direction while remaining concept art: they are not runtime screenshots, exact gameplay layouts, production assets, or evidence of gameplay, performance, readability, or player preference. The mirror was refreshed on 2026-12-14; the site was checked using a cache-busted URL after the ordinary URL returned an older browser-cached version.
+The local [partner presentation source](https://tomashusivarga.github.io/last-stop-market-design/), rebuilt standalone copy, and [published partner site](https://tomashusivarga.github.io/last-stop-market-design/?v=partner-game-explanation) include the three image-generation previews. The approved set has three jobs: show the harbor mood, show a station with its spirits and ferry, and show the full network. Together they lock the visual direction while remaining concept art; they are not gameplay screenshots, exact layouts, or finished assets. The site uses a versioned link because the ordinary URL previously showed an older cached page.
 
 - **Generated:** 2026-12-14.
 - **Service:** OpenAI hosted image-generation tool exposed as `image_gen` in Codex.
