@@ -16,18 +16,18 @@ The local [partner presentation source](https://tomashusivarga.github.io/last-st
 - **Current preview files:** [Harbor key-art concept](outputs/concept-art-preview/spectral-river-harbor-key-art-01.png), [terminal concept](outputs/concept-art-preview/spectral-river-harbor-terminal-concept-02.png), and [Charter finale concept](outputs/concept-art-preview/spectral-river-harbor-charter-finale-03.png).
 - **Terms reference:** The OpenAI [Europe Terms of Use](https://openai.com/policies/eu-terms-of-use/) was checked on 2026-12-14. Its output-ownership language applies subject to applicable law and potentially other service/business terms; it also notes outputs may not be unique. This is a retained reference, not legal advice or a clearance decision. Recheck terms applicable to the account and service before production use.
 
-## Gameplay-scene concept illustrations
+## System-explainer concept illustrations
 
-Three new illustrations now sit inside the current cycle-settlement, Coastal Service Charter, and terminal-growth graphics. The words, rules, and numbers remain editable SVG text; the illustrations do not prove that these systems exist in a playable game. Each SVG embeds its JPEG artwork so the public website can display the complete graphic as one file. The source JPEGs are linked below.
+The current cycle-settlement, Coastal Service Charter, and terminal-growth graphics use new harbor scenes in the approved style. Each SVG embeds a compressed JPEG and keeps all wording, rules, and numbers as editable vector text. The labels—not the generated scene—carry the exact game information.
 
-- [Cycle-settlement illustration](outputs/gameplay/05_cycle_settlement-concept.jpg): shows a passenger fare and a completed goods sale at one active dock. The SVG explains that the shared cycle settles once after all participating operations resolve.
-- [Five-stop Charter illustration](outputs/gameplay/07_coastal_service_charter-concept.jpg): shows five separate active terminals and one brighter focus stop. The SVG labels the four saved-plan stops and the focus order.
-- [Terminal-growth illustration](outputs/gameplay/08_harbor_growth-concept.jpg): shows the same pier extending eastward through three stages. The SVG supplies the exact 12×8 → 14×8 → 16×8 sizes, +16 cells and one fixture-slot pair per purchase, and slot coordinates.
+- [Cycle-settlement illustration](outputs/gameplay/05_cycle_settlement-art-02.jpg): an active dock during a network run; its graphic explains that you manage one stop, saved plans run the others, then on-time fares and completed sales settle once. Stops on hold earn nothing, and network shifts do not give Trust.
+- [Five-stop Charter illustration](outputs/gameplay/07_coastal_service_charter-art-02.jpg): five distinct active terminals; its graphic labels the focus stop for each shift and explains that saved plans run the other four.
+- [Terminal-growth illustration](outputs/gameplay/08_harbor_growth-art-02.jpg): the same terminal shown across two east-side expansions; its graphic labels the 12×8 → 14×8 → 16×8 sizes and the +16 floor cells and two fixture slots added with each purchase.
 - **Generated:** 2026-12-14.
 - **Service:** OpenAI hosted image-generation tool exposed as `image_gen` in Codex.
 - **Exact model/version:** Not exposed by the tool interface.
 - **Style references:** The approved [terminal concept](outputs/concept-art-preview/spectral-river-harbor-terminal-concept-02.png) and [Charter finale concept](outputs/concept-art-preview/spectral-river-harbor-charter-finale-03.png).
-- **Prompt record:** The scenes were refined using the approved concepts as style references. They were prompted without embedded labels; all game rules and counts are authored in the SVGs. This is a summary, not a verbatim per-image prompt log.
+- **Prompt record:** Each scene used the three approved concepts as art-direction references and was generated without labels, UI, or exact gameplay state. The original PNG files are retained locally under `outputs/gameplay/generated_sources/`; the website uses 1280×720 JPEG derivatives. The SVG overlays are authored from the design rules. This is a prompt summary, not a verbatim record.
 - **Status and terms:** These are partner-presentation concepts, not runtime captures or production-approved assets. The OpenAI Europe Terms of Use reference above applies; recheck account and service terms before production use. No copyright or commercial-clearance conclusion is made here.
 
 ## Historical concept-selection image record (superseded)
@@ -61,6 +61,6 @@ The nine stage source PNGs with the same base names are retained beside the six 
 
 ## Earlier concept art and system graphics
 
-Older harbor-style concept art remains in `GameSheet/outputs/presentation/` as a legacy visual comparator, not a selected direction. `outputs/gameplay/05_stock_runner.svg`, `outputs/gameplay/07_coastal_service_charter.svg`, and `outputs/gameplay/08_progression_sheet.svg` are self-contained concept graphics that pair scene art with editable labels and rules. They explain the design; they are not runtime captures or proof of implementation. Other system/UI and gameplay SVGs are generated by `tools/build_mockups.py` and `tools/build_gameplay_mockups.py`; authored SVG overlays can reflect design data, but do not prove implementation behavior.
+Older harbor-style concept art remains in `GameSheet/outputs/presentation/` as a legacy visual comparator, not a selected direction. `outputs/gameplay/05_stock_runner.svg`, `outputs/gameplay/07_coastal_service_charter.svg`, and `outputs/gameplay/08_progression_sheet.svg` are self-contained concept graphics that pair the approved visual direction with editable labels and rules. They explain the design; they are not runtime captures or proof of implementation. Other system/UI and gameplay SVGs are generated by `tools/build_mockups.py` and `tools/build_gameplay_mockups.py`; authored SVG overlays can reflect design data, but do not prove implementation behavior.
 
 The standalone packaging tool is `tools/build_standalone_presentation.py`; it embeds all HTML `<img>` assets as data URIs in `outputs/GAME_PRESENTATION_STANDALONE.html`. The images and packaging step provide no evidence of audio, player comprehension, gameplay, runtime parity, performance, balance, production feasibility, or market demand. No audio asset is generated, recorded, mixed, or validated.
