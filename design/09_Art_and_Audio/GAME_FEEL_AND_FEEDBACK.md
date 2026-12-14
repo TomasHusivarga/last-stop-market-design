@@ -122,7 +122,7 @@ These are future implementation/QA criteria, not passed results. Verify in a rep
 
 This file is a proposal, not proof of enjoyment, accessibility certification, runtime parity, sound mix quality, or frame performance. Current master status says gameplay has not been tested with players and production is not approved. Six first-pass setting images and nine progression studies exist as concepts; setting-specific production art/audio choices still await partner review.
 
-- [GameSheet instructions](../AGENTS.md): authority, design gate, deterministic simulation/presentation boundary, evidence status.
+- Internal GameSheet instructions: authority, design gate, deterministic simulation/presentation boundary, evidence status.
 - [Master Game Design](../MASTER_GAME_DESIGN.md): §§1, 3–5, 8, 10–13; identity, pillars, loop, simulation contract, progression/Charter, art/audio/interface direction, technical and validation status.
 - [Gameplay Systems](../04_Gameplay_Systems/GAMEPLAY_SYSTEMS.md): core cycle, layout/access, passenger/service model, Dispatch Orders, automation, Queue Marshal pivot, Network Operations/Charter, accessibility invariants and acceptance criteria.
 - [Player Journey](../03_Player_Experience/PLAYER_JOURNEY.md): first seconds/minutes, representative sessions, Charter journey and validation slice.
