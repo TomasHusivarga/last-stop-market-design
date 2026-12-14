@@ -2,17 +2,17 @@
 
 ## The short version
 
-You run ferry stations in a quiet afterlife harbor. Spirits come in, use the services they need, and try to catch the right boat. You decide where the ticket desk, queues, and supplies go, then start a shift and see how it goes. As the game grows, you connect five stations and let saved rules run the ones you are not managing yourself.
+The idea is to run ferry stops in a quiet afterlife harbor. Spirits show up in groups, use the services they need, and try to catch the right boat. You place the ticket desk, queues, and supplies, start a shift, and see how your setup works. Later, you connect five stops and save plans for the ones you aren't running yourself.
 
-You do not steer the ferries. They follow their schedule. Your job is to make the stations work well enough for people to catch them.
+You don't steer the ferries; they follow their schedule. Your job is to get each stop ready so people can catch them.
 
 ## What a shift looks like
 
-Before a shift, set up the station and keep a clear step-free path open. During the shift, passengers arrive in groups, use the services they need, and head for a ferry. You can step in when queues and departure times start to clash. When the shift ends, check who got on, what sold, and where people had to wait.
+Before a shift, set up the stop and keep a clear step-free path open. During the shift, groups of spirits arrive, use the services they need, and head for a ferry. You can step in when queues and boat times start to clash. When it ends, check who got on, what sold, and where people had to wait.
 
-Every network shift lasts three minutes, with ferries leaving halfway through and again at the end. Once you finish the first six Tinbell missions, you can pick one station to manage while the others follow the rules you saved. You can choose a different station next time.
+Every network shift lasts three minutes, with ferries leaving halfway through and again at the end. After the first six Tinbell missions, you can pick one stop to manage while the others use the layouts, supplies, and plans you saved. You can pick a different stop next time.
 
-The money comes from fares and services people actually use. You spend it on supplies, research, upgrades, and more room. Stations earn nothing while you are away or between shifts.
+You earn fares when people catch the ferry and money when they finish a service. Spend it on supplies, research, upgrades, and more room. Nothing earns money while you're away or between shifts.
 
 ## How the game gets bigger
 
@@ -20,7 +20,7 @@ The story has **30 missions** across five chapters. Along the way, you open up n
 
 Good service can improve a station's reputation and bring in more passengers. That gives you more business, but also more people to handle. We still need to check that this never leaves you stuck with a station you cannot fix.
 
-The plan also includes **12 extra challenges** and **three open-play setups**. A later network challenge, the Coastal Service Charter, asks you to run all five stations for five shifts. You manage a different station each time while saved rules handle the other four. The station layouts and upgrades carry over, and you finish all five shifts before starting a new try.
+The plan also has **12 extra challenges** and **three open-play setups**. Later, the Coastal Service Charter asks you to keep all five stops running for five shifts. You manage a different stop each time while your saved plans handle the other four. Layouts and upgrades carry over, and you finish all five shifts before starting another try.
 
 ## The look we picked
 
@@ -42,8 +42,8 @@ The game rules and visual direction are written down. We have models that help c
 
 ## The first thing to build
 
-The proposed first build is one short Tinbell mission: one station, three groups of passengers, a ticket desk, and one ferry leaving after 90 seconds. It would have basic start and pause controls and a report that shows what happened.
+I'd start with one short Tinbell mission: one stop, three groups of passengers, a ticket desk, and one ferry leaving after 90 seconds. We'd add start and pause controls and a report that shows what happened.
 
-That would tell us whether the basic loop makes sense: set up the station, run a shift, and understand the result. It would not prove the full five-station game is fun or ready for production.
+That would tell us whether the basic loop makes sense: set up the stop, run a shift, and understand the result. It wouldn't prove the full five-stop game is fun or ready to build.
 
 Would you want to build this small version first? Is there a rule you would change before we start? The [full game rules](../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md) and [first-build plan](FIRST_VERTICAL_SLICE.md) have the details.

@@ -1,14 +1,14 @@
 # A quick partner check
 
-I picked the look for the game, so I am not asking you to choose between pictures. I want to know whether the game sounds worth making and whether the first small build is a good place to start.
+I picked the look for the game, so I'm not asking you to choose between pictures. I want your honest take on whether the game sounds fun and whether this is a good way to start building it.
 
 ## The game in a few words
 
-You run ferry stations in a peaceful afterlife harbor. Set up the ticket desks, services, queues, and supplies. Start a shift, help spirits catch their ferries, then use what you earned to improve the next shift. You do not drive the boats; they run on a set schedule.
+The idea is to run ferry stops in a peaceful afterlife harbor. Set up the ticket desk, services, queues, and supplies. Start a shift and help spirits catch their ferries. Then spend what you earned on the next shift. You don't drive the boats; they run on a set schedule.
 
-After the first six Tinbell missions, you can manage one station while the others follow rules you have saved. Each network shift lasts three minutes. The money comes from fares and services during shifts you start—nothing earns while you are away.
+After the first six Tinbell missions, you can manage one stop while the others use the plans you saved. Each network shift lasts three minutes. You earn money only when you start and run a shift; nothing earns while you're away.
 
-The full plan has 30 story missions, 12 extra challenges, and three open-play setups. The big network challenge asks you to run all five stations for five shifts. You manage a different station each time while your saved rules handle the other four. The station layouts and upgrades carry over, and you finish all five shifts before starting another try.
+The full plan has 30 story missions, 12 extra challenges, and three open-play setups. The big network challenge asks you to keep all five stops running for five shifts. You manage a different stop each time, while your saved plans handle the other four. Your layouts and upgrades carry over, and you finish all five shifts before trying again.
 
 ## The look we picked
 
@@ -24,9 +24,9 @@ These are the three pictures you approved. They guide the art, but they are not 
 
 ## The first thing to build
 
-The proposed first build is one short Tinbell mission: one small station, three groups of passengers, a ticket desk, and a ferry leaving after 90 seconds. We would add start and pause controls and show a report at the end.
+I'd start with one short Tinbell mission: one small stop, three groups of passengers, a ticket desk, and a ferry leaving after 90 seconds. We'd add start and pause controls and show a report at the end.
 
-That would help us see whether the basic loop makes sense: set up a station, run a shift, and understand the result. It would not prove that the full game is fun or ready to produce. We have not built a playable version or tested it with players yet, and we have not picked a platform or price.
+That would tell us whether the basic loop makes sense: set up a stop, run a shift, and understand what happened. It wouldn't prove that the full game is fun or ready to build. We haven't made a playable version or tested it with players, and we haven't picked a platform or price.
 
 ## What do you think?
 
