@@ -70,24 +70,24 @@
   "tinbell-base.webp": {
     "source": "frame_000000.png",
     "kind": "recorded Tinbell progression stage 0, frame 0",
-    "report": "20261215-204023-9a3f3607/capture-report.json"
+    "report": "20261215-215432-2cd1f72e/capture-report.json"
   },
   "tinbell-wing-one.webp": {
     "source": "frame_000012.png",
     "kind": "recorded Tinbell progression stage 1, frame 12",
-    "report": "20261215-204023-9a3f3607/capture-report.json"
+    "report": "20261215-215432-2cd1f72e/capture-report.json"
   },
   "tinbell-wing-two.webp": {
     "source": "frame_000024.png",
     "kind": "recorded Tinbell progression stage 2, frame 24",
-    "report": "20261215-204023-9a3f3607/capture-report.json"
+    "report": "20261215-215432-2cd1f72e/capture-report.json"
   },
   "tinbell-demo.mp4": {
     "source": "tinbell-playmode.mp4",
     "kind": "legacy Tinbell sound demonstration"
   },
   "harbor-presentation.mp4": {
-    "source": "20261215-204023-9a3f3607/capture-report.json",
+    "source": "20261215-215432-2cd1f72e/capture-report.json",
     "kind": "silent staged scene and vessel presentation"
   }
 }
