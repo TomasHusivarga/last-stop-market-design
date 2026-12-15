@@ -29,9 +29,9 @@ class HtmlLinks(HTMLParser):
         self.values: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        """Record href and src values that may point to local files."""
+        """Record attributes that may point to local files."""
         attributes = dict(attrs)
-        for name in ("href", "src"):
+        for name in ("href", "src", "poster"):
             value = attributes.get(name)
             if value and not value.startswith(("data:", "http:", "https:", "mailto:", "#", "javascript:")):
                 self.values.append(value)
@@ -151,10 +151,10 @@ def update_markdown_links(text: str, source_file: Path, source_root: Path) -> st
 
 
 def update_landing_page(html: str, source_root: Path) -> str:
-    """Route document links to GitHub and image sources to copied site assets."""
+    """Route document links to GitHub and media and styles to copied site assets."""
     source_page = (source_root / PAGE_SOURCE).resolve()
 
-    def public_target(raw_target: str, image_source: bool) -> str:
+    def public_target(raw_target: str, asset_source: bool) -> str:
         """Map one local HTML target while preserving its query and fragment."""
         parsed = urlsplit(raw_target)
         if parsed.scheme or parsed.netloc or not parsed.path:
@@ -163,7 +163,7 @@ def update_landing_page(html: str, source_root: Path) -> str:
         if source_root not in resolved.parents:
             return raw_target
         relative = resolved.relative_to(source_root)
-        if image_source:
+        if asset_source:
             target = "design/" + "/".join(part.replace(" ", "%20") for part in relative.parts)
         elif resolved == source_page:
             target = f"https://{OWNER.lower()}.github.io/{REPOSITORY}/"
@@ -175,18 +175,48 @@ def update_landing_page(html: str, source_root: Path) -> str:
             target += f"#{parsed.fragment}"
         return target
 
-    html = re.sub(
-        r'(<img\b[^>]*\bsrc=")(?!data:)([^"]+)(")',
-        lambda match: f"{match.group(1)}{public_target(match.group(2), True)}{match.group(3)}",
-        html,
-        flags=re.IGNORECASE,
-    )
-    return re.sub(
-        r'(<a\b[^>]*\bhref=")(?!#)([^"]+)(")',
-        lambda match: f"{match.group(1)}{public_target(match.group(2), False)}{match.group(3)}",
-        html,
-        flags=re.IGNORECASE,
-    )
+    def update_tag(match: re.Match[str]) -> str:
+        """Rewrite asset attributes without changing in-page navigation."""
+        tag = match.group(0)
+        name = match.group(1).lower()
+
+        def update_attribute(attribute: re.Match[str]) -> str:
+            """Map a local attribute according to the element and file type."""
+            key, target = attribute.group(1), attribute.group(2)
+            asset = name != "a" or Path(urlsplit(target).path).suffix.lower() in {
+                ".webp", ".png", ".jpg", ".jpeg", ".mp4", ".webm", ".mp3"
+            }
+            return f'{key}="{public_target(target, asset)}"'
+
+        return re.sub(r'\b(href|src|poster)="([^"]+)"', update_attribute, tag, flags=re.IGNORECASE)
+
+    return re.sub(r'<(a|img|video|source|track|link)\b[^>]*>', update_tag, html, flags=re.IGNORECASE)
+
+
+def build_presentation(source_root: Path, site_root: Path) -> int:
+    """Refresh the landing page and its assets without replacing the technical mirror."""
+    source_root = source_root_for(source_root)
+    page_source = source_root / PAGE_SOURCE
+    html = page_source.read_text(encoding="utf-8")
+    links = HtmlLinks()
+    links.feed(html)
+    for target in links.values:
+        parsed = urlsplit(target)
+        if parsed.scheme or parsed.netloc or not parsed.path:
+            continue
+        resolved = (page_source.parent / unquote(parsed.path)).resolve()
+        if source_root not in resolved.parents or not resolved.is_file():
+            raise ValueError(f"Missing or out-of-package presentation file: {target}")
+    assets = {
+        target for target in local_targets(page_source, html, source_root)
+        if target.suffix.lower() not in {".md", ".html", ".htm"}
+    }
+    for source in sorted(assets):
+        destination = site_root / "design" / source.relative_to(source_root)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(source, destination)
+    (site_root / "index.html").write_text(update_landing_page(html, source_root), encoding="utf-8")
+    return len(assets)
 
 
 def write_readme(site_root: Path) -> None:
@@ -264,7 +294,12 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Sync the partner website from GameSheet.")
     parser.add_argument("gamesheet", type=Path, help="Path to the authoritative GameSheet folder")
     parser.add_argument("--site-root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--presentation-only", action="store_true", help="Refresh the presentation without replacing the technical mirror")
     arguments = parser.parse_args()
+    if arguments.presentation_only:
+        copied = build_presentation(arguments.gamesheet, arguments.site_root.resolve())
+        print(f"Refreshed the presentation and {copied} assets.")
+        return
     copied, page_bytes = build_site(arguments.gamesheet, arguments.site_root.resolve())
     print(f"Mirrored {copied} linked files; index.html is {page_bytes:,} bytes.")
 

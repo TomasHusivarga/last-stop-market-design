@@ -3,416 +3,269 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A quick look at Last Stop Market: running ferry stops for spirits and growing the harbor into a five-stop route.">
-  <title>Last Stop Market — The game idea</title>
-  <style>
-    :root {
-      color-scheme: light;
-      --ink: #173a39;
-      --ink-soft: #48635d;
-      --paper: #f5f0e5;
-      --paper-deep: #e8dfcd;
-      --sea: #1b5853;
-      --sea-light: #d7e8dc;
-      --amber: #d99a4e;
-      --rust: #b96148;
-      --line: #c9d1c5;
-      --white: #fffaf0;
-      --shadow: 0 18px 48px rgb(23 58 57 / 10%);
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
-      background: var(--paper);
-      color: var(--ink);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; line-height: 1.55; }
-    a { color: #155e63; text-decoration-thickness: .08em; text-underline-offset: .18em; }
-    a:hover { color: #a34f36; }
-    a:focus-visible, button:focus-visible { outline: 3px solid #e29b43; outline-offset: 3px; }
-    .wrap { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
-    .topbar { position: sticky; top: 0; z-index: 4; background: rgb(20 59 57 / 96%); color: var(--white); border-bottom: 1px solid rgb(255 255 255 / 12%); backdrop-filter: blur(12px); }
-    .topbar-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 66px; }
-    .brand { display: flex; align-items: center; gap: 11px; color: var(--white); font-weight: 800; letter-spacing: .06em; text-decoration: none; white-space: nowrap; }
-    .brand-mark { display: grid; width: 31px; height: 31px; place-items: center; border-radius: 10px 10px 10px 3px; background: var(--amber); color: var(--ink); font-size: 15px; }
-    nav { display: flex; gap: 18px; overflow-x: auto; padding: 8px 0; }
-    nav a { color: #e5eee2; font-size: 13px; font-weight: 650; text-decoration: none; white-space: nowrap; }
-    .hero { position: relative; overflow: hidden; min-height: 590px; background: #193e3b; color: var(--white); }
-    .hero-image { position: absolute; inset: 0 0 0 37%; width: 63%; height: 100%; object-fit: cover; object-position: center; opacity: .78; }
-    .hero::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, #173a39 0%, #173a39 36%, rgb(23 58 57 / 86%) 50%, rgb(23 58 57 / 14%) 100%), linear-gradient(0deg, rgb(14 40 39 / 38%), transparent 58%); }
-    .hero-content { position: relative; z-index: 1; display: flex; min-height: 590px; flex-direction: column; justify-content: center; align-items: flex-start; padding: 65px 0 77px; }
-    .eyebrow { color: #bad1be; font-size: 12px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-    h1 { max-width: 700px; margin: 14px 0 18px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 7vw, 78px); font-weight: 600; letter-spacing: -.045em; line-height: .98; }
-    .lede { max-width: 660px; margin: 0; color: #e6ece1; font-size: clamp(17px, 2vw, 21px); }
-    .hero-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
-    .chip { display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgb(255 255 255 / 25%); border-radius: 999px; padding: 8px 12px; background: rgb(255 255 255 / 8%); color: #f8f2e7; font-size: 12px; font-weight: 700; }
-    .hero-note { max-width: 640px; margin-top: 24px; color: #bad1be; font-size: 13px; }
-    main { padding: 42px 0 90px; }
-    section { scroll-margin-top: 90px; margin: 0 auto 72px; }
-    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 22px; }
-    .section-heading > div { max-width: 760px; }
-    h2 { margin: 5px 0 6px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(29px, 4vw, 43px); font-weight: 600; letter-spacing: -.025em; line-height: 1.1; }
-    h3 { margin: 0 0 9px; font-size: 17px; line-height: 1.25; }
-    p { margin: 0 0 14px; }
-    .subhead { max-width: 760px; margin: 0; color: var(--ink-soft); }
-    .label { color: #8c6841; font-size: 11px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
-    .note { color: var(--ink-soft); font-size: 13px; }
-    .hero-grid, .fact-grid, .loop-grid, .stage-grid, .validation-grid, .asset-grid, .setting-gallery, .shortlist-grid, .mechanic-gallery { display: grid; gap: 14px; }
-    .hero-grid { grid-template-columns: 1.1fr .9fr; align-items: stretch; }
-    .fact-grid { grid-template-columns: repeat(4, 1fr); margin-top: 18px; }
-    .loop-grid { grid-template-columns: repeat(4, 1fr); }
-    .stage-grid { grid-template-columns: repeat(5, 1fr); }
-    .validation-grid { grid-template-columns: repeat(5, 1fr); }
-    .asset-grid { grid-template-columns: repeat(3, 1fr); }
-    .setting-gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 20px; }
-    .shortlist-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 18px; }
-    .stage-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .stage-gallery figure { border: 0; border-radius: 0; box-shadow: none; }
-    .stage-gallery figcaption { display: block; padding: 8px 9px 10px; font-size: 11px; }
-    .mechanic-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
-    .concept-note { margin-top: 16px; }
-    .card { border: 1px solid var(--line); border-radius: 18px; padding: 22px; background: var(--white); box-shadow: var(--shadow); }
-    .card p:last-child { margin-bottom: 0; }
-    .fact { border: 1px solid var(--line); border-radius: 15px; padding: 17px 18px; background: #eee8d8; }
-    .fact strong { display: block; margin-bottom: 3px; font-size: 20px; }
-    .fact span { color: var(--ink-soft); font-size: 13px; }
-    .decision-card { background: var(--sea); color: var(--white); }
-    .decision-card .label { color: #f3c878; }
-    .decision-card p { color: #e2eee3; }
-    .decision-card a { color: #ffcf7e; }
-    .loop-card { min-height: 205px; padding: 21px; border-radius: 17px; background: #e7e1d2; }
-    .loop-card:nth-child(even) { background: var(--sea-light); }
-    .loop-step { display: grid; width: 32px; height: 32px; place-items: center; margin-bottom: 19px; border-radius: 11px; background: var(--sea); color: white; font-size: 13px; font-weight: 800; }
-    .loop-arrow { color: #9c7951; font-size: 20px; }
-    .stage-card { min-height: 250px; border: 1px solid var(--line); border-radius: 17px; padding: 19px; background: var(--white); }
-    .stage-card .act { color: #947149; font-size: 11px; font-weight: 850; letter-spacing: .12em; text-transform: uppercase; }
-    .stage-card h3 { margin-top: 9px; }
-    .stage-card p { color: var(--ink-soft); font-size: 13px; }
-    .stage-card .change { border-top: 1px solid var(--line); padding-top: 11px; color: #225b52; font-size: 12px; font-weight: 700; }
-    .timeline { display: grid; grid-template-columns: 130px 1fr; gap: 0; border-top: 1px solid var(--line); }
-    .timeline-row { display: contents; }
-    .timeline time, .timeline div { border-bottom: 1px solid var(--line); padding: 14px 12px; }
-    .timeline time { color: #956f40; font-size: 12px; font-weight: 800; }
-    .timeline div { color: var(--ink-soft); font-size: 14px; }
-    .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-    .gameplay-gallery { grid-template-columns: 1fr; }
-    figure { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 17px; background: var(--white); box-shadow: var(--shadow); }
-    figure img { display: block; width: 100%; height: auto; background: #e6e1d3; }
-    figcaption { display: flex; gap: 12px; align-items: baseline; padding: 13px 15px 15px; color: var(--ink-soft); font-size: 13px; }
-    figcaption strong { color: var(--ink); white-space: nowrap; }
-    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--white); }
-    table { width: 100%; border-collapse: collapse; text-align: left; }
-    th, td { padding: 13px 15px; border-bottom: 1px solid #e0e3d9; vertical-align: top; }
-    th { background: #e9e5d8; color: #415c55; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
-    td { font-size: 14px; }
-    tr:last-child td { border-bottom: 0; }
-    .number { white-space: nowrap; font-variant-numeric: tabular-nums; font-weight: 750; }
-    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 17px; }
-    .callout { border-left: 4px solid var(--amber); padding: 16px 19px; background: #efe7d5; }
-    .callout strong { color: #754d2d; }
-    .status-card { display: flex; flex-direction: column; gap: 8px; min-height: 128px; border-radius: 15px; padding: 17px; background: #e8e4d8; }
-    .status-card strong { font-size: 14px; }
-    .status-card span { color: var(--ink-soft); font-size: 12px; }
-    .status-card.complete { border-top: 4px solid #4f8d70; }
-    .status-card.partial { border-top: 4px solid #d59a4c; }
-    .status-card.open { border-top: 4px solid #aa6554; }
-    .link-list { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; list-style: none; }
-    .link-list a { display: inline-block; border: 1px solid var(--line); border-radius: 999px; padding: 8px 12px; background: var(--white); font-size: 13px; font-weight: 700; text-decoration: none; }
-    .footer { margin-top: 74px; padding: 35px 0; background: #163d3b; color: #e8eee1; }
-    .footer p { max-width: 900px; margin: 0; color: #c7d7c8; font-size: 13px; }
-    .skip-link { position: absolute; z-index: 10; top: 8px; left: 8px; transform: translateY(-160%); border-radius: 7px; padding: 10px 13px; background: #fffaf0; color: var(--ink); font-weight: 800; }
-    .skip-link:focus { transform: translateY(0); }
-    .quick-read { margin-top: 22px; border-radius: 18px; padding: 26px; background: #e7e1d2; }
-    .quick-read p { max-width: 820px; font-size: 17px; }
-    .plain-loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 18px; }
-    .plain-loop article { border-radius: 13px; padding: 15px; background: #fffaf0; }
-    .plain-loop strong { display: block; margin-bottom: 4px; color: #225b52; }
-    .plain-loop span { color: var(--ink-soft); font-size: 13px; }
-    .concept-board-grid { display: grid; gap: 22px; margin-top: 22px; }
-    .concept-board { --board-accent: #d99a4e; --board-dark: #173a39; overflow: hidden; border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: var(--shadow); }
-    .board-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 24px 16px; }
-    .board-head h3 { margin: 5px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 27px; }
-    .board-tag { flex: 0 0 auto; border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; color: var(--ink-soft); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-    .board-main { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(245px, .75fr); gap: 15px; padding: 0 24px 20px; }
-    .capture-frame { position: relative; min-height: 335px; overflow: hidden; border-radius: 15px; background: #203b3d; color: white; }
-    .capture-frame > img { position: absolute; inset: 34px 0 38px; width: 100%; height: calc(100% - 72px); object-fit: cover; filter: saturate(.86); }
-    .capture-top, .capture-bottom { position: absolute; z-index: 1; right: 0; left: 0; display: flex; justify-content: space-between; gap: 10px; padding: 9px 13px; background: rgb(17 34 39 / 88%); font-size: 11px; font-weight: 750; }
-    .capture-top { top: 0; }
-    .capture-bottom { bottom: 0; align-items: center; }
-    .capture-chip { border-radius: 999px; padding: 4px 8px; background: var(--board-accent); color: #1b2b2d; white-space: nowrap; }
-    .capture-route { position: absolute; z-index: 1; inset: 34px 0 38px; width: 100%; height: calc(100% - 72px); pointer-events: none; }
-    .route-line { fill: none; stroke: #f9d66d; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4 9; }
-    .route-stop { fill: #fffaf0; stroke: #193e3b; stroke-width: 3; }
-    .capture-marker { position: absolute; z-index: 2; border: 1px solid rgb(255 255 255 / 70%); border-radius: 8px; padding: 5px 8px; background: rgb(21 48 50 / 92%); font-size: 10px; font-weight: 800; }
-    .capture-marker.entry { top: 50%; left: 5%; }
-    .capture-marker.service { top: 38%; left: 46%; }
-    .capture-marker.gate { top: 22%; right: 8%; }
-    .capture-panel { position: absolute; z-index: 2; top: 52%; display: grid; gap: 3px; width: 120px; border-radius: 8px; padding: 8px; background: rgb(17 34 39 / 90%); font-size: 11px; line-height: 1.25; }
-    .capture-left { left: 10px; }
-    .capture-right { right: 10px; }
-    .board-facts { display: grid; align-content: start; gap: 8px; }
-    .board-facts p { margin: 0 0 4px; color: var(--ink-soft); font-size: 13px; }
-    .board-fact { border-left: 3px solid var(--board-accent); padding: 8px 10px; background: #f0ecdf; font-size: 12px; }
-    .board-fact strong { display: block; margin-bottom: 2px; color: var(--ink); }
-    .board-details { display: grid; grid-template-columns: 1.2fr .8fr .95fr; gap: 14px; padding: 0 24px 23px; }
-    .board-panel { min-width: 0; border-top: 1px solid var(--line); padding-top: 13px; }
-    .board-panel h4 { margin: 0 0 8px; color: #725633; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-    .identity-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .identity-chip { min-height: 76px; border-radius: 11px; padding: 10px; background: #f0ecdf; }
-    .identity-chip strong { display: block; margin-bottom: 3px; font-size: 12px; }
-    .identity-chip span { color: var(--ink-soft); font-size: 11px; }
-    .object-row { display: grid; grid-template-columns: 78px 1fr; align-items: center; gap: 8px; margin: 0 0 7px; color: var(--ink-soft); font-size: 11px; }
-    .object-row svg { width: 78px; height: 38px; color: var(--board-dark); }
-    .object-row strong { display: block; color: var(--ink); font-size: 12px; }
-    .svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
-    .swatch-row { display: flex; gap: 6px; margin-top: 8px; }
-    .swatch { width: 24px; height: 24px; border: 1px solid rgb(0 0 0 / 14%); border-radius: 6px; background: var(--swatch); }
-    .stage-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .stage-state { border-radius: 11px; padding: 10px; background: #f0ecdf; }
-    .stage-state strong { display: block; margin-bottom: 4px; font-size: 12px; }
-    .stage-state span { display: block; color: var(--ink-soft); font-size: 11px; }
-    .grid-illustration { display: block; width: 100%; height: auto; margin: 8px 0 5px; }
-    .grid-illustration rect { fill: #fffaf0; stroke: #6a7d72; stroke-width: 1.3; }
-    .grid-illustration .added { fill: #d7e8dc; }
-    .grid-illustration .slot { fill: var(--board-accent); stroke: var(--board-dark); stroke-width: 1.3; }
-    .upgrade-copy { border-radius: 11px; padding: 12px; background: #e7e1d2; font-size: 12px; }
-    .upgrade-copy strong { display: block; margin-bottom: 4px; color: var(--board-dark); }
-    .capsule-preview { position: relative; min-height: 82px; overflow: hidden; border-radius: 10px; background: var(--board-dark); color: white; }
-    .capsule-preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .76; }
-    .capsule-preview::after { position: absolute; inset: 0; content: ""; background: linear-gradient(90deg, rgb(9 26 34 / 82%), rgb(9 26 34 / 10%)); }
-    .capsule-mark { position: absolute; top: 7px; right: 10px; z-index: 1; color: var(--board-accent); font-size: 17px; font-weight: 900; letter-spacing: .13em; }
-    .capsule-copy { position: relative; z-index: 1; padding: 15px 12px; text-shadow: 0 1px 5px #132; }
-    .capsule-copy strong { display: block; font-size: 12px; letter-spacing: .1em; }
-    .capsule-copy span { display: block; margin-top: 4px; font-size: 10px; }
-    .board-note { margin: 0; border-top: 1px solid var(--line); padding: 12px 24px 15px; color: var(--ink-soft); font-size: 12px; }
-    .action-trace { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; }
-    .action-trace article { border-radius: 13px; padding: 15px; background: #f0ecdf; }
-    .action-trace span { display: block; margin-bottom: 7px; color: #8c6841; font-size: 10px; font-weight: 850; letter-spacing: .11em; text-transform: uppercase; }
-    .action-trace p { margin: 0; color: var(--ink-soft); font-size: 13px; }
-    .finale-story { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 18px; }
-    .finale-story article { border-radius: 15px; padding: 19px; background: #e7e1d2; }
-    .finale-story article:last-child { background: var(--sea-light); }
-    .small-link { display: inline-block; margin-top: 7px; font-size: 13px; font-weight: 750; }
-    @media (max-width: 920px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .fact-grid { grid-template-columns: repeat(2, 1fr); }
-      .loop-grid { grid-template-columns: repeat(2, 1fr); }
-      .stage-grid { grid-template-columns: repeat(2, 1fr); }
-      .validation-grid { grid-template-columns: repeat(2, 1fr); }
-      .hero-image { left: 20%; width: 80%; }
-      .hero::after { background: linear-gradient(90deg, #173a39 0%, rgb(23 58 57 / 92%) 40%, rgb(23 58 57 / 54%) 100%); }
-      .board-main { grid-template-columns: 1fr; }
-      .board-details { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 620px) {
-      .wrap { width: min(100% - 28px, 1180px); }
-      .topbar-inner { align-items: flex-start; flex-direction: column; gap: 1px; padding: 11px 0 7px; }
-      nav { width: 100%; }
-      .hero, .hero-content { min-height: 550px; }
-      .hero-content { padding: 48px 0; }
-      .fact-grid, .loop-grid, .stage-grid, .validation-grid, .gallery, .split, .asset-grid, .setting-gallery, .shortlist-grid, .mechanic-gallery { grid-template-columns: 1fr; }
-      .stage-gallery { grid-template-columns: 1fr; }
-      .plain-loop, .action-trace, .finale-story, .board-details { grid-template-columns: 1fr; }
-      .board-head { flex-direction: column; padding: 18px 16px 13px; }
-      .board-main, .board-details { padding-right: 16px; padding-left: 16px; }
-      .board-note { padding-right: 16px; padding-left: 16px; }
-      .capture-frame { min-height: 270px; }
-      .capture-top, .capture-bottom { font-size: 9px; }
-      .capture-marker { font-size: 9px; }
-      .section-heading { align-items: flex-start; flex-direction: column; }
-      .timeline { grid-template-columns: 95px 1fr; }
-      figcaption { align-items: flex-start; flex-direction: column; gap: 2px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
-  </style>
+  <meta name="description" content="Explore the world, gameplay and growing ferry network of Last Stop Market.">
+  <title>Last Stop Market — Shared Game Vision</title>
+  <link rel="stylesheet" href="design/17_Game_Presentation/partner-site.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Skip to the presentation</a>
-  <svg class="svg-defs" aria-hidden="true" focusable="false">
-    <symbol id="passenger-group" viewBox="0 0 120 58">
-      <circle cx="25" cy="13" r="8" fill="var(--board-accent)"/><path d="M12 53V34q0-12 13-12t13 12v19z" fill="currentColor"/>
-      <circle cx="60" cy="11" r="9" fill="#e1ae67"/><path d="M45 53V33q0-13 15-13t15 13v20z" fill="currentColor"/>
-      <circle cx="95" cy="15" r="7" fill="#d58b7a"/><path d="M84 53V35q0-11 11-11t11 11v18z" fill="currentColor"/>
-      <path d="M81 42h-5m-38 0h-5" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="service-kit" viewBox="0 0 120 58">
-      <path d="M8 21h41v28H8zM61 14h25v35H61zM96 25h17v24H96z" fill="var(--board-accent)" stroke="currentColor" stroke-width="3"/><path d="M15 28h27m-27 7h27M67 21h13m-13 7h13m-13 7h13" stroke="#fffaf0" stroke-width="3" stroke-linecap="round"/><path d="M14 49v5m29-5v5m26-5v5m15-5v5m8-5v5m14-5v5" stroke="currentColor" stroke-width="3"/>
-    </symbol>
-  </svg>
-  <header class="topbar">
-    <div class="wrap topbar-inner">
-      <a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">↗</span>LAST STOP MARKET</a>
-      <nav aria-label="Presentation sections">
-        <a href="#quick-read">The idea</a><a href="#play">More stops</a><a href="#journey">Getting bigger</a><a href="#visual-direction">The look</a><a href="#first-milestone">First version</a><a href="#screens">Big challenge</a><a href="#systems">What's next</a>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#game" aria-label="Last Stop Market, back to the beginning">
+        <svg viewBox="0 0 42 46" aria-hidden="true"><path d="M3 43V19Q4 9 21 3q17 6 18 16v24H3Z"/><path d="M10 40V21q0-9 11-14 11 5 11 14v19M15 29q3-3 3-10 0-5 3-6 3 1 3 6 0 7 3 10H15Zm4 4q2 4 4 0"/></svg>
+        <span>Last Stop Market</span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a href="#play">Playing</a>
+        <a href="#journey">Progression</a>
+        <a href="#places">Locations</a>
+        <a href="#art">Art direction</a>
+        <a href="#progress">In production</a>
       </nav>
+      <details class="contents">
+        <summary>Contents <span aria-hidden="true">⌄</span></summary>
+        <nav aria-label="All sections">
+          <a href="#game">01 The game</a><a href="#world">02 The world</a>
+          <a href="#play">03 A shift</a><a href="#loop">04 Core loop</a>
+          <a href="#journey">05 Progression</a><a href="#building">06 Construction</a>
+          <a href="#economy">07 Economy</a><a href="#research">08 Research</a>
+          <a href="#places">09 Locations</a><a href="#variety">10 Challenges</a>
+          <a href="#art">11 Art direction</a><a href="#feel">12 Game feel</a>
+          <a href="#endgame">13 Endgame</a><a href="#progress">14 Development</a>
+          <a href="#plan">15 Shared plan</a>
+        </nav>
+      </details>
     </div>
   </header>
-
-  <section class="hero" id="top" aria-labelledby="page-title">
-    <img class="hero-image" src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-key-art-01.png" alt="Concept art: a wide view across the afterlife harbor">
-    <div class="wrap hero-content">
-      <div class="eyebrow">A game idea to talk through</div>
-      <h1 id="page-title">Run a little ferry service for spirits.</h1>
-      <p class="lede">Picture a quiet harbor in the afterlife. Spirits arrive in groups and need the right boat. You run the docks: set up the ticket desk, services, queues, and supplies, then see if everyone makes it on time. Start with one stop and slowly build a network of five.</p>
-      <div class="hero-meta" aria-label="Project status">
-        <span class="chip">You run the stops</span><span class="chip">30 story missions</span><span class="chip">Five connected stops</span><span class="chip">Not built yet</span>
+  <main id="main">
+    <section class="hero" id="game" aria-labelledby="game-title">
+      <img class="hero-art" src="design/17_Game_Presentation/outputs/partner-site-media/harbor.webp" alt="Concept art of Gothic ferry landings and a spectral boat on a wide teal river" fetchpriority="high" width="1672" height="941">
+      <div class="hero-shade"></div>
+      <div class="hero-inner">
+        <p class="eyebrow">Shared game vision · 01</p>
+        <h1 id="game-title">Last Stop<br>Market</h1>
+        <p class="hero-pitch">Rebuild a ferry network for the departed, one carefully planned shift at a time.</p>
+        <p class="hero-description">A single-player, active incremental-management game set on a spectral river. Arrange services, guide spirits to their ferries and grow a quiet crossing into a connected regional network.</p>
+        <a class="hero-link" href="#play">See how a shift plays <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="hero-note">We've settled on the main rules and the look. The pictures are concept art, not screenshots. We haven't built the game yet. We want to see whether you like the idea and whether this would be a good first thing to build.</p>
-    </div>
-  </section>
-
-  <main class="wrap" id="main-content">
-    <section class="quick-read" id="quick-read" aria-labelledby="quick-read-title">
-      <div class="label">What a shift looks like</div>
-      <h2 id="quick-read-title">Set up a stop, then see how it handles the rush.</h2>
-      <p>Before a shift, lay out the ticket desk, services, queues, and supplies. Leave a clear path through the station with no steps. Then spirits arrive, get what they need, and make their way to the ferry. If people start bunching up, you can step in. When the shift ends, see who caught the boat and what you earned.</p>
-      <div class="plain-loop" aria-label="The basic play loop">
-        <article><strong>Get the stop ready</strong><span>Place the ticket desk, services, queues, and supplies.</span></article>
-        <article><strong>Open for the shift</strong><span>Spirits arrive, get what they need, and head for the ferry.</span></article>
-        <article><strong>See what happened</strong><span>Check who made the boat, what sold, and where people waited.</span></article>
-        <article><strong>Plan the next one</strong><span>Use your earnings to improve the stop or get another one ready.</span></article>
-      </div>
-      <p class="note" style="margin-top:14px"><strong>You earn money by running shifts.</strong> Planning time and time away don't earn anything.</p>
+      <p class="art-credit">Spectral River Harbor · concept art</p>
     </section>
-    <section id="concept">
-      <div class="section-heading"><div><div class="label">01 · The game</div><h2>One little dock grows into a five-stop route.</h2><p class="subhead">The ferries follow a timetable. You decide how each stop is set up, then build out the route one shift at a time.</p></div></div>
-      <div class="hero-grid">
-        <article class="card"><h3>What you do</h3><p>Make each stop easy to use. Put in the ticket desk, services, queues, and supplies, then watch how people get through. The boats leave on their own timetable. During a shift, you can step in when queues and departure times start to clash.</p><h3>How you earn</h3><p>You get fares when passengers catch the ferry and money when they finish a service. Spend it on supplies, research, upgrades, or more space. Story missions can also give you Trust, a reward you use to unlock research. To earn again, run another shift.</p></article>
-        <article class="card decision-card"><div class="label">Where we're at</div><h3>We've worked out the plan and the look.</h3><p>We've written down the rules and done some early number checks. Now we need to build a playable version and find out whether the shifts feel good in practice.</p><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md">Read the full game rules →</a></article>
-      </div>
-      <div class="fact-grid" aria-label="Proposed scope and boundaries">
-        <div class="fact"><strong>5 ferry stops</strong><span>Each starts small and can grow twice, if you buy the space.</span></div>
-        <div class="fact"><strong>30 story missions</strong><span>Five chapters, with six missions in each.</span></div>
-        <div class="fact"><strong>12 extra challenges</strong><span>More missions with their own rules.</span></div>
-        <div class="fact"><strong>3 ways to play outside the story</strong><span>Choose from three kinds of shift outside the story.</span></div>
-        <div class="fact"><strong>3-minute network shift</strong><span>Ferries leave at 1:30 and again at 3:00.</span></div>
-        <div class="fact"><strong>4 upgrade paths</strong><span>Move people, run services, automate, and plan the network.</span></div>
-        <div class="fact"><strong>Single-player, paid game</strong><span>No ads or in-game purchases are planned. We haven't picked a price yet.</span></div>
-        <div class="fact"><strong>Shifts earn the money</strong><span>Nothing pays out while you're away.</span></div>
+
+    <section class="chapter" id="world">
+      <div class="section-head"><p class="eyebrow">02 · The world</p><h2>A harbor between journeys</h2></div>
+      <div class="split world-split">
+        <div class="prose">
+          <p>Beyond the dark river, distant Gothic towers rise through the haze. Spirits arrive at lantern-lit quays, each with a journey ahead. Some need a ticket or transfer information. Others collect a parcel or stop for tea before boarding.</p>
+          <p>You are the crossing operator. There is no walking avatar to steer. You shape the terminals, stock their services and set the rules that keep the ferries moving on schedule.</p>
+          <p>Stone arches, timber landings, bronze fittings and glowing river lights give the harbor its quiet, humane mystery. Every new connection makes the route feel more alive.</p>
+        </div>
+        <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/terminal-concept.webp" alt="Concept study of a Gothic terminal, spirit travelers and a covered ferry" loading="lazy" width="1680" height="941"><figcaption><span>Concept art</span> A closer look at the intended terminal, travelers and ferry.</figcaption></figure>
       </div>
     </section>
 
-    <section id="play">
-      <div class="section-heading"><div><div class="label">02 · Running more stops</div><h2>Later, one stop is yours to manage and the others follow your plans.</h2><p class="subhead">After the first six Tinbell missions, you can run three-minute shifts across the network. Pick one stop to focus on; the others use the layouts, supplies, and plans you saved.</p></div></div>
-      <div class="loop-grid">
-        <article class="loop-card"><div class="loop-step">01</div><h3>Choose the shift</h3><p>Pick one of three kinds of shift. Ferries leave halfway through and again at the end.</p></article>
-        <article class="loop-card"><div class="loop-step">02</div><h3>Pick your stop</h3><p>Choose one station to manage. You can focus on a different one next time.</p></article>
-        <article class="loop-card"><div class="loop-step">03</div><h3>Let your plans handle the rest</h3><p>The other active stops use the setups you saved. A stop on hold stays still and earns nothing.</p></article>
-        <article class="loop-card"><div class="loop-step">04</div><h3>See how it went</h3><p>Check who caught a ferry, what services sold, and how much you earned. Each shift pays once.</p></article>
+    <section class="chapter" id="play">
+      <div class="section-head"><p class="eyebrow">03 · A shift in play</p><h2>From the landing to the last boarding</h2><p>Here is what you do during a typical operation. Planning is untimed, and you can pause a running shift to inspect what is happening.</p></div>
+      <div class="split play-split">
+        <figure class="diagram">
+          <svg viewBox="0 0 500 350" role="img" aria-labelledby="route-title route-desc">
+            <title id="route-title">Illustrated passenger route through a terminal</title>
+            <desc id="route-desc">A path leads from the landing to a ticket desk, an optional tea stop and the boarding gate. A second ticket kiosk offers another route.</desc>
+            <defs>
+              <pattern id="floor-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#52676e" stroke-width="1"/></pattern>
+            </defs>
+            <rect x="26" y="24" width="448" height="280" rx="4" fill="#263e48"/>
+            <rect x="26" y="24" width="448" height="280" fill="url(#floor-grid)"/>
+            <path d="M26 304H474V328H26Z" fill="#78583e"/>
+            <path d="M239 304V248H153V164H237V88H318V40" fill="none" stroke="#95f8e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+            <path d="M237 164H350V88H318" fill="none" stroke="#efac50" stroke-width="3" stroke-dasharray="5 6"/>
+            <g fill="#101c29" stroke="#a86b3d" stroke-width="3"><rect x="94" y="116" width="58" height="42" rx="3"/><rect x="350" y="118" width="54" height="40" rx="3"/><rect x="272" y="144" width="30" height="28" rx="3"/><path d="M296 47V27q22-22 44 0v20Z"/></g>
+            <g fill="#eaf0ee" font-family="system-ui, sans-serif" font-size="15" font-weight="600">
+              <text x="76" y="105">Ticket desk</text><text x="339" y="107">Tea stop</text>
+              <text x="265" y="193">Kiosk</text><text x="353" y="44">Gate</text>
+              <text x="188" y="344">Landing</text>
+            </g>
+            <circle cx="239" cy="254" r="8" fill="#95f8e8" stroke="#101c29" stroke-width="2"/>
+          </svg>
+          <figcaption><span>Gameplay diagram</span> A simplified route. Actual paths depend on your layout and each party’s needs.</figcaption>
+        </figure>
+        <ol class="walkthrough">
+          <li><strong>Prepare the crossing.</strong> Read the arrivals, weather and departure times.</li>
+          <li><strong>Arrange the floor.</strong> Place or rotate fixtures and preview routes, including step-free access.</li>
+          <li><strong>Start the operation.</strong> Set your stock and prepare limited dispatch orders before opening.</li>
+          <li><strong>Receive the spirits.</strong> Parties arrive at the landing and follow their assigned routes.</li>
+          <li><strong>Serve their needs.</strong> They register for tickets and visit required services. Optional purchases can be skipped.</li>
+          <li><strong>Watch the queues.</strong> Pause to inspect a delay, then reroute an eligible party or make a priority call.</li>
+          <li><strong>Board the ferry.</strong> Parties that finish required services reach their gate before its cutoff.</li>
+          <li><strong>Collect the result.</strong> On-time fares and completed sales appear in the report.</li>
+          <li><strong>Reinvest.</strong> Buy stock, research, fixtures or more room where it helps.</li>
+          <li><strong>Run the next operation.</strong> A new mix of arrivals or departures changes the problem. A campaign clear needs at least 60% of travelers on time.</li>
+        </ol>
       </div>
-      <div class="callout" style="margin-top:16px"><strong>Put the earnings back into the route:</strong> Buy supplies, research, upgrades, or more room. Planning doesn't use up a shift, and the money comes in when you run one.</div>
-      <div class="callout" style="margin-top:12px"><strong>Weather can slow people down:</strong> Storms slow people down on open paths. The Coastal Cover upgrade helps with that, while a covered walkway protects the path underneath it.</div>
     </section>
 
-    <section id="journey">
-      <div class="section-heading"><div><div class="label">03 · Growing the harbor</div><h2>More people mean more business—and more to keep an eye on.</h2><p class="subhead">You can make stations bigger, bring in more passengers, unlock services, and learn new ways to handle busy stops. We still need to make sure it stays manageable.</p></div></div>
-      <div class="stage-grid">
-        <article class="stage-card"><div class="act">More room</div><h3>Make each station bigger</h3><p>Buy two expansions to grow a station from a 12-by-8 grid to 14-by-8, then 16-by-8. More room lets you fit more services; it doesn't make people move faster on its own.</p></article>
-        <article class="stage-card"><div class="act">A busier station</div><h3>Good service brings more people</h3><p>In network shifts, good service can build a stop's reputation and bring in more passengers. That means more business, but more people to handle too. We need to check that no stop gets too busy to fix.</p></article>
-        <article class="stage-card"><div class="act">Useful upgrades</div><h3>Learn better ways to run things</h3><p>Research helps move people through a stop, run services, automate work, and plan the wider network. The full rules explain each upgrade and what it costs.</p></article>
-        <article class="stage-card"><div class="act">A reward for doing well</div><h3>Earn Trust for great missions</h3><p>Do especially well in a story mission and you earn Trust for research. Miss the reward? You can replay the mission and try again.</p></article>
-        <article class="stage-card"><div class="act">The story</div><h3>30 missions, told in five chapters</h3><p>Each chapter brings in new things to handle, like supplies, step-free paths, bad weather, ferry times, and automation.</p></article>
-      </div>
-      <div class="callout" style="margin-top:16px"><strong>Something we still need to check:</strong> As stations get busier, you should still have ways to get them back on track.</div>
+    <section class="chapter" id="loop">
+      <div class="section-head"><p class="eyebrow">04 · The core loop</p><h2>Plan, run, learn, grow</h2><p>Each shift shows you where the crossing works and where it slows down. The next investment is your chance to solve that bottleneck.</p></div>
+      <ol class="flow">
+        <li><span>01</span><strong>Plan the crossing</strong><p>Place services, allocate supplies and check routes.</p></li>
+        <li><span>02</span><strong>Run a shift</strong><p>Watch parties move and intervene where needed.</p></li>
+        <li><span>03</span><strong>Read the result</strong><p>See who boarded, what sold and where time went.</p></li>
+        <li><span>04</span><strong>Improve and repeat</strong><p>Spend earnings on capacity, stock or automation.</p></li>
+      </ol>
+      <p class="section-end">As automation grows, you spend less time handling individual queues and more time deciding how the whole network should run.</p>
     </section>
 
-    <section id="visual-direction">
-      <div class="section-heading"><div><div class="label">04 · The look</div><h2>A quiet, mysterious harbor in the afterlife.</h2><p class="subhead">Spirits travel by ferry between dark stone docks. Teal light gives the place a supernatural feel, while lanterns and warm windows make it feel lived in.</p></div></div>
-      <div class="callout"><strong>These are the three pictures you picked.</strong> One shows the harbor, one shows a station up close, and one shows the whole route. They're concept art to help us agree on the look.</div>
-      <div class="gallery gameplay-gallery" aria-label="The three chosen concept images">
-        <figure><img src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-terminal-concept-02.png" alt="Concept art of a lantern-lit dock with spirits and a ferry" loading="lazy"><figcaption><strong>One stop</strong><span>A closer look at the dock, spirits, and ferry.</span></figcaption></figure>
-        <figure><img src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-key-art-01.png" alt="Wide concept-art view of the Spectral River Harbor" loading="lazy"><figcaption><strong>The harbor</strong><span>The colors and mood for the whole game.</span></figcaption></figure>
-        <figure><img src="design/17_Game_Presentation/outputs/concept-art-preview/spectral-river-harbor-charter-finale-03.png" alt="Concept art of five connected harbor stops" loading="lazy"><figcaption><strong>The full route</strong><span>What the harbor could feel like once it grows.</span></figcaption></figure>
+    <section class="chapter" id="journey">
+      <div class="section-head"><p class="eyebrow">05 · The whole journey</p><h2>One bell becomes a regional network</h2><p>Five acts take you from a single landing to a network of distinct terminals. Each act has six authored operations, with new decisions layered onto familiar rules.</p></div>
+      <div class="journey-route" aria-label="Campaign route from Tinbell Pier to Lantern Harbor">
+        <span>Tinbell</span><span>Slate</span><span>Gull</span><span>Driftwood</span><span>Lantern</span>
       </div>
-      <div class="callout concept-note"><strong>These are still concept pictures, not game footage.</strong> The new harbor scenes set the look; the labels explain how each system works.</div>
-      <div class="mechanic-gallery" aria-label="Concept art and graphics for terminal growth and the Coastal Service Charter">
-        <figure><img src="design/17_Game_Presentation/outputs/gameplay/08_progression_sheet.svg" alt="Concept illustration of one harbor terminal widening in two stages, labeled 12 by 8, 14 by 8, and 16 by 8" loading="lazy"><figcaption><strong>Making room for more</strong><span>Each upgrade adds 16 floor cells and two fixture slots to that stop.</span></figcaption></figure>
-        <figure><img src="design/17_Game_Presentation/outputs/gameplay/07_coastal_service_charter.svg" alt="Concept illustration of five active harbor stops, with each shift's focus stop and the other four on saved plans" loading="lazy"><figcaption><strong>The five-stop challenge</strong><span>All five run each time. You focus on one; saved plans handle the other four.</span></figcaption></figure>
+      <div class="timeline">
+        <article><span class="time">First minutes</span><div><h3>First Bell · Tinbell Pier</h3><p>Start with a small hall, a ticket desk, basic concessions and one gate. Place services near useful routes, send the first shift through and see your first fares. The quiet quay makes delays easy to spot.</p><p>Use your first Credits to buy Queue Rails or save for a self-service ticket kiosk when it unlocks. You are learning to read the floor and keep the step-free route open.</p></div></article>
+        <article><span class="time">Early game</span><div><h3>Echo Stair · Slate Steps</h3><p>Commission Tinbell and begin active Network Cycles. Earn fares and sales at the stops you run. Slate’s piers divide the concourse, so a short walk and a short queue can point to different choices.</p><p>Set up a second service point or a Queue Marshal policy. Decide when a live priority call is worth using, and when to leave Tinbell running its saved plan.</p></div></article>
+        <article><span class="time">Midgame</span><div><h3>Lantern Exchange · Gull Market</h3><p>Parcel pickups join tea and oat cakes. Stock the right goods, decide whether to add a market lane or parcel locker, and plan for two departures. A second gate can separate groups. The market aisle and parcel shelves change the layout.</p><p>With several stops commissioned, compare service, stock and dispatch investments. Spend your growing income on the bottleneck that matters for the contract you want to run.</p></div></article>
+        <article><span class="time">Late game</span><div><h3>Veil Crossing · Driftwood Quay</h3><p>Rain slows travel across exposed floor. Cover the busiest walkway or invest in Coastal Cover, then weigh that space against other services. Stock Runner can move owned supplies to a set level.</p><p>Earlier stations can run their saved plans while you focus on the exposed crossing. Network research can coordinate stock and open more building space as demand grows.</p></div></article>
+        <article><span class="time">Endgame</span><div><h3>Last Beacon · Lantern Harbor</h3><p>Two separated gate approaches bring the earlier lessons together. Commission the final terminal, tune your policies and prepare all five stops for the Coastal Service Charter. The route map now connects the full region.</p><p>Your challenge is to balance service, gate assignments and supplies across four automated stops and one live focus. The same layouts and balances carry into the Charter.</p></div></article>
+        <article><span class="time">After the campaign</span><div><h3>Keep the network moving</h3><p>Run repeatable Network Cycles for active earnings, build Route Reputation and try different investments. Revisit cleared operations for missing mastery Trust, or explore challenges and bounded free play for local results.</p><p>You can refine each terminal’s layout and policies, then start another Charter attempt with the network you have built.</p></div></article>
       </div>
-    </section>
-    <section id="first-milestone">
-      <div class="section-heading"><div><div class="label">05 · A first version to try</div><h2>Let's try one short shift before we take on the whole game.</h2><p class="subhead">The first idea is simple: one small stop, three groups of passengers, a ticket desk, and a ferry leaving after 90 seconds.</p></div></div>
-      <article class="card"><p>We'd add start and pause buttons, then show a report at the end. That gives us something real to try: can we set up the stop, keep things moving, and understand what happened?</p><p>One short shift won't tell us whether the whole story or the five-stop network is fun. It will tell us if the basic idea makes sense before we build more.</p><p><strong>Would you want to start with this?</strong> If something about the game sounds off, let's talk it through before we build it.</p><p><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/FIRST_VERTICAL_SLICE.md">See the plan for the first version →</a> Nothing has been built in Unity yet.</p></article>
     </section>
 
-    <section id="screens">
-      <div class="section-heading"><div><div class="label">06 · The big challenge</div><h2>Can you keep all five stops running as one route?</h2><p class="subhead">The Coastal Service Charter is a five-shift challenge using the stations you've already built. Regular network shifts are still there afterward.</p></div></div>
+    <section class="chapter" id="building">
+      <div class="section-head"><p class="eyebrow">06 · Construction</p><h2>Make room for the right services</h2><p>Drag a fixture onto the hall, rotate it and preview its access routes before committing. Moving a fixture is free during planning. Fixed piers, entrances and gate positions shape the space you can use.</p></div>
+      <div class="expansion" aria-label="Two stages of eastward terminal expansion">
+        <div><div class="floor base"></div><strong>Starting hall</strong><span>12 × 8 cells</span></div>
+        <div><div class="floor first"></div><strong>First east wing</strong><span>14 × 8 cells</span></div>
+        <div><div class="floor second"></div><strong>Second east wing</strong><span>16 × 8 cells</span></div>
+      </div>
+      <p class="section-end">Each wing adds 16 floor cells and two fixture slots. Put a ticket kiosk beside a busy desk for parallel service, use Queue Rails for a targeted queue, or open the second gate where the layout supports it. The new space gives you room to place more services.</p>
+    </section>
+
+    <section class="chapter" id="economy">
+      <div class="section-head"><p class="eyebrow">07 · Economy</p><h2>Earn through service, spend on capacity</h2></div>
       <div class="split">
-        <article class="card"><h3>Five shifts, one long run</h3><p>All five stops are active each time. You manage one, and the other four follow the plans you saved. You switch which stop you manage from shift to shift, and your layouts, supplies, and upgrades carry on.</p><p>If you have to stop in the middle of a shift, you can come back to it. Once a shift ends, its result is locked in—even if it went badly. Finish all five shifts before starting another run.</p><p>Your medal depends on how many people catch the ferry on time, both at each stop and across the full route. Gold also asks for a clear path with no steps at every stop, every time. The exact score cutoffs are in the full rules.</p><p class="note">This challenge is planned on paper. We haven't built or tried it in a game yet.</p></article>
-        <article class="card"><h3>After the story</h3><p>There are 12 extra challenges and three kinds of shift to play outside the story. You can keep running the network and earn money each time you play.</p><p class="note">The full rules are linked below if you want the details.</p></article>
+        <div class="prose"><h3>What comes in</h3><p>Each person who boards on time earns 2 Credits. Completed concession sales bring in Credits too. Harbor Tea, Oat Cakes and parcels cost Credits to order, and a crate is used only when its matching request is served.</p><p>A first campaign clear adds 12 Credits and one Network Trust. Trust unlocks research and is never spent. Board 95% of travelers on time to earn an operation’s one-time mastery Trust. A later replay can recover a missed reward.</p></div>
+        <div class="prose"><h3>What you choose</h3><p>Suppose the ticket line is slow. Spend Credits on a kiosk or service research, then compare the next forecast and result. If the delay is at the gate instead, a faster desk may do little.</p><p>Buy stock from the shared warehouse and allocate it before a shift. Invest in expansions or network research as demand grows. Earnings come from completed active operations, with no income while paused or away.</p></div>
       </div>
-      <div class="callout" style="margin-top:16px"><strong>These pictures show how the game might look.</strong> The graphics also explain how the rules work, but none of them are from a playable game.</div>
-      <div class="gallery gameplay-gallery" aria-label="Concept art and graphics for the game systems">
-        <figure>
-          <img src="design/17_Game_Presentation/outputs/gameplay/05_stock_runner.svg" alt="Concept illustration showing one stop in focus, saved plans running the others, and a one-time payout for completed work" loading="lazy">
-          <figcaption><strong>What happens at the end of a cycle</strong><span>You focus on one stop while saved plans run the others. Then you get fares for passengers who catch the boat and money for completed sales. Stops on hold earn nothing; network shifts do not give Trust.</span></figcaption>
-        </figure>
-        <figure>
-          <img src="design/17_Game_Presentation/outputs/gameplay/07_coastal_service_charter.svg" alt="Concept illustration of five active harbor stops, with each shift's focus stop and the other four on saved plans" loading="lazy">
-          <figcaption><strong>The five-stop challenge</strong><span>All five stops run. You focus on one while your saved plans run the other four.</span></figcaption>
-        </figure>
-        <figure>
-          <img src="design/17_Game_Presentation/outputs/gameplay/08_progression_sheet.svg" alt="Concept illustration of one harbor terminal widening in two stages, labeled 12 by 8, 14 by 8, and 16 by 8" loading="lazy">
-          <figcaption><strong>More room to grow</strong><span>Expand one terminal at a time; the other stops keep their own layouts.</span></figcaption>
-        </figure>
-      </div>
+      <p class="section-end">Route Reputation can bring more travelers to a successful stop, up to a cap. More demand creates earning potential and more work for the layout you have built.</p>
     </section>
 
-    <section id="systems">
-      <div class="section-heading"><div><div class="label">07 · What we've done so far</div><h2>We've planned the game. We still need to see it in action.</h2><p class="subhead">It's a single-player game, but we haven't picked a platform or price. No one has played a version yet.</p></div></div>
-      <div class="validation-grid" aria-label="Validation state">
-        <div class="status-card complete"><strong>The rules</strong><span>Written down and ready to try in a game.</span></div>
-        <div class="status-card complete"><strong>The look</strong><span>We've picked the look and made illustrations for some key moments. They're still concept art; none are from a playable game.</span></div>
-        <div class="status-card partial"><strong>The numbers</strong><span>Checked with computer models, but not proven in a playable game.</span></div>
-        <div class="status-card open"><strong>A game to play</strong><span>We haven't built one yet.</span></div>
-        <div class="status-card open"><strong>Player feedback</strong><span>No one has tried the game yet.</span></div>
-        <div class="status-card open"><strong>Price</strong><span>We haven't picked one or tested sales.</span></div>
+    <section class="chapter" id="research">
+      <div class="section-head"><p class="eyebrow">08 · Research &amp; automation</p><h2>Four ways to improve the network</h2><p>Trust opens research options. Credits pay for the upgrades you choose, and many improvements apply to one terminal at a time.</p></div>
+      <div class="branch-list">
+        <article><span>01</span><div><h3>Passenger Flow</h3><p>Shorten service time, improve gate capacity or protect step-free routes. Pair a faster desk with a useful queue layout.</p></div></article>
+        <article><span>02</span><div><h3>Commerce</h3><p>Improve concession service, parcel handling and stock capacity. A second market lane can help when optional requests pile up.</p></div></article>
+        <article><span>03</span><div><h3>Automation</h3><p>Set queue and gate policies, increase dispatch capacity and automate stock transfers. Stock Runner moves owned stock toward your chosen level. You still buy the supplies.</p></div></article>
+        <article><span>04</span><div><h3>Network</h3><p>Open east wings, improve demand forecasts and coordinate stock planning across commissioned stops.</p></div></article>
       </div>
-      <div class="split" style="margin-top:18px">
-        <article class="card"><h3>What looking at other games told us</h3><p>We borrowed ideas and questions from other games and player comments. That doesn't tell us whether people will like this one.</p></article>
-        <article class="card"><h3>What we'd do next</h3><p>Build one shift and ask a few people to try it. Find out if they understand what to do and enjoy the choices before we decide how much more to make.</p></article>
+      <div class="modes">
+        <div><strong>Focus</strong><span>Manage this terminal live.</span></div>
+        <div><strong>Automated</strong><span>Run its saved layout and policies.</span></div>
+        <div><strong>Standby</strong><span>Hold the stop out of the cycle. It earns nothing.</span></div>
       </div>
+      <p class="section-end">After Tinbell is commissioned, choose a contract and one focus terminal for a three-minute Network Cycle. Other commissioned stops can run automatically or stay on standby. You can inspect their results, then adjust their plans between cycles.</p>
     </section>
 
-    <section id="review">
-      <div class="section-heading"><div><div class="label">08 · What do you think?</div><h2>Could you see yourself playing—or making—this?</h2><p class="subhead">We've picked the idea and the look. Before we build anything big, I'd like your honest take on the game and the first small version.</p></div></div>
+    <section class="chapter" id="places">
+      <div class="section-head"><p class="eyebrow">09 · The five locations</p><h2>Each landing changes the problem</h2><p>The Unity scene views below show the current visual foundation. The locations share a Gothic harbor kit, with different landmarks and routes.</p></div>
+      <div class="locations">
+        <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/tinbell.webp" alt="Unity view of Tinbell Pier and its bell arch" loading="lazy"></figure><div><p class="eyebrow">01 · First Bell</p><h3>Tinbell Pier</h3><p>A calm, open quay with an amber beacon and a single gate. Learn ticket flow, optional concessions, transfers and the first rain forecast. Add service points as traffic grows.</p></div></article>
+        <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/slate.webp" alt="Unity scene view of the Slate Steps terminal" loading="lazy"></figure><div><p class="eyebrow">02 · Echo Stair</p><h3>Slate Steps</h3><p>Stone steps and two fixed piers divide the concourse. Compare routes around them, keep the ramp clear and use priority calls or queue policies for transfers.</p></div></article>
+        <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/gull.webp" alt="Unity scene view of the Gull Market terminal" loading="lazy"></figure><div><p class="eyebrow">03 · Lantern Exchange</p><h3>Gull Market</h3><p>Amber quay lamps mark a market landing with parcel shelves. Manage finite stock and parallel service, then decide whether a second gate helps the two departures.</p></div></article>
+        <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/driftwood.webp" alt="Unity scene view of the exposed Driftwood Quay terminal" loading="lazy"></figure><div><p class="eyebrow">04 · Veil Crossing</p><h3>Driftwood Quay</h3><p>An exposed boardwalk sits between dark water and distant haze. Cover useful paths against rain delays while keeping access clear. Weather and stock planning now compete for space and Credits.</p></div></article>
+        <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/lantern.webp" alt="Unity scene view of the Lantern Harbor terminal" loading="lazy"></figure><div><p class="eyebrow">05 · Last Beacon</p><h3>Lantern Harbor</h3><p>A split lantern tower marks the regional endpoint. Two gate approaches and converging passenger needs bring the network’s services together in the final act.</p></div></article>
+      </div>
+      <p class="caption-note">Unity scene captures · Tinbell is the most recently reviewed scene. The other views are earlier production scene captures.</p>
+    </section>
+
+    <section class="chapter" id="variety">
+      <div class="section-head"><p class="eyebrow">10 · Variety</p><h2>Different arrivals, different decisions</h2></div>
       <div class="split">
-        <article class="card"><h3>During a shift</h3><p>Would you enjoy setting up a stop and seeing if everyone catches their ferry?</p></article>
-        <article class="card"><h3>As it grows</h3><p>Does running one busy stop while your plans handle the others sound fun?</p></article>
-        <article class="card"><h3>The big challenge</h3><p>Would keeping all five stops going together feel satisfying, or like too much?</p></article>
-        <article class="card"><h3>The first version</h3><p>Is one short shift a good first thing to build? What would you change?</p></article>
+        <div class="prose"><p>Some parties need several services in order. Others have optional requests. Transfers can have tight cutoffs, and step-free routes must remain open. A crowded desk, an exposed path or two departures can each change the best plan.</p><p>Regional Connection brings lighter traffic, Market Transfer puts more pressure on stock, and Weather Rush brings a coastal squall. A storm can make shelter more valuable than another counter. Check the report to see which delay actually mattered.</p></div>
+        <div class="prose"><p>After the campaign, 12 challenges add restrictions such as a single gate, limited stock or no automation. Three bounded free-play templates let you try different passenger mixes and intensity levels. These modes keep local results without paying campaign rewards.</p><p>Replay is a chance to improve a result or recover unclaimed mastery. A missed departure never destroys the terminal or puts you in debt.</p></div>
       </div>
     </section>
 
-    <section id="documents">
-      <div class="section-heading"><div><div class="label">Want to know more?</div><h2>Here are the full rules and plans.</h2></div></div>
-      <ul class="link-list">
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md">The full rules, with the numbers</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/MASTER_GAME_DESIGN.md">The complete design</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/GAME_OVERVIEW.md">A short written overview</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/PARTNER_DECISION.md">The questions we're deciding together</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/FIRST_VERTICAL_SLICE.md">The first version we'd build</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/ART_DIRECTION_BIBLE.md">How the game should look</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/ASSET_PROVENANCE.md">Where the images came from</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/GAME_FEEL_SPECIFICATION.md">How actions should look and feel</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/VISUAL_PROGRESSION_SPECIFICATION.md">How stations change as they grow</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/COLOR_AND_LIGHTING_BIBLE.md">Colors and lighting</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/ARCHITECTURAL_KIT_SPECIFICATION.md">Building pieces</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/CHARACTER_DESIGN_GUIDE.md">Spirits and passengers</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/SPECTRAL_VESSEL_DESIGN.md">Ferry designs</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/MATERIAL_AND_SHADER_SPECIFICATION.md">How buildings and objects should look</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/Visual_References/VISUAL_REFERENCE_INDEX.md">The art references</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/FIRST_UNITY_REFERENCE_SCENE.md">Plan for the first scene</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/10_Asset_Requirements/ASSET_MANIFEST.csv">The asset list</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/AUDIO_DESIGN.md">Sounds and music</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/05_Economy_and_Balancing/ECONOMY_AND_BALANCING.md">How the money and upgrades work</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md">The missions and what they unlock</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/13_Production_Planning/PRODUCTION_ROADMAP.md">The development plan</a></li>
-        <li><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/14_Quality_Assurance/QA_AND_TESTING_PLAN.md">How we'll test it</a></li>
-      </ul>
+    <section class="chapter" id="art">
+      <div class="section-head"><p class="eyebrow">11 · Art direction</p><h2>Spectral River Harbor</h2><p>Angular, atmospheric 3D gives the harbor a distinctive Gothic silhouette. Broad stone planes and warm timber ground the scene. Small cyan signals and amber lanterns guide the eye.</p></div>
+      <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/terminal-concept.webp" alt="Approved concept direction for the Gothic harbor terminal and spectral ferry" loading="lazy"><figcaption><span>Concept art</span> The target for shapes, materials and atmosphere.</figcaption></figure>
+      <div class="palette" aria-label="Spectral River Harbor palette">
+        <div><i style="--swatch:#101c29"></i><strong>Underworld Navy</strong><span>#101C29</span></div>
+        <div><i style="--swatch:#233842"></i><strong>Dark Slate</strong><span>#233842</span></div>
+        <div><i style="--swatch:#52676e"></i><strong>Weathered Stone</strong><span>#52676E</span></div>
+        <div><i style="--swatch:#23cfcb"></i><strong>Spectral Cyan</strong><span>#23CFCB</span></div>
+        <div><i style="--swatch:#efac50"></i><strong>Lantern Amber</strong><span>#EFAC50</span></div>
+        <div><i style="--swatch:#a86b3d"></i><strong>Aged Bronze</strong><span>#A86B3D</span></div>
+      </div>
+      <div class="split prose">
+        <div><h3>Built from harbor shapes</h3><p>Pointed arches and buttresses take inspiration from <a href="https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/history/significance/">Whitby Abbey</a> and the waterfront facade of <a href="https://palazzoducale.visitmuve.it/en/building-and-history/">Venice’s Doge’s Palace</a>. Working quays, bridges and boatyards inform the timber decks and slender ferries. The designs remain original to this world.</p></div>
+        <div><h3>Readable from above</h3><p>Wisp-like spirits, cloaked souls and antlered guides have distinct silhouettes. A fixed elevated view keeps the floor and gates visible. Dark water carries broken cyan reflections, while lantern pools warm the stone. The interface uses clear labels, shapes and route lines alongside color.</p></div>
+      </div>
+      <div class="detail-images">
+        <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/architecture.webp" alt="Unity study of the Tinbell Gothic portal and lanterns" loading="lazy"><figcaption>Unity study · Architecture and materials</figcaption></figure>
+        <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/spirits.webp" alt="Unity study of wisp, cloaked and antlered spirits" loading="lazy"><figcaption>Unity study · Spirit silhouettes</figcaption></figure>
+        <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/ferry.webp" alt="Unity study of the covered spectral ferry" loading="lazy"><figcaption>Unity study · Covered ferry</figcaption></figure>
+      </div>
+      <p class="section-end">The visual target keeps water movement slow and ferry wakes local. Spirits use small, readable gestures for walking, waiting, serving and boarding. Brief effects mark a real change, such as a lantern lighting when a fixture is placed.</p>
+    </section>
+
+    <section class="chapter" id="feel">
+      <div class="section-head"><p class="eyebrow">12 · Game feel</p><h2>Small moments that make the harbor respond</h2></div>
+      <div class="split">
+        <div class="prose"><p>A placed fixture rises into view and its lantern lights. An upgraded gate gains bronze details. A service cue, a short boarding chime and a brief resource update confirm what happened. Ferry wakes and moving spirits bring the river to life.</p><p>Music starts with a sparse harbor motif and grows into a small ensemble across the route. Soft water, ropes and distant wind sit behind clear event sounds. Milestones get a short, warmer variation.</p></div>
+        <figure class="video-figure">
+          <video controls preload="none" poster="design/17_Game_Presentation/outputs/partner-site-media/tinbell.webp" width="960" height="540" aria-label="Tinbell Unity presentation demonstration with audio">
+            <source src="design/17_Game_Presentation/outputs/partner-site-media/tinbell-demo.mp4" type="video/mp4">
+            <track kind="captions" src="design/17_Game_Presentation/tinbell-demo.en.vtt" srclang="en" label="English">
+            Your browser does not support video. <a href="design/17_Game_Presentation/outputs/partner-site-media/tinbell-demo.mp4">Open the recording</a>.
+          </video>
+          <figcaption><span>Unity demo · 18 seconds</span> Staged construction, service, ferry and upgrade cues with sound. Use the player controls to listen.</figcaption>
+        </figure>
+      </div>
+      <p class="section-end">These effects follow visible events. Labels and icons keep the same information available with sound muted or motion reduced.</p>
+    </section>
+
+    <section class="chapter" id="endgame">
+      <div class="section-head"><p class="eyebrow">13 · The endgame</p><h2>The Coastal Service Charter</h2><p>The final challenge asks whether your five crossings can work together. Across five successive cycles, you focus on a different terminal each time while the other four run their saved automated policies.</p></div>
+      <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/charter-concept.webp" alt="Concept art of the developed five-stop spectral river network" loading="lazy"><figcaption><span>Concept art</span> The intended scale and atmosphere of the connected harbor.</figcaption></figure>
+      <div class="charter-route" aria-label="Charter focus rotates through all five terminals">
+        <span>Tinbell</span><span>Slate</span><span>Gull</span><span>Driftwood</span><span>Lantern</span>
+      </div>
+      <div class="prose"><p>All five stops operate in every cycle. Plan stock, layouts and policies between shifts. During each shift, intervene at the focus stop. The result combines on-time travelers across the five cycles and checks each terminal’s performance. Gold also requires valid step-free routes throughout.</p><p>The intended payoff is a fully connected route, a completed five-part result and a brief musical and visual celebration. Afterward you can run more Network Cycles, improve your best Charter result or take on the extra challenges.</p></div>
+      <figure class="map-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/network.webp" alt="Unity route-map scene showing the five named terminals connected along the river" loading="lazy"><figcaption><span>Unity · route-map scene</span> The current presentation of the five-stop route.</figcaption></figure>
+    </section>
+
+    <section class="chapter" id="progress">
+      <div class="section-head"><p class="eyebrow">14 · Current development</p><h2>What is taking shape in Unity</h2><p>The audiovisual foundation is underway. Tinbell’s reference scene is ready for owner review. Its art still awaits final approval. The scenes and demo cues do not yet implement the full game’s economy, schedules, saving or simulation.</p></div>
+      <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/tinbell.webp" alt="Actual Unity capture of the current Tinbell Pier reference scene, showing the gate, spirits and ferry" loading="lazy"><figcaption><span>Unity · current Tinbell reference</span> Actual scene view with a presentation HUD and staged passengers.</figcaption></figure>
+      <div class="split prose"><div><h3>In place</h3><p>Reusable harbor structures, floor and water materials, service fixtures, spirit variants, ferry presentation, lighting, a sample HUD and original audio cues. Five terminal scenes and a separate route-map scene provide a visual starting point.</p></div><div><h3>Next milestones</h3><p>Review and refine the reference art and audio mix, connect presentation events to the partner’s gameplay systems, then build a playable Tinbell shift. Later work includes network integration, accessibility checks and performance review on target hardware.</p></div></div>
+    </section>
+
+    <section class="chapter" id="plan">
+      <div class="section-head"><p class="eyebrow">15 · Shared development</p><h2>Two sides of the same game</h2></div>
+      <div class="split">
+        <div class="prose"><h3>Audiovisual production</h3><p>We build the models, environments, textures, materials and shaders. We prepare characters, animation, visual effects, sound, music and interface assets, then assemble reusable prefabs and Unity scenes.</p></div>
+        <div class="prose"><h3>Gameplay integration</h3><p>Our development partner implements the simulation, routing, economy, progression and saves, and connects those systems to the prepared scenes and presentation events. Together we review playable shifts and refine the experience.</p></div>
+      </div>
     </section>
   </main>
-
-  <footer class="footer"><div class="wrap"><p><strong>Last Stop Market</strong> is a working title. These pictures are concept art, and the graphics explain how the planned systems work. None of them are game footage. The <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md" style="color:#f3c878">full game plan</a> has the exact rules.</p></div></footer>
+  <footer class="site-footer">
+    <div><strong>Last Stop Market</strong><p>Shared game vision · Spectral River Harbor</p></div>
+    <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/MASTER_GAME_DESIGN.md">Technical design documentation ↗</a>
+    <a href="#game">Back to the beginning ↑</a>
+  </footer>
+  <script>
+    const contents = document.querySelector('.contents');
+    contents.addEventListener('click', event => {
+      if (event.target.closest('a')) contents.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && contents.open) {
+        contents.open = false;
+        contents.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', event => {
+      if (!contents.contains(event.target)) contents.open = false;
+    });
+  </script>
 </body>
 </html>
