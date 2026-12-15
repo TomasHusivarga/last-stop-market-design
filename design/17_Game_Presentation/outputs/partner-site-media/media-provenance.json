@@ -1,0 +1,93 @@
+{
+  "harbor.webp": {
+    "source": "spectral-river-harbor-key-art-01.png",
+    "kind": "selected concept art"
+  },
+  "terminal-concept.webp": {
+    "source": "spectral-river-harbor-terminal-concept-02.png",
+    "kind": "selected concept art"
+  },
+  "charter-concept.webp": {
+    "source": "spectral-river-harbor-charter-finale-03.png",
+    "kind": "selected concept art"
+  },
+  "tinbell.webp": {
+    "source": "SCN_Tinbell_Pier_1920x1080.png",
+    "kind": "saved scene Assets/Scenes/SCN_Tinbell_Pier.unity",
+    "report": "full-game/capture-report.json"
+  },
+  "fixtures.webp": {
+    "source": "SCN_Tinbell_Pier_Fixture_Detail.png",
+    "kind": "saved scene detail Assets/Scenes/SCN_Tinbell_Pier.unity",
+    "report": "full-game/capture-report.json"
+  },
+  "spirits.webp": {
+    "source": "SCN_Tinbell_Pier_Passenger_Detail.png",
+    "kind": "saved scene detail Assets/Scenes/SCN_Tinbell_Pier.unity",
+    "report": "full-game/capture-report.json"
+  },
+  "ferry.webp": {
+    "source": "SCN_Tinbell_Pier_Vessel_Detail.png",
+    "kind": "saved scene detail Assets/Scenes/SCN_Tinbell_Pier.unity",
+    "report": "full-game/capture-report.json"
+  },
+  "architecture.webp": {
+    "source": "SCN_Tinbell_Pier_1920x1080.png",
+    "kind": "crop of saved scene Assets/Scenes/SCN_Tinbell_Pier.unity at 1920 × 1080 reference coordinates",
+    "report": "full-game/capture-report.json",
+    "crop_at_1920x1080": [
+      350,
+      130,
+      1230,
+      555
+    ]
+  },
+  "slate.webp": {
+    "source": "SCN_Slate_Steps_1920x1080.png",
+    "kind": "saved scene Assets/Scenes/SCN_Slate_Steps.unity",
+    "report": "full-game/capture-report.json"
+  },
+  "gull.webp": {
+    "source": "SCN_Gull_Market_1920x1080.png",
+    "kind": "saved scene Assets/Scenes/SCN_Gull_Market.unity",
+    "report": "full-game/capture-report.json"
+  },
+  "driftwood.webp": {
+    "source": "SCN_Driftwood_Quay_1920x1080.png",
+    "kind": "saved scene Assets/Scenes/SCN_Driftwood_Quay.unity",
+    "report": "full-game/capture-report.json"
+  },
+  "lantern.webp": {
+    "source": "SCN_Lantern_Harbor_1920x1080.png",
+    "kind": "saved scene Assets/Scenes/SCN_Lantern_Harbor.unity",
+    "report": "full-game/capture-report.json"
+  },
+  "network.webp": {
+    "source": "SCN_Harbor_NetworkMap_1920x1080.png",
+    "kind": "saved scene Assets/Scenes/SCN_Harbor_NetworkMap.unity",
+    "report": "full-game/capture-report.json"
+  },
+  "tinbell-base.webp": {
+    "source": "frame_000000.png",
+    "kind": "recorded Tinbell progression stage 0, frame 0",
+    "report": "20261215-204023-9a3f3607/capture-report.json"
+  },
+  "tinbell-wing-one.webp": {
+    "source": "frame_000012.png",
+    "kind": "recorded Tinbell progression stage 1, frame 12",
+    "report": "20261215-204023-9a3f3607/capture-report.json"
+  },
+  "tinbell-wing-two.webp": {
+    "source": "frame_000024.png",
+    "kind": "recorded Tinbell progression stage 2, frame 24",
+    "report": "20261215-204023-9a3f3607/capture-report.json"
+  },
+  "tinbell-demo.mp4": {
+    "source": "tinbell-playmode.mp4",
+    "kind": "legacy Tinbell sound demonstration"
+  },
+  "harbor-presentation.mp4": {
+    "source": "20261215-204023-9a3f3607/capture-report.json",
+    "kind": "silent staged scene and vessel presentation"
+  }
+}
