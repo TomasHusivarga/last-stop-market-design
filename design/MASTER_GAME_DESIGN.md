@@ -14,7 +14,15 @@
 
 The player fantasy is to become the practical operator whose small improvements reconnect crossings along a spectral river. Growth is visible in the route map, each terminal's fixtures and queues, the range of spirit travelers' needs, and how much of a shift can run automatically. The game progresses when the player starts and completes operations; there is no idle, offline, wall-clock, or unattended earnings.
 
-**30-second pitch:** Reconnect a lost afterlife ferry crossing one busy shift at a time. Lay out each terminal, stock what its travelers need, automate the queues that keep tangling, and step in with limited dispatch orders when two scheduled departures compete for the same gate. Every new pier changes the problem you have to solve.
+**30-second pitch:** You run the ferries between five afterlives. A little ghost in a heavy fur collar is still waiting for a ticket. The boat for the snowy fjord leaves in seconds. Can you get them aboard without holding up everyone else? Each shift teaches you where to put the next counter, which queue to automate and when to step in yourself.
+
+### How you know where a spirit belongs
+
+A spirit arrives with a passage already booked. Their travel gear tells you where they are going. Their passenger profile tells you what they need before they can leave. Two spirits bound for the same shore might need completely different things. One heads straight for tickets while the other needs transfer information first.
+
+Match the symbol on the travel gear to the departure board and ferry. Select a sailing to pick out its parties and see who still needs help. A legal Reroute can shorten the walk or change the gate. A Priority Call can move a waiting party forward. Neither changes the booked crossing. On a miss, the report shows where the time went. On success, the party's symbol lights on the ferry as it leaves.
+
+The [five shores and crossing rules](07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) are the D-053 design target. The schedule remains the source of truth. This adds a visible purpose to dispatch decisions without a manual sorting step or a second economy. Destination models and matching feedback still need implementation and player testing.
 
 | Target | Provisional design target |
 |---|---|
@@ -164,7 +172,7 @@ The twelve challenges are: One Queue Only, Straight to the Gate, Four Moves to C
 
 ## 10. Art, audio, and interface direction
 
-**Spectral River Harbor is the selected creative direction.** The setting is a supernatural transport network across a mysterious afterlife river. Its visual language is stylized, angular, atmospheric Gothic maritime 3D: dark slate and weathered stone, aged timber and bronze, cyan/teal spirit light, and restrained warm amber lanterns. It should feel mysterious and humane, not horror-led, like a generic mobile-management game, or like a plastic miniature diorama. The direction changes presentation only; existing management, economy, progression, automation, IDs, layouts, and technical contracts remain authoritative.
+**Spectral River Harbor** connects five imagined afterlives in a timeless, premodern world. Tinbell opens on a Greek-inspired cypress coast. Slate Steps descends into a Maya-inspired forest sinkhole. Gull Market spreads across an Egyptian-inspired river delta. Driftwood shelters beneath a Norse-inspired winter fjord. Lantern Harbor ends the journey among Japanese-inspired maple islands. Each port has its own skyline, boat construction, weather treatment, soundscape and visible upgrade path. The whole game shares the painted finish, angular silhouettes, mint spirit light, warm lamps and luminous river of the original concept set. D-053 replaces the requirement to repeat one Gothic building kit across all five shores.
 
 Keep one fixed elevated three-quarter orthographic gameplay camera and the authored 12×8 board with only the purchased 14×8 and 16×8 expansions. Large silhouettes, service fronts, boarding gates, routes, passengers, and continuous step-free paths must remain readable at gameplay scale. Use shape, icon, pattern and labels alongside color; reserve the strongest emission for meaningful states and committed events. Concepts may guide mood and composition, but they are not gameplay screenshots, exact layouts, Unity-render evidence, or production-approved assets. The supplied production sheet is an internal visual authority and is not included in the public mirror.
 

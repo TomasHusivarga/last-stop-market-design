@@ -10,6 +10,12 @@ Keep the reference's clear cyan spectral read, angular low-poly construction, an
 
 At the fixed elevated three-quarter orthographic camera, default zoom must frame the entire 12x8 hall and every gate; expanded halls reach 16x8. Design against the full-board view at 1280x720 as well as close inspection. A person should read through one strong head/upper-body shape and one broad accessory or drape mass, not thin detail. The wisp may be shorter and more compact than the other families, while staying within the existing 1.55-1.95 m character-height target. Keep the three silhouettes distinguishable when rendered small and in monochrome. Avoid narrow antlers, filigree, dangling particles, or details that merge into route overlays.
 
+## Destination variants · D-053
+
+Read the [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) before modeling. Keep the Wisp, Cloaked Soul and Antlered Guide recognizable under five removable travel sets. Change the outer shape through a mantle, cape, pleats, collar or back panel. Give the Wisp a smaller matching fin or hood edge. Leave eyes, antlers, service props, hands and mobility aids clear. Keep both members of a family on the same booking.
+
+The travel set communicates the booked shore. The existing profile, build and aid remain independent. Reuse the rig, animations and material slots wherever possible. Test all fifteen silhouette and destination combinations in motion and at board scale. Show a large symbol and written shore name on focus, with separate service and deadline cues. Avoid a crowd of floating labels. Use a static highlight for reduced motion.
+
 ## Silhouette families and build variants
 
 | Family | Primary shape | Production notes |

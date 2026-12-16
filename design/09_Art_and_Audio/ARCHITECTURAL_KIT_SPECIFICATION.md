@@ -2,7 +2,7 @@
 
 **Scope:** Modular terminal architecture for the five authored Last Stop Market terminals.
 
-**Direction status:** This document applies the selected Spectral River Harbor direction for architectural kit planning: supernatural crossings in the afterlife, angular stylized low-poly Gothic maritime forms, deep navy/slate/stone, spectral cyan/teal, and warm amber. It does not approve any generated or modeled asset, production schedule, or Unity integration. The [Art Direction Bible](ART_DIRECTION_BIBLE.md) is the governing visual authority.
+**Direction status:** This document applies the selected Spectral River Harbor direction for architectural kit planning: supernatural crossings in the afterlife, five premodern regional building traditions, shared modular dimensions, spectral cyan/teal, and warm amber. It does not approve any generated or modeled asset, production schedule, or Unity integration. The [Art Direction Bible](ART_DIRECTION_BIBLE.md) is the governing visual authority.
 
 **Evidence status:** Design and geometry targets below are authored or provisional as individually labeled. No kit asset described here has been produced, imported, or runtime-validated.
 
@@ -12,7 +12,7 @@ The harbor is a calm, uncanny public transport network: spirits arrive, register
 
 | Visual layer | Direction |
 |---|---|
-| Primary forms | Angular, low-poly Gothic maritime construction: pointed arch profiles, clustered columns, stepped buttresses, heavy stone piers, compact towers, timber decking, simple canopy planes. Prefer a few large readable planes and strong silhouettes over dense ornament. |
+| Primary forms | Follow the [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules). Share dimensions and attachments across colonnades, stepped terraces, sandstone pylons, timber shelters and tiled pavilions. Treat Gothic modules below as legacy options. |
 | Shared palette | Deep navy for water and distant mass; slate and cool stone for structure; weathered timber and restrained oxidized bronze for dock hardware; spectral cyan/teal for spirits and supernatural signals; warm amber for practical lanterns and selected critical operations. Never encode a required state by hue alone. |
 | Surface response | Matte, slightly worn stone; dark painted or aged timber; restrained bronze; spectral effects limited to compact emissive elements. Keep structural meshes opaque. Reserve transparency for windows, water, route overlays, and small effects under the existing art requirements. |
 | Silhouette priority | At default fixed elevated three-quarter orthographic view, the floor outline, entrance, service fixtures, Gate A/B, accessible route, and queue state read first. Towers, shrine, ruins, and roof ornament sit at the perimeter or background. |

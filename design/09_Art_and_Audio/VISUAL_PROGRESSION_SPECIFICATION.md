@@ -17,7 +17,7 @@ Follow the [Master Game Design](../MASTER_GAME_DESIGN.md), [Art Direction Bible]
 
 ## Approved setting: Spectral River Harbor
 
-Use the approved Spectral River Harbor direction: a stylized afterlife ferry network with angular low-poly Gothic maritime architecture, deep navy/slate/stone, spectral cyan/teal water and restrained warm amber lantern light. The atmosphere is uncanny and welcoming, never horror or cozy-market shorthand. The five existing locations retain their authored IDs, names, order, layouts and service rules; their landmarks and architectural silhouettes distinguish them within one modular kit.
+Keep the painted surfaces, spectral current and warm welcome from the approved Spectral River Harbor concepts. Follow [D-053](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) for distinct premodern landscapes and architecture. All five locations retain their IDs, names, order, layouts and service rules.
 
 Follow [Architectural Kit Specification](ARCHITECTURAL_KIT_SPECIFICATION.md), [Color and Lighting Bible](COLOR_AND_LIGHTING_BIBLE.md), [Spectral Vessel Design](SPECTRAL_VESSEL_DESIGN.md), and the [Visual Reference Index](Visual_References/VISUAL_REFERENCE_INDEX.md). The external game screenshots supply transferable questions only; do not copy source imagery or distinctive designs. The supplied production reference establishes direction, not asset approval or runtime validation.
 
@@ -25,13 +25,13 @@ Render authored grid, coordinates, routes, labels, and interface from data. Refe
 
 ## Five location identities
 
-| Existing location | Afterlife-river landmark and atmosphere | Modular Gothic treatment |
+| Existing location | Afterlife-river landmark and atmosphere | Local architecture and growth |
 |---|---|---|
-| Tinbell Pier (`tinbell`) | The First Bell, a compact bell arch above the departure quay; quiet, open water and a single amber beacon establish the crossing. | Low pointed entry arch, narrow slate piers, dark timber ticket shelter, simple iron route board. Keep the starter hall open and its one gate immediately legible. |
-| Slate Steps (`slate-steps`) | The Echo Stair, a stepped river landing where pale spectral reflections gather beneath the upper concourse. | Paired buttresses and two fixed structural piers divide sightlines; frame a broad step-free central aisle with a continuous ramp/landing read. Cool stone and small amber wayfinding lights distinguish policy and transfer flows. |
-| Gull Market (`gull-market`) | The Lantern Exchange, a chain of amber quay lamps reflected in the river beside the parcel landing. | Reuse the pointed-arch hall and ironwork; add a modular market aisle, two fixed parcel shelves and readable stock staging. The second market lane and inactive Gate B stay clearly functional states, not decorative architecture. |
-| Driftwood Quay (`driftwood-quay`) | The Veil Crossing, where spectral mist and rain sit beyond the exposed center route. | Exposed slate crossing, weathered timber edges, storm glazing and restrained covered-walkway modules. Keep all exposed-cell and step-free route markings visible; rain never implies slippery movement or extra hazards. |
-| Lantern Harbor (`lantern-harbor`) | The Last Beacon, a tall split lantern tower visible beyond the fifth terminal and the convergence point of the route. | The same modular kit arranged around two separated authored gate approaches, split departure boards and the network dispatch focal point. Distinction comes from silhouette and composition, not a larger playable footprint or new service rule. |
+| Tinbell Pier (`tinbell`) | The First Bell, a compact bell arch above the departure quay; quiet, open water and a single amber beacon establish the crossing. | Greek-inspired cypress coast. Grow a limestone bell portico into a shaded colonnade. Keep the starter hall open and its one gate immediately legible. |
+| Slate Steps (`slate-steps`) | The Echo Stair, a stepped river landing where pale spectral reflections gather beneath the upper concourse. | Maya-inspired forest sinkhole. Reveal planted limestone terraces behind the hall. Two fixed structural piers divide sightlines; frame a broad step-free central aisle with a continuous ramp/landing read. Cool stone and small amber wayfinding lights distinguish policy and transfer flows. |
+| Gull Market (`gull-market`) | The Lantern Exchange, a chain of amber quay lamps reflected in the river beside the parcel landing. | Egyptian-inspired river delta. Extend linen shade between sandstone pylons over a market aisle with two fixed parcel shelves and readable stock staging. The second market lane and inactive Gate B stay clearly functional states, not decorative architecture. |
+| Driftwood Quay (`driftwood-quay`) | The Veil Crossing, where spectral mist and rain sit beyond the exposed center route. | Norse-inspired fjord. Grow carved timber shelters along the exposed crossing beneath distant snowy ridges. Keep all exposed-cell and step-free route markings visible; rain never implies slippery movement or extra hazards. |
+| Lantern Harbor (`lantern-harbor`) | The Last Beacon, a tall split lantern tower visible beyond the fifth terminal and the convergence point of the route. | Japanese-inspired maple inlet. Light each timber pavilion as its gate comes into service. A distant arched bridge frames the split beacon and separate departure boards. Distinction comes from silhouette and composition, not a larger playable footprint or new service rule. |
 
 These are perimeter landmarks and atmospheric backdrops. They do not occupy, block, or create playable cells, destinations, routes or fixtures. The existing fixed elevated three-quarter camera, full-floor default framing and authored coordinates remain controlling. A 12×8 hall may have a broader distant skyline than an expanded hall, but only authored expansion changes the functional board.
 
@@ -134,7 +134,7 @@ All timings and animation choices are proposals. Provide Skip at all times. With
 Build progression from a small data-driven set of reusable presentations:
 
 - Shared 12×8 grid/floor set plus east extension states for 14×8 and 16×8; legal-cell and functional slot overlays are data-driven.
-- One Spectral River Harbor Gothic maritime module family with five landmark silhouettes; keep structures outside authored operational cells and do not make five unrelated kits. Fixture silhouettes follow the [Art Direction Bible](ART_DIRECTION_BIBLE.md); data determines placement and availability.
+- Share the grid, sockets and fixture language across five local architectural sets. Keep structures outside operating cells. Follow the [Art Direction Bible](ART_DIRECTION_BIBLE.md) for readability.
 - Base/expanded footprint states, purchased level count, installed/not-installed fixture state, focus/automated/standby mode, valid/invalid saved policy, weather/exposure, queue/service/gate activity, stock/par/transfer, and report snapshots.
 - Shared visual language for policy states, inventory goods, routes, gates, departure schedules, cycle slots, actual event traces and accessibility labels. Reuse effect-family iconography across per-terminal instances.
 - Remote terminal overview aggregates current simulation entities/events; cap decorative crowd and persistent animation. Backlog B-014 defines the five-terminal/160-person workload to profile before adding crowd or prop density.

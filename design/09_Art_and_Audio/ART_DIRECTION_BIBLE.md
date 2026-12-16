@@ -2,6 +2,10 @@
 
 **Authority:** Approved creative direction for Last Stop Market. This document governs visual style and presentation; it does not authorize changes to gameplay rules. **Production status:** art direction selected; no generated image or asset is thereby approved for production, and no Unity runtime has been visually validated.
 
+## Five shores · D-053
+
+The [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) governs local architecture, landscape, ferries and destination gear. It supersedes earlier requirements for Gothic shapes or a single palette at every terminal. Keep the approved finish, visual hierarchy, shared river, spirits and accessible signal language. Treat the older kit as a construction reference. Keep every shore premodern. At thumbnail size, test whether the coast, sinkhole, delta, fjord and maple inlet can be distinguished with color removed.
+
 ## Evidence and how to use this bible
 
 The private owner-supplied production reference sheet is the primary target for asset-level shape, color relationship, surface and atmosphere. Consult the [visual reference index](Visual_References/VISUAL_REFERENCE_INDEX.md) for current source provenance and extracted principles. Historical architecture is construction inspiration; game screenshots are technique and readability references. Neither is permission to copy protected designs or imagery.
@@ -12,13 +16,13 @@ The owner-approved three-preview concept set locks the shared atmosphere, palett
 
 ## Identity and emotional register
 
-Depict a small, reliable public crossing in a mysterious afterlife river network: Gothic maritime infrastructure, spectral travelers and ferries, and a service that grows into a connected regional hub. The place is uncanny through scale, still water, distant ruins and luminous spirits, yet humane through shelter, clear wayfinding, patient service and warm points of welcome. Mystery must never become threat or horror.
+Depict a small, reliable public crossing in a mysterious afterlife river network: premodern ferry infrastructure, spectral travelers and ferries, and a service that grows into a connected regional hub. The place is uncanny through scale, still water, distant ruins and luminous spirits, yet humane through shelter, clear wayfinding, patient service and warm points of welcome. Mystery must never become threat or horror.
 
-The governing read is **angular, stylized, atmospheric 3D**. Build a tactile low/mid-poly world from broad stone, timber and metal masses, with selective sharp Gothic profiles and controlled emissive accents. The setting should feel authored and inhabitable rather than photoreal, toy-like, corporate, or like a generic mobile management diorama.
+The governing read is **angular, stylized, atmospheric 3D**. Build a tactile low/mid-poly world from broad stone, timber and metal masses, with distinct local rooflines and controlled emissive accents. The setting should feel authored and inhabitable rather than photoreal, toy-like, corporate, or like a generic mobile management diorama.
 
 ## Shape language and silhouettes
 
-- Favor strong, clean silhouettes assembled from simple planar masses. Gothic arches, pointed windows, clustered supports, buttresses, bridge spans and stepped quay walls provide the architectural vocabulary. Repeat a small number of modular forms so each terminal feels built from a coherent kit.
+- Favor strong, clean silhouettes assembled from simple planar masses. Choose local supports, rooflines, bridges and quay edges from the shore table. Repeat a small number of modular forms so each terminal feels built from a coherent kit.
 - Place the largest vertical forms at the perimeter and in the distant skyline. Keep service counters, gate openings, queue paths, passenger groups and access lanes visible from the fixed camera. Remove or hide roofs over the active play floor.
 - Give functional fixtures a manufactured, stable read: counters, registration shrines, parcel handling, queue rails, gates and information points have distinct footprints, access faces and clear tops. Ornament must not disguise which side is used or suggest a different interaction.
 - Spirits use compact, original silhouettes: a simple wisp, a readable cloaked traveler, or a taller guide-like figure. Distinguish gameplay-relevant types with silhouette, posture, accessory or authored indicator, not hue alone. Avoid ordinary plastic miniature humans with a transparency effect pasted over them.

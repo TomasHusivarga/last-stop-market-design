@@ -77,6 +77,28 @@ For representative full-loop tests, include mid/late progression, repeatable Net
 
 Include moderated usability tasks for selecting a useful Queue Marshal policy from its forecast and recovering a campaign from an invalid save. Check that participants understand which checkpoint will load, what progress they will lose, why the current file failed, and how to cancel without damaging files. These are future research tasks; no user testing has occurred.
 
+## Whole dock review
+
+Run this before accepting a new port, changing its layout or camera, adding scenery near a route, or integrating an expansion. A collection of approved props can still make a confusing station. The scene author supplies evidence and a second reviewer traces the journey without an explanation first.
+
+1. **Read the whole place.** Start with a label-free thumbnail. Identify the shore, main landmark, entry, service area, waiting area and way out. Each structure should explain its purpose by its facing, access or connection to another place. Flag blank platforms, duplicate focal points, orphan stairs, bridges to nowhere, unusable doors and decoration mistaken for a gate.
+2. **Walk a real booking.** From the arrival marker trace a ticket-only party, an information-first transfer and a step-free party with the correct fixture approaches. Repeat with a full queue and an intact family. Check the path both on the grid and at the gameplay camera. Benches should face a view or useful information. Stock should sit by the counter it serves. Confirm customer and staff sides are clear.
+3. **Prove the handoff.** Trace the correct sailing from the board to the gate and from the gate to the vessel. Check the symbol, cutoff and selected party before and after a legal reroute. Where the quay is remote from the gate, show a short matching light response at the gate and ferry on confirmed boarding. Never depict an impossible walk, reverse the entry flow or hide a missing connection with a camera cut. Include a missed sailing as a negative case.
+4. **Stress the composition.** Compare 12×8, 14×8 and 16×8 at 720p and 1080p with normal and reduced motion. Check calm, peak crowd, weather, both gate states where available, departure and the return to quiet. Watch for blocked signs, queue overlap, dead space, clipped roofs, inaccessible additions and wings that look detached. Show the previous and new state from the same camera.
+5. **Compare the network.** Line up the five docks at the same scale in color and grayscale. A reviewer should recognize the location and point to each route without relying on hue. Check that the upgraded terminal still feels like the same place. Keep the approved controls and service symbols consistent.
+
+Record the build, terminal, expansion, booking, scene view, observed failure, priority, owner and retest result in the Unity production ledger. Block acceptance on broken connections, unclear destinations, hidden access routes or a misleading boarding result. Keep an unimplemented case open. Recheck the affected paths after a fix and compare the neighboring states.
+
+### First layout audit · 2026-12-16
+
+The existing fixture geometry and step-free validator passed 90 combinations of five terminals, three widths and six campaign waves using each base layout’s starting fixtures. All 144 entrance-to-gate checks passed, including prelaid Gate B paths. These are geometry checks. They do not prove an active second gate, purchased fixture placement or readable boarding.
+
+The saved scenes at Gull Market and Lantern Harbor expose a visual gap. Gates sit across the hall from the visible near-side ferry. A new player could mistake the arrival edge for the boarding queue. Retest the matching gate and vessel signal in a live shift before accepting the layout. The winter shore also needs a distinct silhouette at gameplay scale.
+
+### Design guide review
+
+Read the partner page in order from a new player's perspective. Can the reader explain who they help, a decision during one shift, why the next dock matters and what remains unfinished? Keep a single example consistent across the pitch, rules, site and illustrations. Remove repeated details, check section order and anchor links, distinguish concept, saved scene and playable evidence, and compare narrow and wide layouts. Verify the public copy after syncing. Record open document issues separately from defects observed in Unity.
+
 ## Visual, audiovisual and asset integration QA
 
 Concept images, mockups and authored specifications establish intent; they do not prove that the selected Spectral River Harbor direction works in the actual game camera or runtime. When assets and a scene exist, use the [first Unity reference scene plan](../09_Art_and_Audio/FIRST_UNITY_REFERENCE_SCENE.md), [art direction bible](../09_Art_and_Audio/ART_DIRECTION_BIBLE.md), specialized asset specifications, and [asset acceptance workflow](https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/PUBLIC_RESEARCH_REFERENCES.md) as the acceptance sources.

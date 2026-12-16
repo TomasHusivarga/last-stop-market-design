@@ -8,9 +8,44 @@ The [master design](../MASTER_GAME_DESIGN.md) owns the premise. This document ow
 
 Last Stop Market follows five small ferry terminals along a spectral river in the afterlife. Spirits arrive, register, wait, and board on authored schedules. The player plans each hall, places service and automation fixtures, allocates shared stock, and gets people to scheduled departures. Any visible attendants are ambient background figures with no gameplay role.
 
-The afterlife setting is conveyed through the dark river, distant spectral lights, Gothic maritime silhouettes and restrained lantern warmth. Operations and the changing route map carry the story: Tinbell reopens the first connection; Slate Steps joins school groups and commuters in one concourse; Gull Market adds parcels and market traffic; Driftwood Quay tests operations in coastal rain; Lantern Harbor completes the regional route. The player does not control a walking character or wander the settlements directly.
+The afterlife setting is conveyed through the dark river, distant spectral lights, distinct shore silhouettes and restrained lantern warmth. Operations and the changing route map carry the story: Tinbell reopens the first connection; Slate Steps joins school groups and commuters in one concourse; Gull Market adds parcels and market traffic; Driftwood Quay tests operations in coastal rain; Lantern Harbor completes the regional route. The player does not control a walking character or wander the settlements directly.
 
 The authored campaign route remains Tinbell Pier → Slate Steps → Gull Market → Driftwood Quay → Lantern Harbor. A terminal opens after all six operations in the previous terminal are cleared. Operations have bounded authored schedules and one or two departures; Network Operations run all commissioned terminals on the same fixed 180-second cycle clock. Neither mode simulates an open-water world or pays for paused/closed time.
+
+## Five shores and crossing rules
+
+Each afterlife has a working ferry terminal. The spirits already know where they want to go. The operator makes sure the right people can reach the right sailing in time. A shore is a fictional place inspired by old landscapes and craft traditions. A travel token says where someone is going, never who they are or what they believe.
+
+| Shore and terminal | Recognizable even without color | Travel gear and ticket symbol | First sailing (index 0) | Second sailing (index 1, when scheduled) |
+|---|---|---|---|---|
+| Bell Coast · Tinbell Pier | Greek-inspired crescent headland, ivory portico and tall cypresses | Short folded mantle with a flared bell clasp · bell | Jade Hollow | Maple Isles |
+| Jade Hollow · Slate Steps | Maya-inspired limestone terraces around a forest pool and waterfall | Broad stepped shoulder cape · three steps | Reed Delta | Bell Coast |
+| Reed Delta · Gull Market | Egyptian-inspired sandbanks, reed beds and linen sails between twin pylons | Pleated fan collar · three reeds | Snow Fjord | Jade Hollow |
+| Snow Fjord · Driftwood Quay | Norse-inspired dark timber spur beneath snowy peaks | Thick split fur collar · split peak | Maple Isles | Reed Delta |
+| Maple Isles · Lantern Harbor | Japanese-inspired autumn inlet with two pavilions and an arched bridge | Broad leaf-shaped back panel · maple leaf | Bell Coast | Snow Fjord |
+
+The first sailing goes forward around this ring. The second runs back one shore. This starting timetable is a reversible design choice. A crossing can reach a shore before the player earns the right to manage its terminal. The map can preview that shore in silhouette without granting a playable stop, income or a new operation. Show only scheduled sailings. Never invent a second departure when Gate B opens.
+
+### A shift at Gull Market
+
+In `GULL_05`, commuters and transfer passengers share the 90-second Snow Fjord sailing. The transfer group arrives ten seconds into the shift and needs information before tickets. At 55 seconds day-trippers for Jade Hollow arrive. Parcel customers follow at 72 seconds. Both later groups have until 180 seconds. Their stepped capes let you spot them behind the fur collars.
+
+Select Snow Fjord to see the remaining work for that sailing. If a transfer party is still waiting for information, compare a legal Priority Call now against keeping the order for another queue. After the shift, check whether a better counter position would have saved the order. The small win is seeing the last collar disappear aboard. The longer payoff is watching a crossing that once took constant attention run smoothly while you manage another shore.
+
+### What the simulation owns
+
+- Look up the destination from the operating terminal and the party's assigned departure index. Use the same lookup for the schedule, passenger, vessel, selected route and report in campaign, network, Charter, challenges and free play. Use the layout's owning terminal where a template supplies a layout. Preserve stable party IDs. No new save field, random draw or passenger type is required.
+- The destination is distinct from the current service target and gate. Either eligible gate can serve the same sailing. Display its name, symbol, cutoff and actual gate together. Keep later parties out of the earlier sailing. Only an authoritative boarding event lights the ferry mark. Preserve mandatory services, intact families, FIFO order, capacity, access and existing miss rules.
+- A missed party stays a miss for its booked departure. Show the real delay and a planning suggestion. Never send it to the other shore, strand it permanently, carry it into another wave or charge an extra penalty. Boarding confirms departure. Do not claim a simulated arrival at another terminal.
+- If a booking cannot be resolved, show the original departure time and a neutral ticket, flag the content error in QA and never guess from a model. No cosmetic mismatch can change boarding eligibility.
+
+### When to keep or revise this idea
+
+Compare a plain timetable against the destination treatment at 1280×720, in grayscale and with motion reduced. Test an early single sailing, GULL_05, an active second gate, an intact family and an access traveler. Ask players to identify the next sailing, find a party at risk and explain the result unaided. Compare time and mistakes. Confirm identical commands produce identical boardings, misses and settlement with the visuals disabled. If players confuse the pier with the destination or start sorting every ghost, simplify the marks and labels before adding more detail. No playtest result is claimed.
+
+### Reading the whole dock
+
+The entrance is on the near edge and the boarding gates are across the hall. A boat beside the entrance can make the journey look backwards. The gate is where a spirit checks through to the boat. On confirmed boarding, echo the same ticket shape at the gate and on the ferry, then show the party aboard. Keep the near-side arrivals visually separate. Do not send a party back through the waiting crowd or add a second timed walk. Validate the connection with the [whole dock review](../14_Quality_Assurance/QA_AND_TESTING_PLAN.md#whole-dock-review).
 
 ## Shared terminal geometry
 
@@ -43,7 +78,7 @@ Nominal movement is one cell per four simulation ticks, or one simulated second 
 
 ### Tinbell Pier — First Bell
 
-A compact quay marked by the First Bell, a small Gothic bell arch and a single amber beacon over the river. Its calm spectral water and open sightlines make route length, queue state and the one active gate easy to compare. Weathered timber, slate piers and an uncomplicated ticket shelter establish the shared modular kit. Queue rails, a separate ticket kiosk and stock staging visibly change operations. Tinbell teaches ticket flow, step-free routing, optional concessions, transfer order and the first rain forecast.
+A compact quay marked by the First Bell, an open limestone bell portico and a single amber beacon over the river. Its calm spectral water and open sightlines make route length, queue state and the one active gate easy to compare. Weathered timber, slate piers and an uncomplicated ticket shelter establish the shared modular kit. Queue rails, a separate ticket kiosk and stock staging visibly change operations. Tinbell teaches ticket flow, step-free routing, optional concessions, transfer order and the first rain forecast.
 
 ### Slate Steps — Echo Stair
 
@@ -51,7 +86,7 @@ The Echo Stair is a stepped river landing beneath a stone concourse, with pale s
 
 ### Gull Market — Lantern Exchange
 
-A chain of amber quay lamps reflects beside the parcel landing, forming the Lantern Exchange landmark. The hall adds a market aisle, two fixed parcel shelves and marked stock staging in the same Gothic module family. Painted dock numbers, restrained awnings and parcel cubbies identify service roles without cluttering routes. `GULL_01` unlocks Parcel Pickup requests at campaign wave index 13; the Parcel Locker unlocks at 12 TR for automatic parcel service. Finite stock, optional sales, parallel market service and two departures compete for floor space. Gate B exists in the authored layout but only becomes active when the player installs the second-gate fixture.
+A chain of amber quay lamps reflects beside the parcel landing, forming the Lantern Exchange landmark. The hall adds a market aisle, two fixed parcel shelves and marked stock staging under linen awnings. Painted dock numbers, restrained awnings and parcel cubbies identify service roles without cluttering routes. `GULL_01` unlocks Parcel Pickup requests at campaign wave index 13; the Parcel Locker unlocks at 12 TR for automatic parcel service. Finite stock, optional sales, parallel market service and two departures compete for floor space. Gate B exists in the authored layout but only becomes active when the player installs the second-gate fixture.
 
 ### Driftwood Quay — Veil Crossing
 
@@ -98,7 +133,7 @@ Use the existing result and medal rules: Bronze requires at least 75% network on
 
 ## Related art and production references
 
-- [Architectural Kit Specification](../09_Art_and_Audio/ARCHITECTURAL_KIT_SPECIFICATION.md) — shared Gothic harbor modules, boundaries and authored-grid preservation.
+- [Architectural Kit Specification](../09_Art_and_Audio/ARCHITECTURAL_KIT_SPECIFICATION.md) — shared harbor modules, boundaries and authored-grid preservation.
 - [Color and Lighting Bible](../09_Art_and_Audio/COLOR_AND_LIGHTING_BIBLE.md) — spectral water, amber emphasis and readability hierarchy.
 - [Art Direction Bible](../09_Art_and_Audio/ART_DIRECTION_BIBLE.md) — current shared art direction and production visual contract.
 - [Spectral Vessel Design](../09_Art_and_Audio/SPECTRAL_VESSEL_DESIGN.md) — vessel silhouette and event-bound presentation.
