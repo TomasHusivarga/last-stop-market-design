@@ -6,6 +6,10 @@ Last Stop Market is an active incremental-management game about operating an isl
 
 The [master design](../MASTER_GAME_DESIGN.md) owns the product premise. [GAMEPLAY_SYSTEMS](../04_Gameplay_Systems/GAMEPLAY_SYSTEMS.md) and [economy.json](../05_Economy_and_Balancing/data/economy.json) own simulation and economy rules. [content_database.json](content_database.json) is authoritative for authored operation and challenge data.
 
+## Campaign perk progression
+
+[Lantern Lines](LANTERN_LINES.md) owns the 60 optional perks, build examples, timing, integration rules and playtest gates. Each first clear adds one point. Master three distinct operations at a terminal to add one more there. New tiers open at 1, 4, 8, 13, 19 and 24 clears. The last six operations let players try the specialties before the Charter. Paid research remains separate.
+
 ## Progression dependency map
 
 ```mermaid

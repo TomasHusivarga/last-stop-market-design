@@ -130,6 +130,10 @@ Trust unlocks research; Credits buy its installation. The four branches are Pass
 
 Automation never changes authored arrival times, service order, boarding cutoffs, or accessibility requirements. Policies have explicit priorities and deterministic tie-breaks. The player can override a policy with a dispatch order; an override does not permanently rewrite the policy.
 
+### Lantern Lines · campaign perks
+
+[Lantern Lines](06_Progression_and_Content/LANTERN_LINES.md) adds six lines of ten perks alongside paid research. One point per first clear plus one per terminal with three mastered operations yields 30–35 points. Mix lines, choose one of two specialties per line and rebuild for free between shifts. The Charter freezes the build for all five slots. D-052 defines this design extension. Existing economy data, save schemas and simulation results exclude it.
+
 ## 8. Campaign and complete player journey
 
 The campaign is five authored acts of six operations each. Terminal completion opens the next route and commissions its layout into the active network. Each hall begins at 12×8 and can expand twice to 16×8; every added cell and build slot is validated for routes and step-free access. Scale comes from the network map, additional routes and gates, growing local demand, active service systems, passenger mixes and connected terminal policies—not a sprawling free-build city.

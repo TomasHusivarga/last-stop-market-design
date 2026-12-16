@@ -8,6 +8,10 @@
 
 Restore dependable ferry connections across five island terminals by planning layouts, handling passenger and concession flow, and improving operations over thirty authored shifts. After commissioning Tinbell, run deterministic Network Cycles to turn installed service, stock, automation, and expansion into repeatable income across active terminals. A shift succeeds when the required share of travelers boards before its scheduled departure. A campaign operation can always be retried; no failure destroys fixtures, creates debt, or permanently closes a route.
 
+## Lantern Lines · D-052
+
+Use [the perk rules](../06_Progression_and_Content/LANTERN_LINES.md) for the planned campaign and network modifiers. Allocate before committing a plan. Resolve perks in both forecasts and actual events, then show their effects in the report. Treat the existing simulations as the empty-tree baseline until integrated.
+
 ## Core cycle and phases
 
 **System IDs:** `SYS-CORE`, `SYS-SIMULATION`, `SYS-PRESENTATION`, `SYS-PROGRESSION`

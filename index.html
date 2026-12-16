@@ -18,6 +18,7 @@
       <nav class="primary-nav" aria-label="Main navigation">
         <a href="#play">Playing</a>
         <a href="#journey">Progression</a>
+        <a href="#perks">Perk tree</a>
         <a href="#places">Locations</a>
         <a href="#art">Art direction</a>
         <a href="#progress">In production</a>
@@ -28,7 +29,7 @@
           <a href="#game">01 The game</a><a href="#world">02 The world</a>
           <a href="#play">03 A shift</a><a href="#loop">04 Core loop</a>
           <a href="#journey">05 Progression</a><a href="#building">06 Construction</a>
-          <a href="#economy">07 Economy</a><a href="#research">08 Research</a>
+          <a href="#economy">07 Economy</a><a href="#research">08 Research</a><a href="#perks">08a Perk tree</a>
           <a href="#places">09 Locations</a><a href="#variety">10 Challenges</a>
           <a href="#art">11 Art direction</a><a href="#feel">12 Game feel</a>
           <a href="#endgame">13 Endgame</a><a href="#progress">14 Development</a>
@@ -181,6 +182,511 @@
       </div>
       <p class="caption-note">Example cycle · You manage Gull live. Tinbell and Driftwood run saved policies. Slate stays on hold.</p>
       <p class="section-end">For a busy market, pair faster concession service with stock allocated to that stop. Later, Shared Stock Planning helps coordinate supplies across the network while a Stock Runner transfers the goods you already own.</p>
+      <div id="perks" class="section-head" style="margin-top:4rem;scroll-margin-top:6rem">
+        <p class="eyebrow">Lantern Lines · Planned feature</p>
+        <h2>What kind of harbor would you run?</h2>
+        <p>Two people miss the ferry by a second. You could train one ticket desk to handle families faster. Or you could pick Midnight Bell. Each job you finish in the first 30 seconds puts half a second aside for someone cutting it close at the end of the shift.</p>
+      </div>
+      <p class="section-end">You get a point the first time you clear each shift. Get 95% of travelers aboard on three different shifts at the same stop and you earn a bonus point there. That gives you 30 to 35 points for 60 perks. Mix and match as much as you like between shifts. It’s free to change your mind.</p>
+      <p class="section-end">Try it below. Start with six clears to see what you could afford after Tinbell, or leave it at 30 and plan your final build. Each perk costs one point. You can take both paths, then pick one of the two specialties at the bottom of each line.</p>
+      <p><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/06_Progression_and_Content/LANTERN_LINES.md">See every perk and three example builds ↗</a></p>
+      <div id="perk-planner"></div>
+      <script type="application/json" id="perk-data">
+[
+  {
+    "name": "Ticket Hall",
+    "pitch": "Who gets through the desk fastest? Build around families or a steady stream of solo travelers.",
+    "nodes": [
+      {
+        "id": "T1",
+        "name": "Ink Ready",
+        "effect": "The first ticket job at each desk takes 1 second less."
+      },
+      {
+        "id": "T2",
+        "name": "Family Fare",
+        "effect": "Parties of two or more save 1 second on ticketing."
+      },
+      {
+        "id": "T3",
+        "name": "Single File",
+        "effect": "Solo travelers save half a second on ticketing."
+      },
+      {
+        "id": "T4",
+        "name": "One Signature",
+        "effect": "After ticketing a family, the next solo job at that desk saves 1 second."
+      },
+      {
+        "id": "T5",
+        "name": "Next Please",
+        "effect": "A solo ticket job starting immediately after another solo job saves 1 extra second."
+      },
+      {
+        "id": "T6",
+        "name": "Room for Everyone",
+        "effect": "Parties of two or more will wait 5 extra seconds for tickets."
+      },
+      {
+        "id": "T7",
+        "name": "Quick Change",
+        "effect": "After three solo ticket jobs in a row at one desk, its next ticket job takes 2 seconds less. Then restart the count."
+      },
+      {
+        "id": "T8",
+        "name": "Any Size",
+        "effect": "Switching between a solo ticket and a group ticket at one desk saves 1 second on the new job."
+      },
+      {
+        "id": "T9",
+        "name": "Family Counter",
+        "effect": "Pick one desk. Group ticket jobs there take 25% less time, but solo tickets take 1 second longer."
+      },
+      {
+        "id": "T10",
+        "name": "Express Window",
+        "effect": "Pick one desk. Solo tickets take 30% less time there, but group tickets take 2 seconds longer."
+      }
+    ]
+  },
+  {
+    "name": "Wayfinding",
+    "pitch": "Make a compact hall hum, or turn the long walk across an expanded pier into a strength.",
+    "nodes": [
+      {
+        "id": "W1",
+        "name": "Chalk Arrows",
+        "effect": "Each party saves a quarter second on its first walking step."
+      },
+      {
+        "id": "W2",
+        "name": "Near at Hand",
+        "effect": "On walks of up to 3 cells, save a quarter second on the final step."
+      },
+      {
+        "id": "W3",
+        "name": "Long Arcade",
+        "effect": "On walks of 6 cells or more, save a quarter second on steps 4 to 6."
+      },
+      {
+        "id": "W4",
+        "name": "Straight Through",
+        "effect": "On a straight walk of 2 or 3 cells, save another quarter second on each step."
+      },
+      {
+        "id": "W5",
+        "name": "Brass Inlay",
+        "effect": "On a walk of 8 or more cells, save half a second on step 7 and again on step 8."
+      },
+      {
+        "id": "W6",
+        "name": "Hand to Hand",
+        "effect": "If the walk from information to ticketing is 3 cells or shorter, ticketing takes 1 second less."
+      },
+      {
+        "id": "W7",
+        "name": "Storm Lanterns",
+        "effect": "On each of the first 4 exposed steps in rain, cancel up to half a second of rain delay."
+      },
+      {
+        "id": "W8",
+        "name": "Turning Point",
+        "effect": "The first step after a turn on each walk takes half a second less."
+      },
+      {
+        "id": "W9",
+        "name": "Pocket Station",
+        "effect": "If every walk to a mandatory service was 3 cells or shorter, save 1 second at the last mandatory service. Requires at least one walk."
+      },
+      {
+        "id": "W10",
+        "name": "Night Promenade",
+        "effect": "Mark one row or column. Save half a second on each of the first 5 steps along it per party."
+      }
+    ]
+  },
+  {
+    "name": "Night Market",
+    "pitch": "Do you serve a rush of tea and cakes, or give parcel customers a reason to take the detour?",
+    "nodes": [
+      {
+        "id": "M1",
+        "name": "Shutters Up",
+        "effect": "The first optional sale job at each stall takes 1 second less."
+      },
+      {
+        "id": "M2",
+        "name": "Hot Kettle",
+        "effect": "Tea takes half a second less to serve."
+      },
+      {
+        "id": "M3",
+        "name": "Wrapping Bench",
+        "effect": "Parcels take 1 second less to handle."
+      },
+      {
+        "id": "M4",
+        "name": "Baker’s Tray",
+        "effect": "Oat Cakes take 1 second less to serve."
+      },
+      {
+        "id": "M5",
+        "name": "String and Seal",
+        "effect": "Two parcel jobs in a row at the same stall save another 1 second on the second job."
+      },
+      {
+        "id": "M6",
+        "name": "Regulars",
+        "effect": "After a tea or cake sale, the next tea or cake job at that stall saves half a second if it starts within 5 seconds."
+      },
+      {
+        "id": "M7",
+        "name": "Claim Ticket",
+        "effect": "Parcel customers wait 4 extra seconds at the parcel counter."
+      },
+      {
+        "id": "M8",
+        "name": "Mixed Basket",
+        "effect": "Sell two different goods in one shift. The next 3 sales each take 1 second less. Once per shift."
+      },
+      {
+        "id": "M9",
+        "name": "House Special",
+        "effect": "Pick tea or cakes before the shift. That good takes 35% less time to serve. The other takes 1 second longer."
+      },
+      {
+        "id": "M10",
+        "name": "Send It Ahead",
+        "effect": "Each parcel sale banks a stamp. Spend 2 stamps automatically to halve the next parcel job. Stamps expire at shift end."
+      }
+    ]
+  },
+  {
+    "name": "Dispatch",
+    "pitch": "Spend your limited calls on one close rescue or use them to ease the pressure on everyone behind.",
+    "nodes": [
+      {
+        "id": "D1",
+        "name": "Clear Signal",
+        "effect": "The first party you successfully call or reroute saves 1 second on its next mandatory job."
+      },
+      {
+        "id": "D2",
+        "name": "Hold the Line",
+        "effect": "A Priority Call gives its target 3 more seconds of patience in its current queue. Once per visit."
+      },
+      {
+        "id": "D3",
+        "name": "Fresh Directions",
+        "effect": "A rerouted party saves half a second on each of the first 2 steps of its new walk."
+      },
+      {
+        "id": "D4",
+        "name": "Make Room",
+        "effect": "The first party displaced by a Priority Call gets 4 more seconds of patience for that visit."
+      },
+      {
+        "id": "D5",
+        "name": "Spare Hands",
+        "effect": "A rerouted party saves 1 second on service at the new provider."
+      },
+      {
+        "id": "D6",
+        "name": "Apology Slip",
+        "effect": "Each party overtaken by a Priority Call saves half a second when served in that queue. Once per visit."
+      },
+      {
+        "id": "D7",
+        "name": "Follow Me",
+        "effect": "Reroute two parties together and both save another 1 second on their next service at the destination."
+      },
+      {
+        "id": "D8",
+        "name": "Two Flags",
+        "effect": "Use both order types in one shift. The first mandatory job to start after the second type saves 2 seconds."
+      },
+      {
+        "id": "D9",
+        "name": "Last Call",
+        "effect": "The first Priority Call within 20 seconds of its target’s departure cuts that queued job by 35%."
+      },
+      {
+        "id": "D10",
+        "name": "Relief Crew",
+        "effect": "After the first successful Reroute from a service queue, the next 3 jobs at the original provider each save 1 second."
+      }
+    ]
+  },
+  {
+    "name": "Bell Tower",
+    "pitch": "Protect the people who arrived early or build around the final scramble to board.",
+    "nodes": [
+      {
+        "id": "B1",
+        "name": "Welcome Bell",
+        "effect": "The first party to join each mandatory queue gains 3 seconds of patience for that visit."
+      },
+      {
+        "id": "B2",
+        "name": "Opening Hour",
+        "effect": "Mandatory jobs starting in the first 30 seconds take half a second less."
+      },
+      {
+        "id": "B3",
+        "name": "Closing Hour",
+        "effect": "Mandatory jobs starting with 30 seconds or less until the party’s departure take half a second less."
+      },
+      {
+        "id": "B4",
+        "name": "Early Birds",
+        "effect": "Parties arriving in the first 15 seconds save a quarter second on each of their first 4 steps."
+      },
+      {
+        "id": "B5",
+        "name": "Watch the Clock",
+        "effect": "A party entering its final mandatory queue within 25 seconds of departure gains 5 seconds of patience there."
+      },
+      {
+        "id": "B6",
+        "name": "Head Start",
+        "effect": "Each desk’s first mandatory job starting in the first 30 seconds saves another 1 second."
+      },
+      {
+        "id": "B7",
+        "name": "Run for It",
+        "effect": "When a gate walk starts within 15 seconds of departure, save half a second on its first 3 steps."
+      },
+      {
+        "id": "B8",
+        "name": "Second Chime",
+        "effect": "Finish a mandatory job in the first 30 seconds to bank 2 seconds off that provider’s first mandatory job in the last 30 seconds before a departure. Store one charge."
+      },
+      {
+        "id": "B9",
+        "name": "Dawn Chorus",
+        "effect": "For the first 20 seconds, mandatory jobs take 25% less time. For the next 20 seconds they take 1 second longer."
+      },
+      {
+        "id": "B10",
+        "name": "Midnight Bell",
+        "effect": "Bank half a second per mandatory job finished in the first 30 seconds, up to 6 seconds. Spend it once on the first mandatory job starting within 15 seconds of departure with time banked."
+      }
+    ]
+  },
+  {
+    "name": "Lamplighters",
+    "pitch": "Keep one busy counter moving or spread experienced staff across the network.",
+    "nodes": [
+      {
+        "id": "L1",
+        "name": "Fresh Wick",
+        "effect": "After waiting 8 seconds for a mandatory service, a party saves half a second on that job."
+      },
+      {
+        "id": "L2",
+        "name": "Old Hands",
+        "effect": "Pick one mandatory provider. Its first 3 jobs save half a second each."
+      },
+      {
+        "id": "L3",
+        "name": "Friendly Faces",
+        "effect": "Every party gains 2 seconds of patience at its first mandatory queue."
+      },
+      {
+        "id": "L4",
+        "name": "Familiar Faces",
+        "effect": "Your chosen provider saves 1 second on every fourth mandatory job."
+      },
+      {
+        "id": "L5",
+        "name": "Passing Notes",
+        "effect": "A party leaving information saves half a second on its next ticket job."
+      },
+      {
+        "id": "L6",
+        "name": "Keeper’s Key",
+        "effect": "Every time the chosen provider clears its overflow, bank 2 seconds off its next mandatory job. Store one charge."
+      },
+      {
+        "id": "L7",
+        "name": "Traveling Crew",
+        "effect": "At Automated terminals, the first mandatory job at each provider saves 1 second."
+      },
+      {
+        "id": "L8",
+        "name": "Spare Lantern",
+        "effect": "The first party to enter mandatory overflow at each terminal gains 6 seconds of patience for that visit."
+      },
+      {
+        "id": "L9",
+        "name": "Resident Keeper",
+        "effect": "At the Focus terminal, your chosen provider takes 25% less time on mandatory jobs. Other mandatory providers there add half a second per job."
+      },
+      {
+        "id": "L10",
+        "name": "Circuit Riders",
+        "effect": "At each Automated terminal, the first 4 mandatory jobs take 20% less time. The first 2 at Focus take 1 second longer when any remote runs."
+      }
+    ]
+  }
+]
+      </script>
+      <script>
+(() => {
+  const host = document.getElementById('perk-planner');
+  const dataElement = document.getElementById('perk-data');
+  if (!host || !dataElement) return;
+
+  const styles = document.createElement('style');
+  styles.textContent = `
+    #perk-planner{--pp-bg:var(--surface,#172732);--pp-raised:var(--surface-raised,#20343e);--pp-line:var(--line,#354c55);--pp-text:var(--text,#e9eee9);--pp-muted:var(--muted,#b6c8c8);--pp-cyan:var(--cyan,#75ddd2);--pp-amber:var(--amber,#efac50);color:var(--pp-text)}
+    #perk-planner *{box-sizing:border-box}#perk-planner .pp-shell{border:1px solid var(--pp-line);background:var(--pp-bg);padding:clamp(1rem,3vw,2rem)}
+    #perk-planner .pp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap}#perk-planner .pp-head h3{margin:0}#perk-planner .pp-muted{color:var(--pp-muted)}
+    #perk-planner .pp-controls{display:flex;gap:.6rem;align-items:end;flex-wrap:wrap;margin:1.2rem 0}#perk-planner label{display:grid;gap:.2rem;color:var(--pp-muted);font-size:.85rem}
+    #perk-planner input{width:5rem;background:#101c29;color:var(--pp-text);border:1px solid var(--pp-line);padding:.5rem;font:inherit}#perk-planner button{font:inherit;color:var(--pp-text);background:var(--pp-raised);border:1px solid var(--pp-line);padding:.55rem .8rem;cursor:pointer}
+    #perk-planner button:hover{border-color:var(--pp-cyan)}#perk-planner button:focus-visible,#perk-planner input:focus-visible{outline:3px solid var(--pp-amber);outline-offset:2px}#perk-planner .pp-tabs{display:flex;gap:.45rem;flex-wrap:wrap;margin:1rem 0}
+    #perk-planner .pp-tabs [aria-pressed=true]{border-color:var(--pp-amber);color:var(--pp-amber)}#perk-planner .pp-summary{display:flex;gap:1rem;flex-wrap:wrap;padding:.8rem 0;border-block:1px solid var(--pp-line)}
+    #perk-planner .pp-tree{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;margin-top:1rem}#perk-planner .pp-node{position:relative;min-width:0;background:#142630;border:1px solid var(--pp-line);padding:1rem;overflow-wrap:anywhere}
+    #perk-planner .pp-node:not(.pp-root):before{content:"";position:absolute;left:50%;height:1rem;border-left:1px solid #477874;top:-1rem}#perk-planner .pp-root,#perk-planner .pp-wide{grid-column:1/-1;width:min(100%,520px);justify-self:center}
+    #perk-planner .pp-owned{border-color:var(--pp-cyan);box-shadow:inset 3px 0 var(--pp-cyan)}#perk-planner .pp-locked{border-style:dashed}#perk-planner .pp-node h4{margin:0 0 .35rem;font-family:var(--serif,Georgia,serif);font-size:1.15rem}
+    #perk-planner .pp-meta{display:flex;justify-content:space-between;gap:.5rem;color:var(--pp-amber);font-size:.78rem}#perk-planner .pp-node p{color:var(--pp-muted);margin:.55rem 0}#perk-planner .pp-node button{width:100%;margin-top:.35rem}
+    #perk-planner .pp-columns{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem;position:relative;padding-top:1rem}#perk-planner .pp-columns:before{content:"";position:absolute;top:0;left:25%;right:25%;border-top:1px solid #477874}
+    #perk-planner [disabled]{cursor:not-allowed}#perk-planner .pp-notice{min-height:1.5em;color:var(--pp-amber);margin:.5rem 0 0}
+    #perk-planner {scroll-margin-top:6rem;margin-top:1.75rem}
+    #perk-planner .pp-tabs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+    #perk-planner .pp-tabs button {font-size:.95rem;text-align:left;padding:.6rem .8rem;background:#122430}
+    #perk-planner .pp-tabs [aria-pressed=true] {background:linear-gradient(125deg,#2c3736,#132631)}
+    #perk-planner .pp-tabs span {display:flex;justify-content:space-between;align-items:center;gap:.2rem}
+    #perk-planner .pp-tabs small {color:var(--amber);font-variant-numeric:tabular-nums}
+    #perk-planner .pp-tabs svg {display:block;width:100%;height:44px;margin-top:.35rem}
+    #perk-planner .pp-owned {background:#143439}
+    #perk-planner .pp-node:not(.pp-locked) button {background:#75ddd2;color:#101c29;font-weight:650}
+    #perk-planner .pp-owned:not(.pp-locked) button {background:#20343e;color:#e9eee9}
+    #perk-planner .pp-notice:empty {display:none}
+    #perk-planner .pp-root:after {content:"";position:absolute;bottom:-1.1rem;height:1.1rem;left:50%;border-left:1px solid #477874}
+    @media(max-width:650px){
+      #perk-planner .pp-tabs {grid-template-columns:repeat(2,minmax(0,1fr))}
+      #perk-planner .pp-tabs button {font-size:.83rem;padding:.38rem}
+      #perk-planner .pp-tabs svg {height:auto;margin-top:.18rem}
+      #perk-planner .pp-head p {margin-bottom:0}
+    }
+    @media(max-width:600px){#perk-planner .pp-tree,#perk-planner .pp-columns{gap:.55rem}#perk-planner .pp-node{padding:.7rem}.pp-meta{flex-wrap:wrap}#perk-planner .pp-node button{padding:.45rem .25rem;font-size:.86rem}#perk-planner .pp-shell{padding:.6rem}#perk-planner .pp-node{padding:.45rem}#perk-planner .pp-node p{font-size:.92rem}}
+  `;
+  document.head.append(styles);
+
+  let trees;
+  try { trees = JSON.parse(dataElement.textContent); } catch { host.textContent = 'Perk planner data could not be loaded.'; return; }
+  if (!Array.isArray(trees) || trees.length !== 6) { host.textContent = 'Perk planner data could not be loaded.'; return; }
+  const unlocks = [1, 4, 4, 8, 8, 13, 13, 19, 24, 24];
+  const parents = [[], [0], [0], [1], [2], [3], [4], [3, 4], [5], [6]];
+  const gates = new Map(trees.flatMap(tree => tree.nodes.map((node, i) => [node.id, unlocks[i]])));
+  let selectedTree = 0;
+  let clears = 30;
+  let bonus = 0;
+  let owned = new Set();
+  let history = [];
+  let notice = '';
+
+  function pointsAvailable(clearCount, bonusCount) { return clearCount + bonusCount; }
+  function maximumBonus(clearCount) { return Math.min(5, Math.floor((clearCount + 3) / 6)); }
+  function snapshot() { return { owned: new Set(owned), clears, bonus }; }
+  function saveHistory() { history.push(snapshot()); }
+  function getNodes() { return trees[selectedTree].nodes || []; }
+  function nodeId(index) { return getNodes()[index]?.id; }
+  /** Array order places every parent before its children, so one pass suffices. */
+  function refundSet(index) {
+    const refunds = new Set([nodeId(index)]);
+    getNodes().forEach((node, i) => {
+      if (owned.has(node.id) && parents[i].some(parent => refunds.has(nodeId(parent)))) {
+        refunds.add(node.id);
+      }
+    });
+    return refunds;
+  }
+
+  /** Explain the first unmet condition beside the affected perk. */
+  function reasonFor(index) {
+    const id = nodeId(index);
+    if (owned.has(id)) return '';
+    if (clears < unlocks[index]) return `Unlocks at ${unlocks[index]} ${index ? 'clears' : 'clear'}`;
+    const required = parents[index];
+    if (required.some(key => !owned.has(nodeId(key)))) return `Requires ${required.map(key => getNodes()[key]?.name).join(' and ')}`;
+    if ((index === 8 && owned.has(nodeId(9))) || (index === 9 && owned.has(nodeId(8)))) return 'Other specialty chosen';
+    if (owned.size >= pointsAvailable(clears, bonus)) return 'No points available';
+    return '';
+  }
+  /** Draw the same prerequisite graph for each line, including both routes into the middle perk. */
+  function routeMap(line, index) {
+    const positions = [[8,22],[36,9],[36,35],[68,9],[68,35],[103,9],[103,35],[123,22],[156,9],[156,35]];
+    const selected = line.nodes.filter(node => owned.has(node.id)).length;
+    const paths = parents.flatMap((links, child) => links.map(parent => {
+      const lit = owned.has(line.nodes[child].id);
+      return `<path d="M${positions[parent]} L${positions[child]}" stroke="${lit ? 'var(--cyan)' : '#56757d'}" stroke-width="1.5"/>`;
+    }));
+    const lights = positions.map(([x, y], i) => {
+      const lit = owned.has(line.nodes[i].id);
+      const color = lit ? 'var(--amber)' : '#91aeaf';
+      return `<rect x="${x - 4}" y="${y - 4}" width="8" height="8" rx="${i < 8 ? 4 : 1}" transform="rotate(45 ${x} ${y})" stroke="${color}" fill="${lit ? color : '#142630'}"/>`;
+    });
+    return `<button type="button" aria-pressed="${index === selectedTree}" data-tree="${index}" data-focus-key="tree-${index}">
+      <span>${line.name} <small>${selected}</small></span>
+      <svg viewBox="0 0 165 44" aria-hidden="true">${paths.join('')}${lights.join('')}</svg>
+    </button>`;
+  }
+
+  /** Restore keyboard focus after the active line or point budget changes. */
+  function render() {
+    const tree = trees[selectedTree], nodes = tree.nodes || [], focus = document.activeElement?.dataset?.focusKey;
+    const cards = nodes.map((node, index) => {
+      const id = node.id, has = owned.has(id), reason = reasonFor(index);
+      return `<article class="pp-node ${index === 0 ? 'pp-root' : index === 7 ? 'pp-wide' : ''} ${has ? 'pp-owned' : ''} ${reason ? 'pp-locked' : ''}"><div class="pp-meta"><span>${has ? 'Owned' : reason ? 'Locked' : 'Available'}</span><span>${unlocks[index]} ${index ? 'clears' : 'clear'} · 1 point</span></div>
+        <h4>${node.name}</h4><p>${node.effect}</p>
+        <button type="button" data-pick="${index}" data-focus-key="pick-${id}" ${reason ? 'disabled' : ''}>${has ? 'Refund ' + refundSet(index).size + (refundSet(index).size === 1 ? ' point' : ' points') : reason || 'Unlock perk'}</button></article>`;
+    });
+    host.innerHTML = `<div class="pp-shell"><div class="pp-head"><div><p class="eyebrow">Harbor progression</p><h3>Perk planner</h3><p class="pp-muted">${tree.pitch || 'Plan a build for this harbor.'}</p></div>
+        <button type="button" data-action="reset" data-focus-key="reset">Reset build</button></div>
+        <div class="pp-controls">
+        <label>Campaign clears<input data-input="clears" data-focus-key="clears" type="number" min="0" max="30" value="${clears}"></label>
+        <label>Mastery bonuses<input data-input="bonus" data-focus-key="bonus" type="number" min="0" max="${maximumBonus(clears)}" value="${bonus}"></label>
+        <button type="button" data-action="undo" data-focus-key="undo" ${history.length ? '' : 'disabled'}>Undo last change</button></div>
+        <div class="pp-tabs" role="group" aria-label="Perk trees">${trees.map(routeMap).join('')}</div>
+        <div class="pp-summary" aria-live="polite"><strong>${Math.max(0, pointsAvailable(clears, bonus) - owned.size)} points left</strong><span>${owned.size} spent</span><span>${clears} clears · ${bonus} bonus</span></div>
+        <p class="pp-notice" role="status">${notice}</p>
+        <div class="pp-tree" aria-label="${tree.name} perk tree">${cards[0]}
+        <div class="pp-columns">${cards[1]}${cards[2]}</div>
+        ${cards.slice(3, 7).join('')}
+        ${cards[7]}
+        <p style="grid-column:1/-1;text-align:center;margin:0">Pick one specialty below. You can skip ${nodes[7].name}.</p>
+        ${cards[8]}${cards[9]}</div></div>`;
+    if (focus) host.querySelector(`[data-focus-key="${focus}"]`)?.focus({ preventScroll: true });
+  }
+  host.addEventListener('click', event => {
+    const button = event.target.closest('button'); if (!button || button.disabled) return;
+    if (button.dataset.tree !== undefined) { selectedTree = Number(button.dataset.tree); render(); return; }
+    if (button.dataset.action === 'undo' && history.length) { const previous = history.pop(); owned = previous.owned; clears = previous.clears; bonus = previous.bonus; notice = ''; render(); return; }
+    if (button.dataset.action === 'reset') { saveHistory(); owned.clear(); notice = ''; render(); return; }
+    if (button.dataset.pick !== undefined) {
+      const index = Number(button.dataset.pick), id = nodeId(index);
+      saveHistory();
+      if (owned.has(id)) {
+        for (const refund of refundSet(index)) owned.delete(refund);
+      } else {
+        owned.add(id);
+      }
+      notice = ''; render();
+    }
+  });
+  host.addEventListener('change', event => {
+    const field = event.target.dataset.input; if (!field) return;
+    const nextClears = field === 'clears' ? Math.max(0, Math.min(30, Math.floor(Number(event.target.value)) || 0)) : clears;
+    const nextBonus = field === 'bonus' ? Math.max(0, Math.min(maximumBonus(nextClears), Math.floor(Number(event.target.value)) || 0)) : Math.min(bonus, maximumBonus(nextClears));
+    const invalid = owned.size > pointsAvailable(nextClears, nextBonus) || [...owned].some(id => nextClears < gates.get(id));
+    if (invalid) { notice = 'That change would make this build invalid. Refund perks first.'; render(); return; }
+    saveHistory(); clears = nextClears; bonus = nextBonus; notice = ''; render();
+  });
+  render();
+})();
+      </script>
     </section>
 
     <section class="chapter" id="places">

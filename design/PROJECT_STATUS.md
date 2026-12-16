@@ -36,6 +36,10 @@ Design completion is separate from build, player, market, and production readine
 | Commercial | Unvalidated | Current positioning/price research and release-build evidence |
 | Production | Not approved | Team-backed vertical-slice estimate, budget, schedule, and approval |
 
+## Lantern Lines · D-052
+
+The [60-perk design and acceptance checks](06_Progression_and_Content/LANTERN_LINES.md) extend the prior design baseline. The partner page includes an allocation planner. Unity implementation, save migration, simulation parity, balance and retention testing remain open. Prior test totals exclude perks.
+
 ## Deliverables
 
 - [Master Game Design](MASTER_GAME_DESIGN.md) and current [Project README](README.md).
