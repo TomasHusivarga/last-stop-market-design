@@ -14,13 +14,13 @@
 
 The player fantasy is to become the practical operator whose small improvements reconnect crossings along a spectral river. Growth is visible in the route map, each terminal's fixtures and queues, the range of spirit travelers' needs, and how much of a shift can run automatically. The game progresses when the player starts and completes operations; there is no idle, offline, wall-clock, or unattended earnings.
 
-**30-second pitch:** You run the ferries between five afterlives. A little ghost in a heavy fur collar is still waiting for a ticket. The boat for the snowy fjord leaves in seconds. Can you get them aboard without holding up everyone else? Each shift teaches you where to put the next counter, which queue to automate and when to step in yourself.
+**30-second pitch:** You run the ferries between five afterlives. A little ghost trailing a swirl of snow is still waiting for a ticket. The boat for the snowy fjord leaves in seconds. Can you get them aboard without holding up everyone else? Each shift teaches you where to put the next counter, which queue to automate and when to step in yourself.
 
 ### How you know where a spirit belongs
 
-A spirit arrives with a passage already booked. Their travel gear tells you where they are going. Their passenger profile tells you what they need before they can leave. Two spirits bound for the same shore might need completely different things. One heads straight for tickets while the other needs transfer information first.
+A spirit arrives with a passage already booked. Their body shape tells you where they are going. Their passenger profile tells you what they need before they can leave. Two spirits bound for the same shore might need completely different things. One heads straight for tickets while the other needs transfer information first.
 
-Match the symbol on the travel gear to the departure board and ferry. Select a sailing to pick out its parties and see who still needs help. A legal Reroute can shorten the walk or change the gate. A Priority Call can move a waiting party forward. Neither changes the booked crossing. On a miss, the report shows where the time went. On success, the party's symbol lights on the ferry as it leaves.
+Match the ghost’s shape to the symbol on the departure board and ferry. Select a sailing to pick out its parties and see who still needs help. A legal Reroute can shorten the walk or change the gate. A Priority Call can move a waiting party forward. Neither changes the booked crossing. On a miss, the report shows where the time went. On success, the party's symbol lights on the ferry as it leaves.
 
 The [five shores and crossing rules](07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) are the D-053 design target. The schedule remains the source of truth. This adds a visible purpose to dispatch decisions without a manual sorting step or a second economy. Destination models and matching feedback still need implementation and player testing.
 

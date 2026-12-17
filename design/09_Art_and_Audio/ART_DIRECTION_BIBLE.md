@@ -4,7 +4,7 @@
 
 ## Five shores · D-053
 
-The [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) governs local architecture, landscape, ferries and destination gear. It supersedes earlier requirements for Gothic shapes or a single palette at every terminal. Keep the approved finish, visual hierarchy, shared river, spirits and accessible signal language. Treat the older kit as a construction reference. Keep every shore premodern. At thumbnail size, test whether the coast, sinkhole, delta, fjord and maple inlet can be distinguished with color removed.
+The [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) governs local architecture, landscape, ferries and destination body shapes. It supersedes earlier requirements for Gothic shapes or a single palette at every terminal. Keep the approved finish, visual hierarchy, shared river, spirits and accessible signal language. Treat the older kit as a construction reference. Keep every shore premodern. At thumbnail size, test whether the coast, sinkhole, delta, fjord and maple inlet can be distinguished with color removed.
 
 ## Evidence and how to use this bible
 

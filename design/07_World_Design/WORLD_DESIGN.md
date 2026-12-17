@@ -16,21 +16,21 @@ The authored campaign route remains Tinbell Pier → Slate Steps → Gull Market
 
 Each afterlife has a working ferry terminal. The spirits already know where they want to go. The operator makes sure the right people can reach the right sailing in time. A shore is a fictional place inspired by old landscapes and craft traditions. A travel token says where someone is going, never who they are or what they believe.
 
-| Shore and terminal | Recognizable even without color | Travel gear and ticket symbol | First sailing (index 0) | Second sailing (index 1, when scheduled) |
+| Shore and terminal | Recognizable even without color | Body shape and ticket symbol | First sailing (index 0) | Second sailing (index 1, when scheduled) |
 |---|---|---|---|---|
-| Bell Coast · Tinbell Pier | Greek-inspired crescent headland, ivory portico and tall cypresses | Short folded mantle with a flared bell clasp · bell | Jade Hollow | Maple Isles |
-| Jade Hollow · Slate Steps | Maya-inspired limestone terraces around a forest pool and waterfall | Broad stepped shoulder cape · three steps | Reed Delta | Bell Coast |
-| Reed Delta · Gull Market | Egyptian-inspired sandbanks, reed beds and linen sails between twin pylons | Pleated fan collar · three reeds | Snow Fjord | Jade Hollow |
-| Snow Fjord · Driftwood Quay | Norse-inspired dark timber spur beneath snowy peaks | Thick split fur collar · split peak | Maple Isles | Reed Delta |
-| Maple Isles · Lantern Harbor | Japanese-inspired autumn inlet with two pavilions and an arched bridge | Broad leaf-shaped back panel · maple leaf | Bell Coast | Snow Fjord |
+| Bell Coast · Tinbell Pier | Greek-inspired crescent headland, ivory portico and tall cypresses | Flared glass body with a swinging drop · bell | Jade Hollow | Maple Isles |
+| Jade Hollow · Slate Steps | Maya-inspired limestone terraces around a forest pool and waterfall | Square head and floating stone terraces · three steps | Reed Delta | Bell Coast |
+| Reed Delta · Gull Market | Egyptian-inspired sandbanks, reed beds and linen sails between twin pylons | Reed tips and three trailing streams · three reeds | Snow Fjord | Jade Hollow |
+| Snow Fjord · Driftwood Quay | Norse-inspired dark timber spur beneath snowy peaks | Twin peaks over rolling mist · split peak | Maple Isles | Reed Delta |
+| Maple Isles · Lantern Harbor | Japanese-inspired autumn inlet with two pavilions and an arched bridge | Swept curl and two flame tails · maple leaf | Bell Coast | Snow Fjord |
 
 The first sailing goes forward around this ring. The second runs back one shore. This starting timetable is a reversible design choice. A crossing can reach a shore before the player earns the right to manage its terminal. The map can preview that shore in silhouette without granting a playable stop, income or a new operation. Show only scheduled sailings. Never invent a second departure when Gate B opens.
 
 ### A shift at Gull Market
 
-In `GULL_05`, commuters and transfer passengers share the 90-second Snow Fjord sailing. The transfer group arrives ten seconds into the shift and needs information before tickets. At 55 seconds day-trippers for Jade Hollow arrive. Parcel customers follow at 72 seconds. Both later groups have until 180 seconds. Their stepped capes let you spot them behind the fur collars.
+In `GULL_05`, commuters and transfer passengers share the 90-second Snow Fjord sailing. The transfer group arrives ten seconds into the shift and needs information before tickets. At 55 seconds day-trippers for Jade Hollow arrive. Parcel customers follow at 72 seconds. Both later groups have until 180 seconds. Look for floating steps behind the snowy peaks.
 
-Select Snow Fjord to see the remaining work for that sailing. If a transfer party is still waiting for information, compare a legal Priority Call now against keeping the order for another queue. After the shift, check whether a better counter position would have saved the order. The small win is seeing the last collar disappear aboard. The longer payoff is watching a crossing that once took constant attention run smoothly while you manage another shore.
+Select Snow Fjord to see the remaining work for that sailing. If a transfer party is still waiting for information, compare a legal Priority Call now against keeping the order for another queue. After the shift, check whether a better counter position would have saved the order. The small win is seeing the last swirl of mist disappear aboard. The longer payoff is watching a crossing that once took constant attention run smoothly while you manage another shore.
 
 ### What the simulation owns
 

@@ -4,19 +4,19 @@
 
 ## Visual direction
 
-Use three reusable, readable spectral silhouettes: a compact wisp, a draped cloaked soul, and an antlered guide. These are silhouette families, not passenger classes, jobs, or one-to-one aliases for simulation profiles. Mix the families across the existing visual profiles and body/build variants so no silhouette promises a particular service, route, deadline, speed, accessibility need, or outcome.
+Give each booked shore its own floating body. All five share two bright eyes and a calm expression. Keep service needs, party size and deadlines separate from the destination.
 
 Keep the reference's clear cyan spectral read, distinct silhouettes, and small warm amber details. Characters should feel calm, familiar, and welcoming in the ferry hall. Shape cloth around its supports and give folds a clear direction. Keep faces abstract and friendly, with no realistic skin, detailed facial textures, or realistic eyes. Amber belongs on small accessories, seams, or jewelry and has no gameplay meaning. Do not make the figures frightening, skeletal, grotesque, or violent.
 
-At the fixed elevated three-quarter orthographic camera, default zoom must frame the entire 12x8 hall and every gate; expanded halls reach 16x8. Design against the full-board view at 1280x720 as well as close inspection. A person should read through one strong head/upper-body shape and one broad accessory or drape mass, not thin detail. The wisp may be shorter and more compact than the other families, while staying within the existing 1.55-1.95 m character-height target. Keep the three silhouettes distinguishable when rendered small and in monochrome. Avoid narrow antlers, filigree, dangling particles, or details that merge into route overlays.
+At the fixed elevated three-quarter orthographic camera, default zoom must frame the entire 12x8 hall and every gate; expanded halls reach 16x8. Design against the full-board view at 1280x720 as well as close inspection. A person should read through one strong head/upper-body shape and one broad accessory or drape mass, not thin detail. The wisp may be shorter and more compact than the other families, while staying within the existing 1.55-1.95 m character-height target. Keep all five destinations distinguishable when rendered small and in monochrome. Avoid narrow antlers, filigree, dangling particles, or details that merge into route overlays.
 
 ## Destination variants · D-053
 
-Read the [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) before modeling. Keep the Wisp, Cloaked Soul and Antlered Guide recognizable under five removable travel sets. Change the outer shape through a mantle, cape, pleats, collar or back panel. Give the Wisp a smaller matching fin or hood edge. Leave eyes, antlers, service props, hands and mobility aids clear. Keep both members of a family on the same booking.
+Use the [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) and the [five front and back studies](https://tomashusivarga.github.io/last-stop-market-design/#destinations). The shape must survive removal of every hat, hood and accessory. Keep both members of a family on the same booking.
 
-The travel set communicates the booked shore. The existing profile, build and aid remain independent. Reuse the rig, animations and material slots wherever possible. Test all fifteen silhouette and destination combinations in motion and at board scale. Show a large symbol and written shore name on focus, with separate service and deadline cues. Avoid a crowd of floating labels. Use a static highlight for reduced motion.
+Let the drop swing inside the Bell Coast body, the Jade Hollow tiers settle in sequence, the Reed Delta strands bend together, the Snow Fjord mist roll under the body and the Maple Isles tails follow the turn. Keep a stable core around the eyes. Check all five at board scale in grayscale and with motion and bloom off. Show the written shore and symbol on focus alongside separate service and deadline cues.
 
-## Silhouette families and build variants
+## Earlier silhouettes and reusable proportions
 
 | Family | Primary shape | Production notes |
 |---|---|---|
@@ -24,7 +24,7 @@ The travel set communicates the booked shore. The existing profile, build and ai
 | Cloaked soul | Tall, gently tapered mantle with a distinct hood/shoulder shape | Use a few angular cloak planes and a clear open lower contour. Keep the face in shadowed opaque geometry without horror cues. |
 | Antlered guide | Upright torso and a simple branching crown silhouette | Keep branches thick and sparse at gameplay scale. The crown is an accessory, not a title, staff role, or navigation marker. |
 
-Each of the eight visual profiles has three body/build variations: narrow, standard, and broad. Vary torso width, shoulder line, cloak volume, or plume proportion while keeping shared height bounds, rig, ground anchor, and selection bounds. Profile accessories and silhouette family are separate modules, so any profile can use any family where its accessories fit. Keep family members together as one two-person party presentation where the authored `family` type is used; its people do not create extra queue slots or routes.
+Each of the eight visual profiles has three body/build variations: narrow, standard, and broad. Vary torso width, shoulder line, cloak volume, or plume proportion while keeping shared height bounds, rig, ground anchor, and selection bounds. Use these earlier families for scale and rig reference. A booking always takes priority over a generic body. Keep family members together as one two-person party presentation where the authored `family` type is used; its people do not create extra queue slots or routes.
 
 ## Existing profile IDs and mechanical boundaries
 
@@ -37,7 +37,7 @@ The asset manifest defines eight visual profiles and three body/build variations
 | `CHAR_PASSENGER_PARCEL_PICKUP` | Parcel slip or small bag | A parcel transaction, stock availability, or completed pickup |
 | `CHAR_PASSENGER_TRANSFER` | Folded document or cross-body bag | A route, departure, or service-order change |
 | `CHAR_PASSENGER_FAMILY` | Adult/child pair using the shared silhouettes | Two independently routed parties or two logical queue positions |
-| `CHAR_PASSENGER_ACCESS` | Optional mobility aid | The existence or absence of the authored step-free requirement; show access state with the UI's redundant icon/label/shape cues |
+| `CHAR_PASSENGER_ACCESS` | Same floating body as other passengers on this sailing | Step-free route requirement. Use the authored UI icon and label. |
 | `CHAR_PASSENGER_LATE_ARRIVAL` | Distinct but neutral posture or bag shape | A visible countdown, urgency bonus, or new late-arrival rule |
 | `CHAR_PASSENGER_GENERAL` | Silhouette and accessory combinations already in the shared kit | Any new `passengerType` or service behavior |
 
@@ -45,12 +45,12 @@ The current mechanical IDs are `commuter`, `day-tripper`, `parcel-pickup`, `tran
 
 ## Mesh, rig, materials, and pivots
 
-- Use one low-complexity shared passenger skeleton and a shared set of clips. Build the three silhouette families and three body/build variants as mesh and accessory variations on that rig; do not make a unique skeleton for each profile.
+- Use one low-complexity shared passenger skeleton and a shared set of clips. Build the five destination bodies and three body/build variants as mesh and accessory variations on that rig; do not make a unique skeleton for each profile.
 - Keep each single-character LOD0 mesh within the manifest's provisional 1,500-3,500 triangle range. The paired `CHAR_PASSENGER_FAMILY` presentation is provisionally capped at 7,000 combined triangles. Keep the same common rig, height range, and standard selection envelope for ordinary variants.
 - Use the shared 1K character atlas, shared UV layout, and one shared opaque URP character material slot. Pack a restrained emissive mask into the atlas/material; use it for narrow cyan edge accents and small amber details. Keep most visible surface area opaque so silhouettes remain legible over floors and routes. Do not add a full transparent body, stacked translucent shells, clip-specific materials, or unique face textures.
 - Use matte or softly rough surfaces with broad value separation between body planes. Spectral edge light is local and controlled; avoid bloom or transparency that washes out the hall. Keep color secondary to silhouette, accessory shape, and the UI's labels/icons/patterns.
 - Use 1 world unit = 1 metre, Unity Y-up, and local +Z forward. Put single characters at a ground-center pivot at the feet; place a paired family group at the center of its shared ground contact. Floating is a visual offset above the same grid anchor, not a different navigation plane.
-- Passenger render meshes do not need physics colliders and never block one another or the environment. If selection needs a hit proxy, make it a non-blocking presentation/query proxy with shared bounds. The authored grid and route state own movement and occupancy; visual shape and mobility aids do not alter pathfinding.
+- Passenger render meshes do not need physics colliders and never block one another or the environment. If selection needs a hit proxy, make it a non-blocking presentation/query proxy with shared bounds. The authored grid and route state own movement and occupancy; visual shapes do not alter pathfinding.
 - Do not add LODs for the fixed-camera passengers unless target profiling demonstrates a need. Preserve the shared atlas, material, and skeleton when reviewing any later optimization.
 
 ## Animation and state inventory
@@ -75,7 +75,7 @@ Pause freezes simulation-bound passenger animation and interpolation immediately
 
 ## Camera readability, pooling, and performance targets
 
-At 1.00x default zoom, the full board and gates remain visible. Review each silhouette and all profile/build combinations in a shared-camera contact sheet at 1280x720 and 1920x1080, with route and access overlays visible. Confirm that selection, party grouping, optional mobility aids, and profile accessories remain readable without relying on hue. Use the existing magnified focus view for close inspection; do not change the default camera to make a character read.
+At 1.00x default zoom, the full board and gates remain visible. Review each silhouette and all profile/build combinations in a shared-camera contact sheet at 1280x720 and 1920x1080, with route and access overlays visible. Confirm that selection, party grouping, route markers, and profile accessories remain readable without relying on hue. Use the existing magnified focus view for close inspection; do not change the default camera to make a character read.
 
 Pool passenger presentation objects against the authored workload instead of instantiating on every arrival. A local operation is bounded at 32 parties and 48 people; family pairs remain one party for routing and queue semantics. Keep the active character/material set shared and reuse objects on exit. Network-cycle remote stations use the concise status/outcome presentation already specified in [UI/UX Design](../08_UI_UX/UI_UX_DESIGN.md); animate full passenger characters on the focus board only.
 
