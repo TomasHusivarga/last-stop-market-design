@@ -6,7 +6,7 @@
 
 Use three reusable, readable spectral silhouettes: a compact wisp, a draped cloaked soul, and an antlered guide. These are silhouette families, not passenger classes, jobs, or one-to-one aliases for simulation profiles. Mix the families across the existing visual profiles and body/build variants so no silhouette promises a particular service, route, deadline, speed, accessibility need, or outcome.
 
-Keep the reference's clear cyan spectral read, angular low-poly construction, and small warm amber details. Characters should feel calm, familiar, and welcoming in the ferry hall. Build large faceted masses and a few clean secondary planes; keep faces abstract and friendly, with no realistic skin, detailed facial textures, or realistic eyes. Amber belongs on small accessories, seams, or jewelry and has no gameplay meaning. Do not make the figures frightening, skeletal, grotesque, or violent.
+Keep the reference's clear cyan spectral read, distinct silhouettes, and small warm amber details. Characters should feel calm, familiar, and welcoming in the ferry hall. Shape cloth around its supports and give folds a clear direction. Keep faces abstract and friendly, with no realistic skin, detailed facial textures, or realistic eyes. Amber belongs on small accessories, seams, or jewelry and has no gameplay meaning. Do not make the figures frightening, skeletal, grotesque, or violent.
 
 At the fixed elevated three-quarter orthographic camera, default zoom must frame the entire 12x8 hall and every gate; expanded halls reach 16x8. Design against the full-board view at 1280x720 as well as close inspection. A person should read through one strong head/upper-body shape and one broad accessory or drape mass, not thin detail. The wisp may be shorter and more compact than the other families, while staying within the existing 1.55-1.95 m character-height target. Keep the three silhouettes distinguishable when rendered small and in monochrome. Avoid narrow antlers, filigree, dangling particles, or details that merge into route overlays.
 
@@ -20,7 +20,7 @@ The travel set communicates the booked shore. The existing profile, build and ai
 
 | Family | Primary shape | Production notes |
 |---|---|---|
-| Wisp | Compact rounded or tapered core with a short, faceted lower plume | Float subtly above its floor anchor; keep its main mass compact and its outer contour broad enough to read at default zoom. It uses the common rig and bounds. |
+| Wisp | Compact rounded or tapered core with a short, flowing lower plume | Float subtly above its floor anchor; keep its main mass compact and its outer contour broad enough to read at default zoom. It uses the common rig and bounds. |
 | Cloaked soul | Tall, gently tapered mantle with a distinct hood/shoulder shape | Use a few angular cloak planes and a clear open lower contour. Keep the face in shadowed opaque geometry without horror cues. |
 | Antlered guide | Upright torso and a simple branching crown silhouette | Keep branches thick and sparse at gameplay scale. The crown is an accessory, not a title, staff role, or navigation marker. |
 

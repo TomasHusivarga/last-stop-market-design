@@ -81,7 +81,7 @@ The triangle ranges for existing assets come from their current manifest rows. R
 
 ### Material and construction rules
 
-- Build stone, timber, bronze, roof, and painted variants from shared atlases and material variants. Preserve a small consistent bevel language and angular low-poly facets across wall, arch, column, buttress, dock, and monument modules.
+- Build stone, timber, bronze, roof, and painted variants from shared atlases and material variants. Match edge profiles across adjoining modules. Keep dressed stone cuts crisp, soften exposed corners selectively and show how timber and bronze fittings meet.
 - Structural stone and timber use opaque URP-compatible materials. Windows may use one restrained glazing material; water, route overlays, and small spectral effects follow their existing systems. Avoid stacked transparency and scene-wide emissive surfaces.
 - Share atlas texel density within the terminal set. Use UV seams on logical stone/wood joints, keep lightmap UVs non-overlapping, and avoid texture noise that makes the route grid disappear.
 - The mesh is presentation. Use simplified colliders only for intended physical boundaries; the content layout continues to own navigation, placement, exposed weather, service, and gates.

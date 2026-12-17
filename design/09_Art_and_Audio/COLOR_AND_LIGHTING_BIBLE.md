@@ -6,7 +6,7 @@
 
 An evening ferry network carries the recently departed across a broad, quiet river toward their next passage. Terminals are working harbor infrastructure: angular Gothic stone, iron ribs, steep roof silhouettes, mooring hardware and clear service fixtures. The river and far bank suggest a larger afterlife without turning the playable hall into a shrine or a conventional reception room. The mood is mysterious, solemn and humane, never horror-driven.
 
-Use a stylized, angular low-poly 3D language with deliberate planar facets, strong silhouettes and a small set of matte materials. Keep forms readable from the fixed elevated three-quarter orthographic management camera. The complete playable floor and gates must remain easy to parse at default zoom as the terminal grows from 12×8 to 14×8 and 16×8. Roofs remain cut away over operational cells. All five terminals share a modular harbor kit; distinctive towers, river edges and skyline shapes stay at the perimeter or beyond the playable plane.
+Follow the [fidelity benchmark](ART_DIRECTION_BIBLE.md#fidelity-benchmark) with strong silhouettes and distinct light response on stone, wood, cloth and bronze. Keep forms readable from the fixed elevated three-quarter orthographic management camera. The complete playable floor and gates must remain easy to parse at default zoom as the terminal grows from 12×8 to 14×8 and 16×8. Roofs remain cut away over operational cells. All five terminals share a modular harbor kit; distinctive towers, river edges and skyline shapes stay at the perimeter or beyond the playable plane.
 
 Color and light establish place and hierarchy, while authored icons, labels, shapes and patterns communicate every game state. No passenger need, route, access condition, queue state, automation policy, deadline, resource, or result may depend on hue alone.
 
@@ -96,7 +96,7 @@ On the separate network map, grow from one to five distinct terminal silhouettes
 
 - A warm, cozy reception hall with a central check-in desk, domestic lighting and hospitality décor that replaces the river crossing and Gothic maritime silhouette.
 - A conventional mobile-management scene built from rounded toy buildings, candy-colored upgrade tiers, floating coin bursts and generic green/red status markers.
-- A plastic miniature diorama with smooth, shiny, uniformly scaled pieces, beveled toy edges and a fake tabletop; low-poly facets should read as authored stone/iron geometry, not plastic collectibles.
+- A plastic miniature diorama with smooth, shiny, uniformly scaled pieces, beveled toy edges and a fake tabletop.
 - Photorealistic stone scans, realistic water simulation, photographic fog, skin detail or physically captured grime that fights the stylized angular world.
 - A horror treatment using gore, corpses, skeletal staff, threatening silhouettes, oppressive darkness or jump-scare lighting. The afterlife remains calm and mysterious.
 - A saturated cyan outline on every object, amber glow across the whole floor, heavy bloom, pulsing route carpet, dense fog, flickering lights or particles that obscure passenger groups.
@@ -126,7 +126,7 @@ These are rendering proposals for a future target-scene review, not approved num
 
 - Prefer a compact URP setup with one broad cool ambient contribution, one stable directional key and a small number of baked or bounded practical lantern sources. If point lights become expensive, use carefully authored emissive fixtures with restrained baked/lightmapped influence.
 - Prefer opaque stone, iron, painted timber and ferry materials. Use translucent river/mist layers only where they do not obscure the floor; verify sorting, overdraw and contrast in the target camera.
-- Use authored low-poly facets and controlled roughness rather than high-frequency textures or physically realistic water. Use a simple distant water surface and restrained reflection accents.
+- Use broad reflections and controlled roughness to keep the stylized river calm. Use a simple distant water surface and restrained reflection accents.
 - Keep fog distance and density settings outside the playable footprint and test the farthest visible terminal edge at each legal zoom. Disable or reduce bloom under reduced-motion/high-contrast options if the halo lowers readability.
 - Profile actual shadow distance/resolution, transparent overdraw, emissive materials, reflection cost, visible draw calls and texture residency in a representative full terminal. The project's current performance budgets are provisional; tune from measured target hardware rather than copying hypothetical light counts or shader values.
 

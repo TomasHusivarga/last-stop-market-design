@@ -18,7 +18,7 @@ The owner-approved three-preview concept set locks the shared atmosphere, palett
 
 Depict a small, reliable public crossing in a mysterious afterlife river network: premodern ferry infrastructure, spectral travelers and ferries, and a service that grows into a connected regional hub. The place is uncanny through scale, still water, distant ruins and luminous spirits, yet humane through shelter, clear wayfinding, patient service and warm points of welcome. Mystery must never become threat or horror.
 
-The governing read is **angular, stylized, atmospheric 3D**. Build a tactile low/mid-poly world from broad stone, timber and metal masses, with distinct local rooflines and controlled emissive accents. The setting should feel authored and inhabitable rather than photoreal, toy-like, corporate, or like a generic mobile management diorama.
+The governing read is **high-fidelity, stylized, atmospheric 3D**. Build a tactile world from broad stone, timber and metal masses, with distinct local rooflines and controlled emissive accents. The setting should feel authored and inhabitable rather than photoreal, toy-like, corporate, or like a generic mobile management diorama.
 
 ## Shape language and silhouettes
 
@@ -33,9 +33,21 @@ The governing read is **angular, stylized, atmospheric 3D**. Build a tactile low
 
 **Negative:** an unbroken cathedral wall hiding all fixtures; lace-like trim across every surface; branches or hanging signs crossing legal movement; an oversized vessel obscuring the terminal; many tiny props competing with travelers.
 
+## Fidelity benchmark
+
+**Sea of Thieves** is the owner's reference for AAA-quality stylized 3D craftsmanship. This replaces earlier requests for a low-poly finish. The harbor concepts still guide the mood, architecture and colors. Keep our own designs, spectral river and five distinct shores. Leave pirate imagery and the reference game's specific designs out of the brief.
+
+Use Tinbell as the first check. At normal zoom, the player should immediately see where the ghosts arrive, wait and board. Keep the floor quiet and concentrate the richest detail around the entrance and ferry. At close zoom, look for evidence of how things are made and used.
+
+- **Buildings** — Recess doors and windows into the walls. Let roof layers cast shadows and show where timber bears on stone.
+- **Ferry** — Follow the hull with the planks. Show worn paint at the boarding edge, taut lines at the moorings and a different response to lantern light on brass and wet wood.
+- **Ghosts** — Give each figure a recognizable silhouette. Let cloth hang from the shoulders and trail the body in motion. Keep the face readable through the glow.
+
+Review the same scene in Unity at both distances and in motion. Keep crisp cuts, broad planes and flowing curves where they suit the material. Uniformly rounded edges, dense meshes and larger texture maps alone cannot establish fidelity.
+
 ## Geometry, construction and surface fidelity
 
-Use planar facets and deliberate bevels where they catch the scene light. Keep silhouettes crisp; avoid noisy triangulation, accidental spikes, melted forms and dense micro-geometry. Use modular construction and consistent scale, pivots, connection points and surface orientation as defined in the [architectural kit specification](ARCHITECTURAL_KIT_SPECIFICATION.md). Model detail where it supports silhouette, material recognition, location identity or close inspection; do not model detail whose only effect is distant visual noise.
+Shape edges to suit the construction and how they catch the light. Keep silhouettes crisp; avoid noisy triangulation, accidental spikes, melted forms and dense micro-geometry. Use modular construction and consistent scale, pivots, connection points and surface orientation as defined in the [architectural kit specification](ARCHITECTURAL_KIT_SPECIFICATION.md). Model detail where it supports silhouette, material recognition, location identity or close inspection; do not model detail whose only effect is distant visual noise.
 
 Surfaces should have hand-authored visual hierarchy without pretending to be photographic scans. Stone is broad, cool, worn and mostly matte; timber has a few directional plank and edge cues; bronze is aged and selective; spectral elements are smooth or softly faceted. Use restrained roughness variation and larger value/color patches. Texture detail must not produce high-frequency noise at the fixed camera. Avoid photoreal albedo, deep grime overlays, tiny repeated scratches, hard plastic sheen, and uniformly smooth toy surfaces.
 
@@ -96,7 +108,7 @@ Encode routes, access, focus, automated and standby states, warnings and placeme
 | Spirits with varied, gentle silhouettes and composed body language | Screaming faces, distorted anatomy, aggressive monsters |
 | Small cyan and amber points with clear purpose | Every edge glowing, neon overload, bloom as a substitute for form |
 | Distinct playable fixture silhouettes and open routes | Busy diorama clutter, hidden interaction faces, blocked sightlines |
-| Authored broad facets and controlled texture | Photoreal scans, plastic toy sheen, noisy micro-detail |
+| Purposeful shapes and material-specific detail | Photoreal scans, plastic toy sheen, noisy micro-detail |
 | Calm event animation tied to actual simulation state | Continuous spectacle, fake traffic, misleading state pulses |
 
 ## Production and conflict rules
