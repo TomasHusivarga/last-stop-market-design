@@ -2,9 +2,9 @@
 
 **Authority:** Approved creative direction for Last Stop Market. This document governs visual style and presentation; it does not authorize changes to gameplay rules. **Production status:** art direction selected; no generated image or asset is thereby approved for production, and no Unity runtime has been visually validated.
 
-## Five shores · D-053
+## Five shores · D-054
 
-The [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) governs local architecture, landscape, ferries and destination body shapes. It supersedes earlier requirements for Gothic shapes or a single palette at every terminal. Keep the approved finish, visual hierarchy, shared river, spirits and accessible signal language. Treat the older kit as a construction reference. Keep every shore premodern. At thumbnail size, test whether the coast, sinkhole, delta, fjord and maple inlet can be distinguished with color removed.
+The [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) governs local architecture, landscape, ferries and local arrival body shapes. It supersedes earlier requirements for Gothic shapes or a single palette at every terminal. Keep the approved finish, visual hierarchy, shared river, spirits and accessible signal language. Treat the older kit as a construction reference. Keep every shore premodern. At thumbnail size, test whether the coast, sinkhole, delta, fjord and maple inlet can be distinguished with color removed.
 
 ## Evidence and how to use this bible
 

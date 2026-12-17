@@ -4,17 +4,17 @@
 
 ## Visual direction
 
-Give each booked shore its own floating body. All five share two bright eyes and a calm expression. Keep service needs, party size and deadlines separate from the destination.
+Give each arrival dock its own floating body. All five share two bright eyes and a calm expression. Keep service needs, party size and deadlines independent of appearance.
 
 Keep the reference's clear cyan spectral read, distinct silhouettes, and small warm amber details. Characters should feel calm, familiar, and welcoming in the ferry hall. Shape cloth around its supports and give folds a clear direction. Keep faces abstract and friendly, with no realistic skin, detailed facial textures, or realistic eyes. Amber belongs on small accessories, seams, or jewelry and has no gameplay meaning. Do not make the figures frightening, skeletal, grotesque, or violent.
 
-At the fixed elevated three-quarter orthographic camera, default zoom must frame the entire 12x8 hall and every gate; expanded halls reach 16x8. Design against the full-board view at 1280x720 as well as close inspection. A person should read through one strong head/upper-body shape and one broad accessory or drape mass, not thin detail. The wisp may be shorter and more compact than the other families, while staying within the existing 1.55-1.95 m character-height target. Keep all five destinations distinguishable when rendered small and in monochrome. Avoid narrow antlers, filigree, dangling particles, or details that merge into route overlays.
+At the fixed elevated three-quarter orthographic camera, default zoom must frame the entire 12x8 hall and every gate; expanded halls reach 16x8. Design against the full-board view at 1280x720 as well as close inspection. A person should read through one strong head/upper-body shape and one broad accessory or drape mass, not thin detail. The wisp may be shorter and more compact than the other families, while staying within the existing 1.55-1.95 m character-height target. Keep all five local families distinguishable when rendered small and in monochrome. Avoid narrow antlers, filigree, dangling particles, or details that merge into route overlays.
 
-## Destination variants · D-053
+## Arrival variants · D-054
 
-Use the [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) and the [five front and back studies](https://tomashusivarga.github.io/last-stop-market-design/#destinations). The shape must survive removal of every hat, hood and accessory. Keep both members of a family on the same booking.
+Use the [shore table](../07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) and the [five front and back studies](https://tomashusivarga.github.io/last-stop-market-design/#destinations). The shape must survive removal of every hat, hood and accessory. Select the family once from the terminal that admits the party. Keep both members of a family on the same booking.
 
-Let the drop swing inside the Bell Coast body, the Jade Hollow tiers settle in sequence, the Reed Delta strands bend together, the Snow Fjord mist roll under the body and the Maple Isles tails follow the turn. Keep a stable core around the eyes. Check all five at board scale in grayscale and with motion and bloom off. Show the written shore and symbol on focus alongside separate service and deadline cues.
+Let the drop swing inside the Bell Coast body, the Jade Hollow tiers settle in sequence, the Reed Delta strands bend together, the Snow Fjord mist roll under the body and the Maple Isles tails follow the turn. Keep a stable core around the eyes. Check all five at board scale in grayscale and with motion and bloom off. Show the local emblem at the entrance. On passenger focus show service, sailing time and gate.
 
 ## Earlier silhouettes and reusable proportions
 
@@ -37,7 +37,7 @@ The asset manifest defines eight visual profiles and three body/build variations
 | `CHAR_PASSENGER_PARCEL_PICKUP` | Parcel slip or small bag | A parcel transaction, stock availability, or completed pickup |
 | `CHAR_PASSENGER_TRANSFER` | Folded document or cross-body bag | A route, departure, or service-order change |
 | `CHAR_PASSENGER_FAMILY` | Adult/child pair using the shared silhouettes | Two independently routed parties or two logical queue positions |
-| `CHAR_PASSENGER_ACCESS` | Same floating body as other passengers on this sailing | Step-free route requirement. Use the authored UI icon and label. |
+| `CHAR_PASSENGER_ACCESS` | Same floating body as other arrivals at this port | Step-free route requirement. Use the authored UI icon and label. |
 | `CHAR_PASSENGER_LATE_ARRIVAL` | Distinct but neutral posture or bag shape | A visible countdown, urgency bonus, or new late-arrival rule |
 | `CHAR_PASSENGER_GENERAL` | Silhouette and accessory combinations already in the shared kit | Any new `passengerType` or service behavior |
 
@@ -45,7 +45,7 @@ The current mechanical IDs are `commuter`, `day-tripper`, `parcel-pickup`, `tran
 
 ## Mesh, rig, materials, and pivots
 
-- Use one low-complexity shared passenger skeleton and a shared set of clips. Build the five destination bodies and three body/build variants as mesh and accessory variations on that rig; do not make a unique skeleton for each profile.
+- Use one low-complexity shared passenger skeleton and a shared set of clips. Build the five local bodies and three body/build variants as mesh and accessory variations on that rig; do not make a unique skeleton for each profile.
 - Keep each single-character LOD0 mesh within the manifest's provisional 1,500-3,500 triangle range. The paired `CHAR_PASSENGER_FAMILY` presentation is provisionally capped at 7,000 combined triangles. Keep the same common rig, height range, and standard selection envelope for ordinary variants.
 - Use the shared 1K character atlas, shared UV layout, and one shared opaque URP character material slot. Pack a restrained emissive mask into the atlas/material; use it for narrow cyan edge accents and small amber details. Keep most visible surface area opaque so silhouettes remain legible over floors and routes. Do not add a full transparent body, stacked translucent shells, clip-specific materials, or unique face textures.
 - Use matte or softly rough surfaces with broad value separation between body planes. Spectral edge light is local and controlled; avoid bloom or transparency that washes out the hall. Keep color secondary to silhouette, accessory shape, and the UI's labels/icons/patterns.

@@ -14,15 +14,15 @@
 
 The player fantasy is to become the practical operator whose small improvements reconnect crossings along a spectral river. Growth is visible in the route map, each terminal's fixtures and queues, the range of spirit travelers' needs, and how much of a shift can run automatically. The game progresses when the player starts and completes operations; there is no idle, offline, wall-clock, or unattended earnings.
 
-**30-second pitch:** You run the ferries between five afterlives. A little ghost trailing a swirl of snow is still waiting for a ticket. The boat for the snowy fjord leaves in seconds. Can you get them aboard without holding up everyone else? Each shift teaches you where to put the next counter, which queue to automate and when to step in yourself.
+**30-second pitch** Five ports take in the newly departed. You run the ferries that take them onward. A little ghost is still waiting for a ticket when the last bell rings. Can you get them aboard? After the boat leaves you can move the counter, open a shortcut or put someone else in charge of the queue.
 
-### How you know where a spirit belongs
+### Where do the ghosts come from?
 
-A spirit arrives with a passage already booked. Their body shape tells you where they are going. Their passenger profile tells you what they need before they can leave. Two spirits bound for the same shore might need completely different things. One heads straight for tickets while the other needs transfer information first.
+Each dock is a way into the same afterlife. At Tinbell Pier a little glass bell drifts through the arch. At Slate Steps the stone terraces by the waterfall lift apart and a tiny version of them floats into line. You can tell which port you’re visiting just by looking at the crowd.
 
-Match the ghost’s shape to the symbol on the departure board and ferry. Select a sailing to pick out its parties and see who still needs help. A legal Reroute can shorten the walk or change the gate. A Priority Call can move a waiting party forward. Neither changes the booked crossing. On a miss, the report shows where the time went. On success, the party's symbol lights on the ferry as it leaves.
+Everyone already has a boat to catch. Check the time on their ticket and what they still need. You can call them forward or change their path to the gate. You never choose an afterlife for them.
 
-The [five shores and crossing rules](07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) are the D-053 design target. The schedule remains the source of truth. This adds a visible purpose to dispatch decisions without a manual sorting step or a second economy. Destination models and matching feedback still need implementation and player testing.
+The [five shores and crossing rules](07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules) follow D-054. The arrival terminal determines the model. The schedule determines boarding. The far bank stays a mystery.
 
 | Target | Provisional design target |
 |---|---|

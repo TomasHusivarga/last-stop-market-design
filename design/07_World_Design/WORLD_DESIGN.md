@@ -14,34 +14,34 @@ The authored campaign route remains Tinbell Pier → Slate Steps → Gull Market
 
 ## Five shores and crossing rules
 
-Each afterlife has a working ferry terminal. The spirits already know where they want to go. The operator makes sure the right people can reach the right sailing in time. A shore is a fictional place inspired by old landscapes and craft traditions. A travel token says where someone is going, never who they are or what they believe.
+The five docks are arrival points for spirits entering the same afterlife. Each arch opens onto its own landscape. Newly arrived spirits echo that place, then catch a ferry onward across the river. We leave the far bank unseen. The operator looks after the crossing and never assigns anyone an afterlife.
 
-| Shore and terminal | Recognizable even without color | Body shape and ticket symbol | First sailing (index 0) | Second sailing (index 1, when scheduled) |
-|---|---|---|---|---|
-| Bell Coast · Tinbell Pier | Greek-inspired crescent headland, ivory portico and tall cypresses | Flared glass body with a swinging drop · bell | Jade Hollow | Maple Isles |
-| Jade Hollow · Slate Steps | Maya-inspired limestone terraces around a forest pool and waterfall | Square head and floating stone terraces · three steps | Reed Delta | Bell Coast |
-| Reed Delta · Gull Market | Egyptian-inspired sandbanks, reed beds and linen sails between twin pylons | Reed tips and three trailing streams · three reeds | Snow Fjord | Jade Hollow |
-| Snow Fjord · Driftwood Quay | Norse-inspired dark timber spur beneath snowy peaks | Twin peaks over rolling mist · split peak | Maple Isles | Reed Delta |
-| Maple Isles · Lantern Harbor | Japanese-inspired autumn inlet with two pavilions and an arched bridge | Swept curl and two flame tails · maple leaf | Bell Coast | Snow Fjord |
+| Arrival shore and terminal | Recognizable even without color | Local ghost and dock emblem |
+|---|---|---|
+| Bell Coast · Tinbell Pier | Greek-inspired crescent headland, ivory portico and tall cypresses | Flared glass body with a swinging drop · bell |
+| Jade Hollow · Slate Steps | Maya-inspired limestone terraces around a forest pool and waterfall | Square head and floating stone terraces · three steps |
+| Reed Delta · Gull Market | Egyptian-inspired sandbanks, reed beds and linen sails between twin pylons | Reed tips and three trailing streams · three reeds |
+| Snow Fjord · Driftwood Quay | Norse-inspired dark timber spur beneath snowy peaks | Twin peaks over rolling mist · split peak |
+| Maple Isles · Lantern Harbor | Japanese-inspired autumn inlet with two pavilions and an arched bridge | Swept curl and two flame tails · maple leaf |
 
-The first sailing goes forward around this ring. The second runs back one shore. This starting timetable is a reversible design choice. A crossing can reach a shore before the player earns the right to manage its terminal. The map can preview that shore in silhouette without granting a playable stop, income or a new operation. Show only scheduled sailings. Never invent a second departure when Gate B opens.
+Use the shore emblem on the entrance and local architecture. On the ticket, departure board and ferry use the scheduled time and actual gate. Two identical-looking ghosts can have different deadlines. Unlocking a dock opens another place to manage. Opening Gate B alone never adds a boat.
 
 ### A shift at Gull Market
 
-In `GULL_05`, commuters and transfer passengers share the 90-second Snow Fjord sailing. The transfer group arrives ten seconds into the shift and needs information before tickets. At 55 seconds day-trippers for Jade Hollow arrive. Parcel customers follow at 72 seconds. Both later groups have until 180 seconds. Look for floating steps behind the snowy peaks.
+In `GULL_05`, every arrival has the reeds and streaming tails of Gull Market. Commuters and transfer passengers share the 90-second sailing. The transfer group arrives ten seconds in and needs information before tickets. Day-trippers arrive at 55 seconds and parcel customers at 72. Both later groups have until 180 seconds.
 
-Select Snow Fjord to see the remaining work for that sailing. If a transfer party is still waiting for information, compare a legal Priority Call now against keeping the order for another queue. After the shift, check whether a better counter position would have saved the order. The small win is seeing the last swirl of mist disappear aboard. The longer payoff is watching a crossing that once took constant attention run smoothly while you manage another shore.
+Select the 90-second boat. A transfer party still needs information. Can a Priority Call get them through in time, or would another queue benefit more? After the shift, check whether moving the counter would have saved the order.
 
 ### What the simulation owns
 
-- Look up the destination from the operating terminal and the party's assigned departure index. Use the same lookup for the schedule, passenger, vessel, selected route and report in campaign, network, Charter, challenges and free play. Use the layout's owning terminal where a template supplies a layout. Preserve stable party IDs. No new save field, random draw or passenger type is required.
-- The destination is distinct from the current service target and gate. Either eligible gate can serve the same sailing. Display its name, symbol, cutoff and actual gate together. Keep later parties out of the earlier sailing. Only an authoritative boarding event lights the ferry mark. Preserve mandatory services, intact families, FIFO order, capacity, access and existing miss rules.
-- A missed party stays a miss for its booked departure. Show the real delay and a planning suggestion. Never send it to the other shore, strand it permanently, carry it into another wave or charge an extra penalty. Boarding confirms departure. Do not claim a simulated arrival at another terminal.
-- If a booking cannot be resolved, show the original departure time and a neutral ticket, flag the content error in QA and never guess from a model. No cosmetic mismatch can change boarding eligibility.
+- Resolve the model from the arrival terminal ID, including automated terminals and layout owners in challenges. Keep that model through service, rerouting and boarding. Retain the party ID, departure index, timetable and save format in every mode.
+- Show the cutoff, actual gate and outstanding services. Only a boarding event confirms passage. Preserve mandatory services, intact families, FIFO order, capacity, access and existing miss rules.
+- A missed departure stays a miss. Show the real delay. No reassignment, extra penalty, carryover or simulated arrival elsewhere.
+- Missing art uses the neutral spirit and a QA warning. Missing bookings are content errors. Never derive eligibility from appearance. The earlier named outbound routes in FirstShift are legacy display data pending the gameplay owner’s UI migration.
 
 ### When to keep or revise this idea
 
-Compare a plain timetable against the destination treatment at 1280×720, in grayscale and with motion reduced. Test an early single sailing, GULL_05, an active second gate, an intact family and an access traveler. Ask players to identify the next sailing, find a party at risk and explain the result unaided. Compare time and mistakes. Confirm identical commands produce identical boardings, misses and settlement with the visuals disabled. If players confuse the pier with the destination or start sorting every ghost, simplify the marks and labels before adding more detail. No playtest result is claimed.
+At 1280×720 with color and motion removed, recognize each arrival shore from its crowd. In GULL_05 find the next boat and an at-risk party from the timetable alone. Switch gates and verify the model stays fixed. Repeat with neutral art and compare boardings, misses and settlement. Include an intact family and step-free route. Player testing remains open.
 
 ### Reading the whole dock
 
