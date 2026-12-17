@@ -1,8 +1,8 @@
 # Material and Shader Specification
 
-**Status:** Rendering baseline for the approved Gothic river-harbor direction. Proposed only; no scene, material, shader, import, Player build, or runtime profile has passed acceptance.
+**Status** — Production guidance. Tinbell has rendered in the Editor. Windows presets, full-load Player performance and artistic acceptance remain open.
 
-## Scope and current blocker
+## Scope and project configuration
 
 This specification adopts the approved visual target for this work: an angular Gothic river harbor built from dark slate, stone, timber, and restrained bronze, with cyan/teal spirit light, warm amber practical lanterns, and airy mist. Keep the scene atmospheric and welcoming rather than horror-led. Preserve the fixed elevated three-quarter orthographic camera and clear view of the playable floor, gates, passengers, routes, access, and state overlays.
 
@@ -12,19 +12,19 @@ The live project files report **Unity 6000.6.12f1**, direct dependency **Univers
 
 ## Selected baseline
 
-Use the smallest shared material set that supports the approved art direction and the management camera. The baseline uses angular geometry, broad color blocks, shared atlases, and restrained material response to carry the style; avoid relying on expensive surface effects to make the scene readable.
+Use the smallest shared material set that supports the approved art direction and the management camera. The baseline uses clear silhouettes, smooth modeled curves and bevels, broad color blocks, shared atlases, and restrained material response to carry the style; avoid relying on expensive surface effects to make the scene readable.
 
 | Surface or effect | Selected baseline | Alternatives considered and why they are not the baseline |
 |---|---|---|
-| Architecture, docks, floors, fixtures, and vessels | Shared URP Lit material family with low-to-moderate smoothness, restrained metallic response on bronze only, atlas-driven color/detail, and vertex or mesh color where useful. Use one primary Lit shader and a small set of property-driven materials. Put silhouette and large facet changes in geometry. | A fully custom toon shader or per-asset shader would add variant and validation work before the renderer is active. Flat Unlit materials would make the angular forms harder to read under the intended harbor lighting. Reconsider a shared stylized Lit Shader Graph only if the standard Lit baseline cannot hold the palette in a verified render. |
+| Architecture, docks, floors, fixtures, and vessels | Shared URP Lit material family with low-to-moderate smoothness, restrained metallic response on bronze only, atlas-driven color/detail, and vertex or mesh color where useful. Use one primary Lit shader and a small set of property-driven materials. Model silhouette changes and light-catching edges in geometry. | A fully custom toon shader or per-asset shader would add variant and validation work before the renderer is active. Flat Unlit materials would make the angular forms harder to read under the intended harbor lighting. Reconsider a shared stylized Lit Shader Graph only if the standard Lit baseline cannot hold the palette in a verified render. |
 | UI markers, route/access overlays, and state graphics | Shared Unlit material family. Keep shapes, patterns, and labels clear over the floor and never communicate a state by hue alone. | Lit overlays can lose contrast as world lighting changes; unique per-state shaders add no useful information. |
-| River water | One reusable, low-cost water surface using an opaque or mostly opaque shared Unlit Shader Graph if the activated URP version supports the graph as expected. Keep color changes broad and slow; create wake accents as small, localized shapes tied to an actual ferry event. The water is a flat graphic surface, not a reflective simulation. | Real-time planar reflections, scene-color refraction, layered transparent waves, and depth-driven water add passes and sorting/overdraw risk without helping the overhead management view. If the Shader Graph test fails or is unnecessary, use a flat authored mesh/material with a static palette and event wakes. |
+| River water | Keep the opaque HarborWater shader with layered currents, reflected light shapes and localized wakes. | Keep an authored waterline and a simpler ripple path available when screen inputs and extra effects are off. |
 | Spirits | Mostly opaque shared Lit material, with cyan/teal emission confined to an authored mask or small surface regions. Use a simple emissive rim only if it reads in the target camera without reducing silhouette or path contrast. | Whole-body alpha transparency creates sorting and overdraw costs and can make party counts and service states unclear. Additive full-body glow is visually harsh and obscures neighboring objects. |
 | Mist and distance | Use distant low-contrast geometry or one limited background haze layer beyond the playable cells. Keep the floor, river edge, gates, and access route free from haze. | Volumetric fog and multiple screen-filling transparent layers are not justified by the fixed camera and introduce GPU cost and broad overdraw. Keep the aerial perspective authored and subtle. |
 | Lanterns and spirit accents | Emissive geometry/materials carry the visible source. Bake any useful static illumination into the environment; begin with no runtime shadow-casting local lights. | A point light and real-time shadow for every fixture multiply light/shadow work without improving gameplay feedback. Add a small number of unshadowed runtime lights only if a measured visual test shows the baked/emissive treatment is insufficient. |
 | Small event VFX | Begin with pooled, low-count Particle System effects using shared Unlit/particle materials for short wakes, sparks, or confirmations. Keep each event localized and freeze or use a static equivalent under reduced-motion settings. | VFX Graph and compute-backed effects are not justified for the bounded, low-count presentation. Adopt them only after a repeatable scene profile shows a particle-scale need and verifies platform support. |
 
-This selects the existing URP Lit/Unlit family and a narrowly scoped Shader Graph option instead of custom shader code, a toon-shader dependency, or a full transparency-driven look. The pipeline is assigned in serialized quality settings; each graph and material still requires import, compile, render, and Player validation in the target Editor.
+Use shared URP materials for common surfaces. Keep purpose-built shaders for the river, spirit surfaces and other distinct responses where the camera demonstrates the need. Check the actual pass count and Player variants.
 
 ## Palette, texture, and UV conventions
 
@@ -42,7 +42,68 @@ This selects the existing URP Lit/Unlit family and a narrowly scoped Shader Grap
 - Begin with no additional runtime shadow-casting lights. Use emissive lantern surfaces and their baked contribution for practical lighting. If silhouettes need another light, test a small number of unshadowed accents against a matched baked baseline and retain them only if the Player profile and visual comparison justify the cost.
 - Keep shadows short, soft enough to fit the illustrated forms, and outside critical route contrast. The first target has no real-time local-light shadow maps. Enable a main-light real-time shadow only if a measured camera test demonstrates a material clarity gain and both target tiers remain within the frame-time budgets below.
 - Use URP post-processing only after pipeline activation. A low-intensity Bloom test may help amber and cyan emissive accents; it must stay localized, preserve marker/label contrast, and have a quality setting that can be disabled. Do not use depth of field, motion blur, heavy vignette, chromatic aberration, screen shake, or full-screen glow. No post effect may cover the playable cells or carry information that is absent from the UI.
-- Do not use volumetric fog, real-time reflections, or a renderer feature for this baseline. A future proposal must state the visible need, isolate the feature in a comparison capture, and show that the full-scene Player profile still passes.
+- No additional renderer feature is required for baseline readability. Compare the existing PC ambient occlusion feature against authored contact shading with the feature disabled. Require visual evidence and a Player profile before adding another pass.
+
+## Graphics settings and fallback art
+
+The player should be able to pick out the lit entrance, count waiting spirits and follow the boarding route on the least expensive settings. Build that view first. Spend extra GPU time on softer light, better surface response and finer motion. A missing effect must never make the ferry look stranded, a gate look closed or a passenger disappear.
+
+### What the project has today
+
+The 17 December 2026 inspection used the Tinbell scene at Unity project commit `c95de5e`. These are saved settings. Confirm the effective pipeline, camera, passes and overrides in a running Player before drawing performance conclusions.
+
+- Standalone selects `PC`. The PC asset selects Forward+, render scale 1.0, HDR and one sample per pixel (MSAA off). It requests depth and opaque textures. The PC renderer includes active full-resolution screen-space ambient occlusion (SSAO). The Tinbell camera uses SMAA with post-processing enabled. `VP_TinbellEvening` includes Neutral tonemapping, color adjustments and bloom. These effects have separate controls.
+- `Mobile` selects Forward, scale 0.8 and no pipeline request for depth or opaque textures. It has no SSAO feature. It is a useful stress case. It does not define the future Windows Low preset.
+- `HarborWater.shader` is an opaque custom shader. Its sky, broken lantern reflections, shrine light and quay shading are authored in the shader. Keep this working path. The current light pools and contact meshes are also useful when screen-space effects are off. Do not assume a lighting bake or a reflection probe exists because the pipeline supports one.
+
+### What to build into each asset
+
+| Area | Keep on every setting | Add only where visible and affordable | What to check with it off |
+|---|---|---|---|
+| Hall, gates and quay | Model the bell opening, roof thickness, arch returns and projecting stone in Blender. Use deliberate bevels, smooth or weighted normals on suitable hard surfaces, trim sheets and broad value changes. | Bake curvature, occlusion and normals for mortar and carving. Vary damp stone with vertex masks and sparse decal marks. Fade small detail in lower mips. | Roof edges stay continuous, posts meet the floor and trim stays clear of route markings. No painted shadow where an upgrade removes a wall. |
+| Ferry | Keep hull sheer, gunwale thickness, gangway, cabin openings and the dark waterline in the base shape. Separate varnished wood, cloth and bronze by color and roughness. | Normal maps for grain, restrained edge wear, glints from a baked reflection probe, localized wake and caustics near the landing. | Check the hull against bright water during approach and departure. No reflection or shadow of the departed boat remains attached to the dock. |
+| Spirits | Give each destination a different body and motion. Preserve the eyes, readable contour and gap above a soft contact shadow. Use opaque gradients and a restrained viewing-angle rim for the pearl or mineral surface. | Add a soft light ramp, local highlights, trailing flecks or a short dissolve that follows a real arrival or departure. | Count overlapping spirits from the elevated camera. Disabling bloom, particles or rim accents must preserve gaze, party grouping, selection and the moment of boarding. |
+| River | Keep the teal depth gradient, dark quay edge, warm reflection shapes and ferry wake cue. Use a static current pattern for reduced motion. | Scale ripple layers, reflection breakup and caustic motion. Use shoreline masks or depth intersections only when their inputs exist. | Check water against the shore with scene color and depth sampling unavailable. Use an authored shoreline strip instead of a missing foam or depth sample. |
+| Lighting | Paint clear light and shadow groups. Keep luminous panes and lantern cores visible without bloom. Use soft local contact shapes and restrained baked occlusion, including under the benches. | Test baked indirect light on immutable buildings, light probes on the moving vessel and queue, soft main shadows, window cookies and downsampled SSAO. | Avoid doubled black corners with AO enabled. With shadows off, the cabin still sits on the hull. Sample the full boat path for probe lighting jumps. |
+| Distance and life | Push the far bank back with quieter colors, lower contrast and fewer shapes. Use stable distant silhouettes. | Test height-based haze beyond the play area, wind on foliage tips and small pools of leaves or embers. Use simplified distant meshes or impostors only if zoom transitions hold up. | No hard horizon, billboard pop, moving roots or frozen particle clutter. Keep the route clear and retain event cues when ambient motion stops. |
+
+Bake lighting only where the receiver and its occluders stay put across upgrades. Check a second non-overlapping UV set, lightmap seams, probe coverage and memory. Keep moving passengers, boats and replaceable stalls out of permanent shadows. A custom shader must actually sample the relevant probe, lightmap or shadow data before counting it as supported. Keep an authored ambient fill for surfaces without those inputs.
+
+### Proposed Windows settings
+
+These are starting points for comparison. Low, Balanced, High and Custom are proposed player choices. No menu, runtime switch or measured hardware result is implied.
+
+| Control | Low | Balanced | High |
+|---|---|---|---|
+| Resolution and edge smoothing | Start at native output with FXAA, test a lower internal scale if GPU-bound | Native scale and SMAA | Native scale and high-quality SMAA, compare optional TAA in motion |
+| Textures and geometry | Coarser nonessential mips, simplified distant scenery | Standard mips and normal detail | Higher detail on close surfaces where memory allows |
+| Shadows and ambient occlusion | Authored contacts and baked shading, dynamic shadows and SSAO off | Test a short main shadow range and downsampled SSAO | Increase main shadow resolution and AO quality only where the camera reveals a gain |
+| Water and reflections | Authored color, reflection bands and simple wake | Layered current and baked surroundings | Finer ripples and localized caustics, retain the same shore and hull masks |
+| Atmosphere and particles | Background color separation, minimal event effects | Light haze and limited ambient motion | More localized particles and wind variation without increasing board clutter |
+| Post-processing | Bloom off, base color and exposure intact | Subtle glow and restrained grading | Same palette and exposure, smoother highlights where justified |
+
+Keep screen resolution, internal render scale and UI scale separate. Render HUD, labels and icons at output resolution. Texture quality must keep UI, route patterns and eye masks legible. Check the lowest supported scale at both zoom limits. If the scene is CPU-bound, investigate lights, submission, update counts and animation before lowering resolution.
+
+Offer individual overrides for AA, textures, shadows, SSAO, water detail, reflections, atmosphere, particles and bloom. A changed value selects Custom. Restore defaults and allow reverting display changes. Save requested values separately from the supported combination, explain unavailable options and keep a safe launch fallback. Preset changes must preserve reduced motion, accessibility options and gameplay timing. Recheck changes after restart and while zooming, boarding and switching UI panels.
+
+### Dependencies and exclusions
+
+- Treat bloom, grading and tonemapping separately. For a full post-off path, tune a directly displayable palette and exposure so white lantern centers and colored ghost eyes retain detail. Check that camera AA actually runs when post-processing is disabled. Compare with AA off as well.
+- Check every consumer before removing a depth prepass, depth texture, opaque copy or motion vectors. SSAO and depth fades can request inputs independently. Verify the removed passes in Frame Debugger. Disable unused layers and passes rather than setting their strength to zero.
+- Compare TAA against SMAA on the moving ferry rail, spirit eyes, wake and thin roof edges. In this URP version do not pair TAA with MSAA, camera stacking or dynamic resolution. Fall back to a compatible mode if history trails or required inputs fail.
+- Defer ray tracing, real-time planar and screen-space reflections, screen refraction, full subsurface scattering, parallax occlusion, volumetric shafts, contact ray marching and PCSS until a specific visible shortcoming survives cheaper options. A feature on a wish list does not establish URP support. Keep depth of field, tilt-shift blur, motion blur, flares and local exposure shifts out of normal play.
+- Keep shader variants bounded. Reuse shared material families, preserve channel conventions and test a built Player for stripped variants. Changes to static lighting, renderer assets or settings persistence need coordination with the partner.
+
+### Visual and performance sign-off
+
+1. Save a reproducible view with the HUD, a waiting group, guide, open gate, landing lamps and ferry. Match camera, zoom, upgrade state, lighting, animation time and crowd. Capture normal play, wide and close views and a moving departure. Compare the same state on Low, Balanced and High.
+2. Switch each changed effect off in isolation, then disable all optional effects together. Include shadows plus SSAO off, post plus AA off, water without screen inputs, and reduced motion without particles. Repeat with the relevant effects enabled together. Reject clipping, shimmer, doubled shadows, transparent sorting errors, lost faces, unreadable prompts and any change in apparent route or occupancy.
+3. Check native-size crops, grayscale and playback at normal speed. Confirm that the player can identify the open gate, follow its route, distinguish the ferry from the quay and count the waiting group in every capture. Correct the base art first if an effect is hiding a defect.
+4. Use the full workload and hardware targets below. Log the commit, actual GPU and driver, API, effective settings, warmup and sample window, CPU/GPU p95 and p99, memory, draws and extra passes. Compare matched runs with one change at a time. Include a lower-end or integrated GPU where available and record untested hardware explicitly. Keep screenshots, motion footage, profiler evidence and unresolved defects together. A fast Editor capture cannot establish a hardware tier.
+
+### Unity 6000.6 references
+
+Use Unity's [URP performance guide](https://docs.unity.com/en-us/engine/6000.6/manual/render-pipelines/universal-render-pipeline/introduction/configure-for-better-performance) for pass costs and buffer dependencies, [SSAO settings](https://docs.unity.com/en-us/engine/6000.6/manual/lighting-overview/lighting/shadows-in-urp/post-processing-ssao/ssao-renderer-feature-reference) for downsampling and normal inputs, and [anti-aliasing guide](https://docs.unity.com/en-us/engine/6000.6/manual/render-pipelines/universal-render-pipeline/anti-aliasing) for temporal restrictions. Check [light probes](https://docs.unity.com/en-us/engine/6000.6/manual/lighting-overview/direct-and-indirect-lighting/light-probes/light-probes) for moving subjects and [reflection probe types](https://docs.unity.com/en-us/engine/6000.6/manual/lighting-overview/reflections/ref-probe-types) for environment captures. Verify behavior against the installed package and the active camera.
 
 ## Shared shader, atlas, and batching policy
 
