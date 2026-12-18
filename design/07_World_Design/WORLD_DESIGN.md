@@ -1,6 +1,6 @@
 # World Design — Spectral River Harbor
 
-> **Current design · D-055** — Every shore feeds one central living current. The river receives the souls and sends them into their next lives. Keep local floor coordinates and expansion paths. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+> **Current design · D-056** — Give each harbor its own island and room for expansion. Winding channels join on the way to the Reaper. Leave long stretches of open water between settlements. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
 
 ## Previous design reference
 

@@ -2,11 +2,19 @@
 
 [Back to the illustrated guide](https://tomashusivarga.github.io/last-stop-market-design/#plan)
 
-**Current design · D-055.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
+**Current design · D-055 and D-056.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
+
+## The crossing · D-056
+
+At normal zoom, follow a single queue and see the ferry pull away. Follow it far enough that the harbor drops out of view. Ships from different islands share the last stretch to the lantern. The Reaper helps the passengers move on to another life. No battle or sorting step interrupts service.
+
+The first Unity layout places Tinbell southwest, Slate northwest, Gull north, Driftwood northeast and Lantern southeast. Seven smaller settlements send their own boats into the channels. Keep these decorative trips outside player berths, money, manifests and traffic constraints. The route lines in the layout show intent only. Check travel times against actual sailing distances before fixing the economy.
+
+Review the spacing, approaches and room for expansion before refining coastlines or making new assets. The compact painting sets the mood. The wide view sets the scale. [See the Unity layout](https://tomashusivarga.github.io/last-stop-market-design/#progress).
 
 ## What stays fixed
 
-- Souls arrive from five different shores. Each local body tells you where someone entered. All loaded boats sail to the same living current at the center. Souls become lights and move on to another life. Empty boats come back. Nobody chooses a soul’s fate.
+- Souls arrive from five different shores. Each local body tells you where someone entered. All loaded boats sail to the Grim Reaper’s lantern at the center. Souls become lights and move on to another life. Empty boats come back. Nobody chooses a soul’s fate.
 - The player buys existing harbors, improves them and uses the income to expand. Tinbell is the starter. The rest are visible on the map. All owned docks operate together while the game runs, including those outside the camera.
 - Keep each local board, routes, obstacles, expansion envelope and visual bindings. A boat berth, a ticket gate and a vessel are separate resources. Pan and zoom on the same elevated axis. Keep the center reachable from every berth. Neither an exact coastline nor a final rendering or streaming solution has been selected.
 
@@ -44,7 +52,7 @@ At each tick apply commands in submission order, progress existing voyages and r
 | Queue | Use reachable gates and the actual walk to a berthed vessel. Keep parties intact. Reserve seats in stable arrival order. Never generate a party larger than that dock’s largest vessel. Keep a missed party for the next suitable boat. |
 | Load | Start a maximum dwell timer at docking. Close admission when full or time expires. If empty after timeout, wait for the first eligible party. Count reservations against seats. Finish every reserved boarding before release. If a route breaks, release invalid reservations and return affected parties to the queue once. |
 | Sail | Release the berth only after boarding finishes. Follow the route from the actual stair to the central transfer point. The simulation owns timing, even without rendered models. Presentation samples the same progress. |
-| Transfer | Mark the trip delivered once. Credit the fare per soul and empty the manifest in one transaction. The hands may combine several arrivals into one gesture. Animation events never award money. |
+| Transfer | Mark the trip delivered once. Credit the fare per soul and empty the manifest in one transaction. The Reaper can receive several boats together. Animation events never award money. |
 | Return | Travel back to the home dock empty. Claim one free berth or wait offshore in arrival order. Repeat automatically. |
 
 ### Economy and reporting
@@ -65,7 +73,7 @@ Persist version, simulation tick, speed, random stream, pending orders, command 
 - Pause mid-boarding. Verify no progress. Repeat identical commands at identical ticks for all speeds and with the camera away. Compare balances, queue order, stock, reservations and trip phases.
 - Exercise an empty boat, a full boat, simultaneous arrivals and two vessels competing for one berth. Confirm no split parties, overlapping berth claims or passenger chasing a moving boat. Check Slate’s pool and stair in the rendered scene.
 - Save before and after transfer. Reload twice. Every soul must appear in exactly one place across waiting, service, boarding, aboard and delivered. Check that the fare posts once and the empty ferry returns.
-- Test upgrades during a trip, both expansion widths, reduced motion and a distant camera. The same service must run when hands, particles and detailed shore models are absent.
+- Test upgrades during a trip, both expansion widths, reduced motion and a distant camera. The same service must run when the Reaper, particles and detailed shore models are absent.
 
 ## Design references
 

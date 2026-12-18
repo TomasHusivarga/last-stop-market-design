@@ -1,6 +1,6 @@
 # GameSheet Project Status
 
-> **Current design · D-055** — Real-time redesign selected. The shared map, ferry economy and migration are unverified. Earlier tests apply only to their original scenarios. [Real-time rules and test cases](REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+> **Current design · D-056** — The first game-world layout is in Unity for review. Tinbell and Slate are static copies. The three other ports, seven settlements and central Reaper are stand-ins. Shared traffic, purchases and the continuous economy remain unverified. [Real-time rules and test cases](REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
 
 ## Previous design reference
 

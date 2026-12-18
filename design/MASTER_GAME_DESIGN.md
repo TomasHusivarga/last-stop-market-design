@@ -1,6 +1,6 @@
 # MASTER GAME DESIGN — Last Stop Market
 
-> **Current design · D-055** — One continuous river connects five fixed harbors. Buy docks and upgrades while all owned services run. Ferries take local souls to the living current for rebirth and return empty. [Real-time rules and test cases](REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+> **Current design · D-056** — Five island harbors share one river. Buy and improve the docks while ferries carry local souls to the Grim Reaper’s lantern for rebirth and sail home empty. [Real-time rules and test cases](REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
 
 ## Previous design reference
 
