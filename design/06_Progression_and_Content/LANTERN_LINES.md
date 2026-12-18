@@ -1,5 +1,9 @@
 # Lantern Lines · the harbor perk tree
 
+> **Current design · D-055** — Keep the six branches as a prototype. Replace clear requirements and shift effects before shipping. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 **D-052 · Design target for the full game.** The website lets you try allocations. The Unity simulation, save format and economy model still use the earlier baseline. All timings and thresholds below need playtesting.
 
 Imagine the bell goes and two people are still at the ticket counter. You can hire a specialist to get families through faster. Or you can save time from a quiet opening and spend it on a last-second rescue. Either way, the next report should show who caught the boat and what it cost someone else.

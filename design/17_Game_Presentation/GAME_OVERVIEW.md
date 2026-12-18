@@ -1,5 +1,9 @@
 # Last Stop Market — The game idea
 
+> **Current design · D-055** — Build a ferry business on a river between lives. Buy a second dock while the first one keeps earning. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 ## The short version
 
 The idea is to run ferry stops in a quiet afterlife harbor. Spirits show up in groups, use the services they need, and try to catch the right boat. You place the ticket desk, queues, and supplies, start a shift, and see how your setup works. Later, you connect five stops and save plans for the ones you aren't running yourself.

@@ -1,0 +1,72 @@
+# Last Stop Market · The Dreaming River
+
+[Back to the illustrated guide](https://tomashusivarga.github.io/last-stop-market-design/#plan)
+
+**Current design · D-055.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
+
+## What stays fixed
+
+- Souls arrive from five different shores. Each local body tells you where someone entered. All loaded boats sail to the same living current at the center. Souls become lights and move on to another life. Empty boats come back. Nobody chooses a soul’s fate.
+- The player buys existing harbors, improves them and uses the income to expand. Tinbell is the starter. The rest are visible on the map. All owned docks operate together while the game runs, including those outside the camera.
+- Keep each local board, routes, obstacles, expansion envelope and visual bindings. A boat berth, a ticket gate and a vessel are separate resources. Pan and zoom on the same elevated axis. Keep the center reachable from every berth. Neither an exact coastline nor a final rendering or streaming solution has been selected.
+
+| Harbor | Arrival landscape | What should stand out |
+|---|---|---|
+| Tinbell Pier | Bell Coast | Bell tower, short queue, first crossing |
+| Slate Steps | Jade Hollow | Stepped temple, group arrivals, clear walk around the pool |
+| Gull Market | Reed Delta | Sandstone and linen, optional trade alongside ticketing |
+| Driftwood Quay | Snow Fjord | Snowy peaks, timber shelter, long return trip |
+| Lantern Harbor | Maple Isles | Paired pavilions, arched bridge, two gate approaches |
+
+## Working rules for the first playable build
+
+These are changeable defaults for testing. Keep values in configuration. Reuse existing identifiers and deterministic simulation where possible. Do not copy the prices, number of boats or map distances from concept images.
+
+### Time and commands
+
+Use the existing simulation tick as the unit of time. Run at 1×, 2× or 4× by processing more ticks, never by multiplying a payout. Pause freezes movement, demand, patience, stock, cooldowns and money. Menus and camera changes leave time alone. While paused, previews are free and confirmed orders remain pending until unpause. No offline catch-up.
+
+At each tick apply commands in submission order, progress existing voyages and release berths, admit arrivals, finish service and boarding, assign free capacity, then publish the ledger and view state. Break simultaneous ties by stable ID. A command has a unique ID, target and expected price. Recheck funds, ownership and placement before committing. A failed command changes nothing. Replaying a processed ID must not repeat a debit or grant.
+
+### Investment
+
+1. Provide a complete first service at Tinbell with at least one free path, required service, berth and ferry. A new dock purchase creates the same minimum working set atomically. Start arrivals only after activation.
+2. Show the quote, equipment, local demand estimate and trip time before purchase. Allow any closed dock the player can afford. No operation counter. Keep optional guidance separate from purchase eligibility.
+3. Preview construction on the 12×8 local floor. Preserve fixed parcels and blocked cells, east growth to 14 and 16 columns, service access and a walkable path to every active gate and berth. Reject a move into occupied space. Explain why and leave the old layout intact.
+4. Upgrades change one measured constraint at a time. Desks shorten future service jobs. A berth adds a simultaneous docking slot. A vessel adds a sailing. Seat changes start with the next loading visit. A stock runner moves existing items only. An upgrade can improve revenue only if there is demand.
+
+### One trip
+
+| Phase | Exit condition and effect |
+|---|---|
+| Arrive | Generate local parties from a continuing time stream. Carry excess waiting demand forward. Do not reset people when the camera moves. |
+| Serve | Register and ticket the party. Skip unaffordable or unavailable optional goods. Remove one unit of stock and credit each completed sale exactly once. |
+| Queue | Use reachable gates and the actual walk to a berthed vessel. Keep parties intact. Reserve seats in stable arrival order. Never generate a party larger than that dock’s largest vessel. Keep a missed party for the next suitable boat. |
+| Load | Start a maximum dwell timer at docking. Close admission when full or time expires. If empty after timeout, wait for the first eligible party. Count reservations against seats. Finish every reserved boarding before release. If a route breaks, release invalid reservations and return affected parties to the queue once. |
+| Sail | Release the berth only after boarding finishes. Follow the route from the actual stair to the central transfer point. The simulation owns timing, even without rendered models. Presentation samples the same progress. |
+| Transfer | Mark the trip delivered once. Credit the fare per soul and empty the manifest in one transaction. The hands may combine several arrivals into one gesture. Animation events never award money. |
+| Return | Travel back to the home dock empty. Claim one free berth or wait offshore in arrival order. Repeat automatically. |
+
+### Economy and reporting
+
+Pool credits across all harbors. Balance changes by delivered fares plus completed sales minus operating expenses and confirmed purchases. Record each under a separate ledger category. Show operating net over the last 60 simulated seconds, excluding capital purchases. Show elapsed history until a full minute is available. Keep starter service viable without stock or additional spending. For the first test use zero mandatory upkeep until a recovery rule is tested.
+
+Example only. With 1,240 CR, an 800 CR purchase leaves 440 CR. Eight delivered souls at 5 CR each add 40 CR, leaving 480 CR before other activity. Replaying that arrival or watching the empty return must still leave 480 CR.
+
+Show arrivals/minute, souls delivered/minute, longest wait, seat occupancy, berth utilization, round-trip time and operating net by harbor. A boat carrying eight every 60 seconds can serve at most eight per minute. At twelve arrivals per minute the backlog grows by four even with perfect service. A half-empty boat next to a long ticket line points to a different problem.
+
+The Lantern Lines planner explores perk choices. Milestone thresholds, mastery bonuses, perk reset windows and costs need a fresh continuous-time balance pass. Do not drive unlocks from legacy scenario results. The network stays playable after buying all five docks.
+
+### Persistence and acceptance
+
+Persist version, simulation tick, speed, random stream, pending orders, command receipts, ledger window, upgrades, ownership, local layouts, queues, service progress, inventory, reservations, ferry IDs, home berths, manifests, trip IDs, phase progress and transfer receipts. Preserve pre-river saves. Use a separate version until migration is tested.
+
+- Run two docks at once. Buy the second while the first boat is out. Spam confirmation, try insufficient funds and load a pending purchase. Expect exactly one valid debit and a complete starter kit.
+- Pause mid-boarding. Verify no progress. Repeat identical commands at identical ticks for all speeds and with the camera away. Compare balances, queue order, stock, reservations and trip phases.
+- Exercise an empty boat, a full boat, simultaneous arrivals and two vessels competing for one berth. Confirm no split parties, overlapping berth claims or passenger chasing a moving boat. Check Slate’s pool and stair in the rendered scene.
+- Save before and after transfer. Reload twice. Every soul must appear in exactly one place across waiting, service, boarding, aboard and delivered. Check that the fare posts once and the empty ferry returns.
+- Test upgrades during a trip, both expansion widths, reduced motion and a distant camera. The same service must run when hands, particles and detailed shore models are absent.
+
+## Design references
+
+The [Anno Union construction example](https://www.anno-union.com/x-marks-the-spot/) informed free previews. [Game Update 4](https://www.anno-union.com/updates/game-update-4-july-30-2019/) discusses overview zoom, ship filtering and using free piers. [Game Update 7](https://www.anno-union.com/updates/game-update-7-march-24-2020/) covers reflecting bonuses in statistics. [Factorio’s remote view](https://factorio.com/blog/post/fff-380) informed direct interaction from the map. The fare model, prices and progression proposed here are original design hypotheses.

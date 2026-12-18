@@ -1,5 +1,9 @@
 # Economy and Balancing
 
+> **Current design · D-055** — Use one shared balance and an event ledger. The working proposal pays at delivery and records upgrades separately from operating earnings. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 **Status:** Provisional data-driven economy contract. Deterministic reference-model evidence covers seven strategy profiles at three synthetic checkpoints plus bounded purchase/payback, upgrade-level counterfactual, affordability-frontier, synergy, and cycle cases. This does not amount to full multistep/global strategy optimization or calibration across all legal states: campaign-recovery and waiting checks remain partial, and several upgrade effects have no demonstrated outcome change in their tested cases. The reports are conditional model projections, not Unity runtime, save-migration, player, or commercial evidence; those validation gates remain open.
 
 ## Authority and operating rules

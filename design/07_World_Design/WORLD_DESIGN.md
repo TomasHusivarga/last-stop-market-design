@@ -1,5 +1,9 @@
 # World Design — Spectral River Harbor
 
+> **Current design · D-055** — Every shore feeds one central living current. The river receives the souls and sends them into their next lives. Keep local floor coordinates and expansion paths. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 **Design status:** Authored world and spatial specification. Spectral River Harbor is the active visual direction for this document; authored layouts and visual states are not runtime-validated scenes.
 
 The [master design](../MASTER_GAME_DESIGN.md) owns the premise. This document owns world scale, terminal identity and spatial rules; [progression](../06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md) owns operation order and unlocks; [content_database.json](../06_Progression_and_Content/content_database.json) owns exact coordinates and layout data. Visual production follows the [Visual Progression Specification](../09_Art_and_Audio/VISUAL_PROGRESSION_SPECIFICATION.md), [Architectural Kit Specification](../09_Art_and_Audio/ARCHITECTURAL_KIT_SPECIFICATION.md), and [Color and Lighting Bible](../09_Art_and_Audio/COLOR_AND_LIGHTING_BIBLE.md).

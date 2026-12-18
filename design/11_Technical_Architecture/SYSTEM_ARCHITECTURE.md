@@ -1,5 +1,9 @@
 # System Architecture — Full Commercial Game
 
+> **Current design · D-055** — Use one world clock. Keep each dock active independently of camera focus or scene loading. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 **Status:** Proposed full-game module boundaries. No game runtime has implemented or measured them.
 
 ## Design boundary

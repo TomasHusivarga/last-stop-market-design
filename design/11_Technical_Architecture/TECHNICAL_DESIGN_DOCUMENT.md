@@ -1,5 +1,9 @@
 # Technical Design Document — Full Commercial Game
 
+> **Current design · D-055** — Check equal-tick simulation parity at all speeds and during camera changes. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 **Status:** Full-game technical design baseline with the selected incremental network-cycle contract; implementation, runtime behavior, balance, and performance remain unvalidated.
 
 ## Scope and design inputs

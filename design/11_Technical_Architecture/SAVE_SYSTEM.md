@@ -1,5 +1,9 @@
 # Save System — Campaign and Network Cycle Checkpoints
 
+> **Current design · D-055** — Version the new world state separately. Preserve queues, trip progress, manifests and payment receipts across reloads. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 **Status:** Version-3 save contract draft aligned to D-043. Runtime serialization, migration, crash recovery, size and performance remain unimplemented and unvalidated.
 
 ## Save boundary and recovery

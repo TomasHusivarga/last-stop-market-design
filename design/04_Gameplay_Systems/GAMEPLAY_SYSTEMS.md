@@ -1,5 +1,9 @@
 # Gameplay Systems — Full-Game Contract
 
+> **Current design · D-055** — Arrivals, service, loading, sailing, transfer and return repeat on a common clock. Let the last reserved party board before departure. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 **Status:** Complete provisional gameplay specification; no runtime or player validation.
 
 ## Player objective

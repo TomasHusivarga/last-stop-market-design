@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Explore the world, gameplay and growing ferry network of Last Stop Market.">
-  <title>Last Stop Market — Shared Game Vision</title>
+  <title>Last Stop Market — The Dreaming River · Design guide</title>
   <link rel="stylesheet" href="design/17_Game_Presentation/partner-site.css">
 </head>
 <body>
@@ -21,175 +21,80 @@
         <a href="#perks">Perk tree</a>
         <a href="#places">Locations</a>
         <a href="#art">Art direction</a>
-        <a href="#progress">In production</a>
+        <a href="#progress">In production</a><a href="#plan">Dev guide</a>
       </nav>
       <details class="contents">
         <summary>Contents <span aria-hidden="true">⌄</span></summary>
         <nav aria-label="All sections">
           <a href="#game">01 The game</a><a href="#world">02 The world</a>
-          <a href="#play">03 A shift</a><a href="#loop">04 Core loop</a>
+          <a href="#play">03 Real-time play</a><a href="#loop">04 Core loop</a>
           <a href="#journey">05 Progression</a><a href="#building">06 Construction</a>
           <a href="#economy">07 Economy</a><a href="#research">08 Research</a><a href="#perks">08a Perk tree</a>
           <a href="#places">09 Locations</a><a href="#variety">10 Challenges</a>
           <a href="#art">11 Art direction</a><a href="#feel">12 Game feel</a>
           <a href="#endgame">13 Endgame</a><a href="#progress">14 Development</a>
-          <a href="#plan">15 Shared plan</a>
+          <a href="#plan">15 Developer reference</a>
         </nav>
       </details>
     </div>
   </header>
   <main id="main">
     <section class="hero" id="game" aria-labelledby="game-title">
-      <img class="hero-art" src="design/17_Game_Presentation/outputs/partner-site-media/harbor.webp" alt="Concept art of Gothic ferry landings and a spectral boat on a wide teal river" fetchpriority="high" width="1672" height="941">
+      <img class="hero-art" src="design/17_Game_Presentation/outputs/partner-site-media/dreaming-river.webp" alt="Water forms two hands as souls leave a ferry for their next life" fetchpriority="high" width="1672" height="941">
       <div class="hero-shade"></div>
       <div class="hero-inner">
-        <p class="eyebrow">Shared game vision · 01</p>
+        <p class="eyebrow">Real-time management · Design guide</p>
         <h1 id="game-title">Last Stop<br>Market</h1>
-        <p class="hero-pitch">Five ways into the afterlife. You run the ferries.</p>
-        <p class="hero-description">Start with one ticket counter and a handful of ghosts. Move the counters, untangle the queues and help everyone catch their boat. Eventually you’ll run all five harbors at once.</p>
-        <a class="hero-link" href="#play">See how a shift plays <span aria-hidden="true">↓</span></a>
+        <p class="hero-pitch">Five shores. One river. A second life.</p>
+        <p class="hero-description">You run the last ferry stop between lives. Start at Tinbell Pier, buy the other harbors and keep the boats moving while you build.</p>
+        <a class="hero-link" href="#play">See it in real time <span aria-hidden="true">↓</span></a>
       </div>
-      <p class="art-credit">Spectral River Harbor · concept art</p>
+      <p class="art-credit">The Dreaming River · concept art</p>
     </section>
 
     <section class="chapter" id="world">
-      <div class="section-head"><p class="eyebrow">02 · The world</p><h2>Where do the ghosts come from?</h2></div>
-      <div class="split world-split">
-        <div class="prose">
-          <p>Picture a tiny glass bell drifting through the arch at Tinbell Pier. It blinks, the little drop inside swings to a stop, and it joins the longest queue on the dock.</p>
-          <p>Its boat leaves in ten seconds. The ghost ahead of it looks almost identical, but has another minute to spare. Do you call the little one forward or save that call for the family still waiting for tickets?</p>
-          <p>That’s your job. Get everyone across the river. Where they go after that is a mystery. <a href="#destinations">Meet the ghosts at each dock.</a></p>
-        </div>
-        <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/terminal-concept.webp" alt="Concept study of a Gothic terminal, spirit travelers and a covered ferry" loading="lazy" width="1680" height="941"><figcaption><span>Concept art</span> A closer look at the intended terminal, travelers and ferry.</figcaption></figure>
-      </div>
+      <div class="section-head"><p class="eyebrow">02 · The Dreaming River</p><h2>Where do the souls go?</h2><p>A ghost steps out of the temple at Slate Steps. It’s been waiting for a boat. Out in the middle of the water, a little spiral of gold is turning. That’s where you’re taking it.</p></div>
+      <div class="split prose"><div><h3>Five ways in</h3><p>The shores are where souls arrive. Their shapes tell you where they came from. Each dock has its own queue, shops and ferry service. Every boat carries its passengers toward the same place.</p></div><div><h3>One way onward</h3><p>The boat slows at the edge of the current. Hands rise from the water, the ghosts drift into them and little golden lights scatter into the air. Those souls are on their way to another life. The empty boat heads home.</p></div></div>
+      <p class="section-end">You decide how to get everyone there. The river takes care of what comes next. <a href="#plan">Jump to the rules for development ↓</a></p>
     </section>
 
     <section class="chapter" id="play">
-      <div class="section-head"><p class="eyebrow">03 · A shift in play</p><h2>From the landing to the last boarding</h2><p>Here is what you do during a typical operation. Planning is untimed, and you can pause a running shift to inspect what is happening.</p></div>
-      <div class="split play-split">
-        <figure class="diagram">
-          <svg viewBox="0 0 500 350" role="img" aria-labelledby="route-title route-desc">
-            <title id="route-title">Illustrated passenger route through a terminal</title>
-            <desc id="route-desc">A path leads from the landing to a ticket desk, an optional tea stop and the boarding gate. A second ticket kiosk offers another route.</desc>
-            <defs>
-              <pattern id="floor-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#52676e" stroke-width="1"/></pattern>
-            </defs>
-            <rect x="26" y="24" width="448" height="280" rx="4" fill="#263e48"/>
-            <rect x="26" y="24" width="448" height="280" fill="url(#floor-grid)"/>
-            <path d="M26 304H474V328H26Z" fill="#78583e"/>
-            <path d="M239 304V248H153V164H237V88H318V40" fill="none" stroke="#95f8e8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
-            <path d="M237 164H350V88H318" fill="none" stroke="#efac50" stroke-width="3" stroke-dasharray="5 6"/>
-            <g fill="#101c29" stroke="#a86b3d" stroke-width="3"><rect x="94" y="116" width="58" height="42" rx="3"/><rect x="350" y="118" width="54" height="40" rx="3"/><rect x="272" y="144" width="30" height="28" rx="3"/><path d="M296 47V27q22-22 44 0v20Z"/></g>
-            <g fill="#eaf0ee" font-family="system-ui, sans-serif" font-size="15" font-weight="600">
-              <text x="76" y="105">Ticket desk</text><text x="339" y="107">Tea stop</text>
-              <text x="265" y="193">Kiosk</text><text x="353" y="44">Gate</text>
-              <text x="188" y="344">Landing</text>
-            </g>
-            <circle cx="239" cy="254" r="8" fill="#95f8e8" stroke="#101c29" stroke-width="2"/>
-          </svg>
-          <figcaption><span>Gameplay diagram</span> A simplified route. Actual paths depend on your layout and each party’s needs.</figcaption>
-        </figure>
-        <ol class="walkthrough">
-          <li><strong>Prepare the crossing.</strong> Read the arrivals, weather and departure times.</li>
-          <li><strong>Arrange the floor.</strong> Place or rotate fixtures and preview routes, including step-free access.</li>
-          <li><strong>Start the operation.</strong> Set your stock and prepare limited dispatch orders before opening.</li>
-          <li><strong>Receive the spirits.</strong> Parties arrive at the landing and follow their assigned routes.</li>
-          <li><strong>Serve their needs.</strong> They register for tickets and visit required services. Optional purchases can be skipped.</li>
-          <li><strong>Watch the queues.</strong> Pause to inspect a delay, then reroute an eligible party or make a priority call.</li>
-          <li><strong>Board the ferry.</strong> Parties that finish required services reach their gate before its cutoff.</li>
-          <li><strong>Collect the result.</strong> On-time fares and completed sales appear in the report.</li>
-          <li><strong>Reinvest.</strong> Buy stock, research, fixtures or more room where it helps.</li>
-          <li><strong>Run the next operation.</strong> A new mix of arrivals or departures changes the problem. A campaign clear needs at least 60% of travelers on time.</li>
-        </ol>
-      </div>
+      <div class="section-head"><p class="eyebrow">03 · Real-time play</p><h2>The boats keep moving while you build</h2><p>You’re watching a boat leave Tinbell when you spot an empty landing under the falls. Click it. You can see what it costs to open Slate Steps. While you’re deciding, Tinbell’s next passengers are already arriving.</p></div>
+      <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/buy-slate.webp" width="1672" height="941" style="height:auto" loading="lazy" alt="A working Tinbell ferry approaches the central spiral while the closed Slate Steps pier is selected."><figcaption>Concept · Before purchase. The outlined dock is for sale. Prices and earnings in these images are examples.</figcaption></figure>
+      <div class="split prose"><div><h3>Buy the dock</h3><p>Pay once to open the existing harbor. Its lights come on, a starter boat enters service and the first local spirits arrive. Pan back to Tinbell whenever you like.</p></div><div><h3>Take your time</h3><p>Play at normal speed, speed things up or pause to look around. There’s no end turn, start button between sailings or report you have to dismiss to keep playing.</p></div></div>
+      <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/two-harbors.webp" width="1672" height="941" style="height:auto" loading="lazy" alt="Both docks are open. A ferry releases its passengers into the hands of the river while another loads."><figcaption>Concept · Later, after buying Slate Steps and adding a berth. The river receives souls while both markets carry on.</figcaption></figure>
     </section>
 
     <section class="chapter" id="loop">
-      <div class="section-head"><p class="eyebrow">04 · The core loop</p><h2>Plan, run, learn, grow</h2><p>Each shift shows you where the crossing works and where it slows down. The next investment is your chance to solve that bottleneck.</p></div>
-      <ol class="flow">
-        <li><span>01</span><strong>Plan the crossing</strong><p>Place services, allocate supplies and check routes.</p></li>
-        <li><span>02</span><strong>Run a shift</strong><p>Watch parties move and intervene where needed.</p></li>
-        <li><span>03</span><strong>Read the result</strong><p>See who boarded, what sold and where time went.</p></li>
-        <li><span>04</span><strong>Improve and repeat</strong><p>Spend earnings on capacity, stock or automation.</p></li>
-      </ol>
-      <p class="section-end">As automation grows, you spend less time handling individual queues and more time deciding how the whole network should run.</p>
+      <div class="section-head"><p class="eyebrow">04 · The crossing</p><h2>Follow one boat home</h2><p>Watch a group arrive, get tickets and join the boarding line. They can stop for tea if there’s time. Once the ferry is full or its departure timer runs out, it finishes boarding and leaves.</p></div>
+      <div class="split prose"><div><h3>Outward</h3><p>The boat follows the current to the middle. When the river receives the passengers, you earn the crossing fare for each soul delivered.</p></div><div><h3>Home again</h3><p>The ferry returns empty. If it’s still out when the next crowd arrives, they wait. A second boat helps here. A faster tea counter won’t.</p></div></div>
     </section>
 
     <section class="chapter" id="journey">
-      <div class="section-head"><p class="eyebrow">05 · The whole journey</p><h2>One bell becomes a regional network</h2><p>Five acts take you from a single landing to a network of distinct terminals. Each act has six authored operations, with new decisions layered onto familiar rules.</p></div>
-      <div class="journey-route" aria-label="Campaign route from Tinbell Pier to Lantern Harbor">
-        <span>Tinbell</span><span>Slate</span><span>Gull</span><span>Driftwood</span><span>Lantern</span>
-      </div>
-      <div class="timeline">
-        <article><span class="time">First minutes</span><div><h3>First Bell · Tinbell Pier</h3><p>Start with a small hall, a ticket desk, basic concessions and one gate. Place services near useful routes, send the first shift through and see your first fares. The quiet quay makes delays easy to spot.</p><p>Use your first Credits to buy Queue Rails or save for a self-service ticket kiosk when it unlocks. You are learning to read the floor and keep the step-free route open.</p></div></article>
-        <article><span class="time">Early game</span><div><h3>Echo Stair · Slate Steps</h3><p>Commission Tinbell and begin active Network Cycles. Earn fares and sales at the stops you run. Slate’s piers divide the concourse, so a short walk and a short queue can point to different choices.</p><p>Set up a second service point or a Queue Marshal policy. Decide when a live priority call is worth using, and when to leave Tinbell running its saved plan.</p></div></article>
-        <article><span class="time">Midgame</span><div><h3>Lantern Exchange · Gull Market</h3><p>Parcel pickups join tea and oat cakes. Stock the right goods, decide whether to add a market lane or parcel locker, and plan for two departures. A second gate can separate groups. The market aisle and parcel shelves change the layout.</p><p>With several stops commissioned, compare service, stock and dispatch investments. Spend your growing income on the bottleneck that matters for the contract you want to run.</p></div></article>
-        <article><span class="time">Late game</span><div><h3>Veil Crossing · Driftwood Quay</h3><p>Rain slows travel across exposed floor. Cover the busiest walkway or invest in Coastal Cover, then weigh that space against other services. Stock Runner can move owned supplies to a set level.</p><p>Earlier stations can run their saved plans while you focus on the exposed crossing. Network research can coordinate stock and open more building space as demand grows.</p></div></article>
-        <article><span class="time">Endgame</span><div><h3>Last Beacon · Lantern Harbor</h3><p>Two separated gate approaches bring the earlier lessons together. Commission the final terminal, tune your policies and prepare all five stops for the Coastal Service Charter. The route map now connects the full region.</p><p>Your challenge is to balance service, gate assignments and supplies across four automated stops and one live focus. The same layouts and balances carry into the Charter.</p></div></article>
-        <article><span class="time">After the campaign</span><div><h3>Keep the network moving</h3><p>Run repeatable Network Cycles for active earnings, build Route Reputation and try different investments. Revisit cleared operations for missing mastery Trust, or explore challenges and bounded free play for local results.</p><p>You can refine each terminal’s layout and policies, then start another Charter attempt with the network you have built.</p></div></article>
-      </div>
-      <p class="section-end"><a href="#building">See the starting hall and its two expansions ↓</a></p>
+      <div class="section-head"><p class="eyebrow">05 · Progression</p><h2>Another boat or another harbor?</h2><p>You can spend today’s earnings on a bigger ferry at Tinbell or save up to open a second shore. Buying a dock brings new customers, but it also gives you another place to look after.</p></div>
+      <div class="split prose"><div><h3>Start small</h3><p>Tinbell starts open. The other four locations are fixed on the map. Select a closed dock to inspect its price, starter equipment and how far its ferries have to travel.</p></div><div><h3>Grow at your pace</h3><p>Buy an available harbor when you can afford it. You don’t have to clear six scenarios first. Each upgrade belongs to the dock or boat you picked. Your credits are shared across the river.</p></div></div>
     </section>
 
     <section class="chapter" id="building">
-      <div class="section-head"><p class="eyebrow">06 · Construction</p><h2>Make room for the right services</h2><p>Drag a fixture onto the hall, rotate it and preview its access routes before committing. Moving a fixture is free during planning. Fixed piers, entrances and gate positions shape the space you can use.</p></div>
-      <div class="expansion" aria-label="Two stages of eastward terminal expansion">
-        <div><div class="floor base"></div><strong>Starting hall</strong><span>12 × 8 cells</span></div>
-        <div><div class="floor first"></div><strong>First east wing</strong><span>14 × 8 cells</span></div>
-        <div><div class="floor second"></div><strong>Second east wing</strong><span>16 × 8 cells</span></div>
-      </div>
-      <div class="detail-images growth-gallery">
-        <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/tinbell-base.webp" alt="Unity view of the starting Tinbell hall" loading="lazy"><figcaption>Unity · Starting hall</figcaption></figure>
-        <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/tinbell-wing-one.webp" alt="Unity view of Tinbell with its first east wing open" loading="lazy"><figcaption>Unity · First east wing</figcaption></figure>
-        <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/tinbell-wing-two.webp" alt="Unity view of Tinbell with both east wings open" loading="lazy"><figcaption>Unity · Both east wings</figcaption></figure>
-      </div>
-      <p class="caption-note">These staged Unity views show the added floor and sample fixtures. Your own purchases determine what fills the space.</p>
-      <p class="section-end">Each wing adds 16 floor cells and two fixture slots. Put a ticket kiosk beside a busy desk for parallel service, use Queue Rails for a targeted queue, or open the second gate where the layout supports it. The new space gives you room to place more services.</p>
-      <div class="split fixture-feature">
-        <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/fixtures.webp" alt="Unity close-up of the ticket desk, concession counter and information post" loading="lazy"><figcaption><span>Unity · fixture study</span> Service points have distinct shapes and access sides.</figcaption></figure>
-        <div class="prose"><h3>Choose what the floor needs</h3><p>The first east wing can be purchased after Tinbell’s six operations and 12 Trust. The second requires 24 Trust. Neither adds service capacity until you place something useful.</p><p>For example, a ticket kiosk serves another line, while a second boarding gate can separate departures at later stops. Keep the step-free route open when you place either one.</p></div>
-      </div>
+      <div class="section-head"><p class="eyebrow">06 · Construction</p><h2>Try the layout before you pay</h2><p>Zoom in and place a preview where you want the new counter. Rotate it, check where the line will form and make sure everyone can still get from the entrance to a boat.</p></div>
+      <div class="split prose"><div><h3>Keep the path open</h3><p>A preview costs nothing. Confirming checks the current price, space and paths again. If a ghost is using the space, the move waits for you to try again.</p></div><div><h3>Give the boat room</h3><p>A gate sorts people on land. A berth lets a boat tie up. Adding a gate won’t give you another boat, and a second berth won’t fill itself.</p></div></div>
     </section>
 
     <section class="chapter" id="economy">
-      <div class="section-head"><p class="eyebrow">07 · Economy</p><h2>Earn through service, spend on capacity</h2></div>
-      <div class="split">
-        <div class="prose"><h3>What comes in</h3><p>Each person who boards on time earns 2 Credits. Completed concession sales bring in Credits too. Harbor Tea, Oat Cakes and parcels cost Credits to order, and a crate is used only when its matching request is served.</p><p>Clearing an authored operation for the first time adds 12 Credits and one Network Trust. Trust unlocks research and is never spent. Board 95% of travelers on time to earn an operation’s one-time mastery Trust. A later replay can recover a missed reward.</p></div>
-        <div class="prose"><h3>What you choose</h3><p>Suppose the ticket line is slow. Spend Credits on a kiosk or service research, then compare the next forecast and result. If the delay is at the gate instead, a faster desk may do little.</p><p>Buy stock from the shared warehouse and allocate it before a shift. Invest in expansions or network research as demand grows. Earnings come from completed active operations, with no income while paused or away.</p></div>
-      </div>
-      <p class="section-end">After three Network Cycles with at least 80% on time, a stop can gain Route Reputation and attract more travelers, up to a cap. More demand creates earning potential and more work for the layout you have built. Network Cycles pay fares and sales without awarding Trust.</p>
+      <div class="section-head"><p class="eyebrow">07 · Economy</p><h2>Where did the money go?</h2><p>The big number is what you can spend now. The smaller number shows how much the service earned over the last minute of game time. Buying a dock comes out of your balance once.</p></div>
+      <div class="split prose"><div><h3>Watch the line</h3><p>If twelve souls arrive every minute but your boats can carry only eight, the queue grows by four a minute. Look at seats, loading time and the return trip before adding another desk.</p></div><div><h3>Watch the counters</h3><p>If the boat keeps leaving half empty while everyone waits for tickets, improve the desk instead. Tea, snacks and parcels can earn extra credits. An empty shelf should never strand a passenger.</p></div></div>
     </section>
 
     <section class="chapter" id="research">
-      <div class="section-head"><p class="eyebrow">08 · Research &amp; automation</p><h2>Four ways to improve the network</h2><p>Trust opens research options. Credits pay for the upgrades you choose, and many improvements apply to one terminal at a time.</p></div>
-      <div class="branch-list">
-        <article><span>01</span><div><h3>Passenger Flow</h3><p>Shorten service time, improve gate capacity or protect step-free routes. Pair a faster desk with a useful queue layout.</p></div></article>
-        <article><span>02</span><div><h3>Commerce</h3><p>Improve concession service, parcel handling and stock capacity. A second market lane can help when optional requests pile up.</p></div></article>
-        <article><span>03</span><div><h3>Automation</h3><p>Set queue and gate policies, increase dispatch capacity and automate stock transfers. Stock Runner moves owned stock toward your chosen level. You still buy the supplies.</p></div></article>
-        <article><span>04</span><div><h3>Network</h3><p>Open east wings, improve demand forecasts and coordinate stock planning across commissioned stops.</p></div></article>
-      </div>
-      <div class="modes">
-        <div><strong>Focus</strong><span>Manage this terminal live.</span></div>
-        <div><strong>Automated</strong><span>Run its saved layout and policies.</span></div>
-        <div><strong>Standby</strong><span>Hold the stop out of the cycle. It earns nothing.</span></div>
-      </div>
-      <p class="section-end">After Tinbell is commissioned, choose a contract and one focus terminal for a three-minute Network Cycle. Other commissioned stops can run automatically or stay on standby. You can inspect their results, then adjust their plans between cycles.</p>
-      <div class="network-example" aria-label="Example network cycle with four commissioned stops">
-        <div><strong>Tinbell</strong><span>Automated</span></div>
-        <div><strong>Slate</strong><span>Standby</span></div>
-        <div class="live"><strong>Gull</strong><span>Focus</span></div>
-        <div><strong>Driftwood</strong><span>Automated</span></div>
-      </div>
-      <p class="caption-note">Example cycle · You manage Gull live. Tinbell and Driftwood run saved policies. Slate stays on hold.</p>
-      <p class="section-end">For a busy market, pair faster concession service with stock allocated to that stop. Later, Shared Stock Planning helps coordinate supplies across the network while a Stock Runner transfers the goods you already own.</p>
+      <div class="section-head"><p class="eyebrow">08 · Automation</p><h2>Leave a harbor running</h2><p>All open docks keep working, even off camera. Set how long a boat should wait, where spare stock should go and which queues need help. Zooming in gives you a closer look. It doesn’t make the chosen dock run faster.</p></div>
+      <div class="split prose"><div><h3>See the whole river</h3><p>Zoom out for waiting counts, ferry positions and warnings. Select a warning to go straight to the affected pier.</p></div><div><h3>Make one change</h3><p>Compare arrivals, completed crossings and net earnings before and after the upgrade. Give the boat time to make a full trip before judging it.</p></div></div>
       <div id="perks" class="section-head" style="margin-top:4rem;scroll-margin-top:6rem">
         <p class="eyebrow">Lantern Lines · Planned feature</p>
         <h2>What kind of harbor would you run?</h2>
-        <p>Two people miss the ferry by a second. You could train one ticket desk to handle families faster. Or you could pick Midnight Bell. Each job you finish in the first 30 seconds puts half a second aside for someone cutting it close at the end of the shift.</p>
+        <p>Try a build focused on shorter lines, better sales or less micromanagement. Each perk costs one point. The last two choices in each branch are alternatives.</p>
       </div>
-      <p class="section-end">You get a point the first time you clear each shift. Get 95% of travelers aboard on three different shifts at the same stop and you earn a bonus point there. That gives you 30 to 35 points for 60 perks. Mix and match as much as you like between shifts. It’s free to change your mind.</p>
-      <p class="section-end">Try it below. Start with six clears to see what you could afford after Tinbell, or leave it at 30 and plan your final build. Each perk costs one point. You can take both paths, then pick one of the two specialties at the bottom of each line.</p>
-      <p><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/06_Progression_and_Content/LANTERN_LINES.md">See every perk and three example builds ↗</a></p>
+      <p class="section-end">Design experiment · The 60 perks below are a planning sandbox. Try 6 milestones for an early build or 30 for a late one. The point rewards, timing and bonuses still need testing in continuous play. The planner doesn’t change your game.</p>
+      <p class="section-end">For these experiments, opening bonuses start when the first ferry docks and refresh on its return. Switching views never refreshes them. Home means a saved assignment, independent of the camera.</p>
       <div id="perk-planner"></div>
       <script type="application/json" id="perk-data">
 [
@@ -347,17 +252,17 @@
       {
         "id": "M8",
         "name": "Mixed Basket",
-        "effect": "Sell two different goods in one shift. The next 3 sales each take 1 second less. Once per shift."
+        "effect": "Sell two different goods within 60 seconds. The next 3 sales each take 1 second less. Cooldown of 60 seconds."
       },
       {
         "id": "M9",
         "name": "House Special",
-        "effect": "Pick tea or cakes before the shift. That good takes 35% less time to serve. The other takes 1 second longer."
+        "effect": "Pick tea or cakes as your specialty. That good takes 35% less time to serve. The other takes 1 second longer."
       },
       {
         "id": "M10",
         "name": "Send It Ahead",
-        "effect": "Each parcel sale banks a stamp. Spend 2 stamps automatically to halve the next parcel job. Stamps expire at shift end."
+        "effect": "Each parcel sale banks a stamp. Spend 2 stamps automatically to halve the next parcel job. Keep unused stamps at this dock."
       }
     ]
   },
@@ -403,7 +308,7 @@
       {
         "id": "D8",
         "name": "Two Flags",
-        "effect": "Use both order types in one shift. The first mandatory job to start after the second type saves 2 seconds."
+        "effect": "Use both order types within 60 seconds. The first mandatory job to start after the second type saves 2 seconds."
       },
       {
         "id": "D9",
@@ -510,7 +415,7 @@
       {
         "id": "L7",
         "name": "Traveling Crew",
-        "effect": "At Automated terminals, the first mandatory job at each provider saves 1 second."
+        "effect": "At docks with automatic dispatch, the first mandatory job at each provider saves 1 second."
       },
       {
         "id": "L8",
@@ -520,12 +425,12 @@
       {
         "id": "L9",
         "name": "Resident Keeper",
-        "effect": "At the Focus terminal, your chosen provider takes 25% less time on mandatory jobs. Other mandatory providers there add half a second per job."
+        "effect": "At the designated home dock, your chosen provider takes 25% less time on mandatory jobs. Other mandatory providers there add half a second per job."
       },
       {
         "id": "L10",
         "name": "Circuit Riders",
-        "effect": "At each Automated terminal, the first 4 mandatory jobs take 20% less time. The first 2 at Focus take 1 second longer when any remote runs."
+        "effect": "At each other dock with automatic dispatch, the first 4 mandatory jobs take 20% less time. The first 2 at the home dock take 1 second longer while another dock runs."
       }
     ]
   }
@@ -608,7 +513,7 @@
   function reasonFor(index) {
     const id = nodeId(index);
     if (owned.has(id)) return '';
-    if (clears < unlocks[index]) return `Unlocks at ${unlocks[index]} ${index ? 'clears' : 'clear'}`;
+    if (clears < unlocks[index]) return `Unlocks at ${unlocks[index]} ${index ? 'milestones' : 'milestone'}`;
     const required = parents[index];
     if (required.some(key => !owned.has(nodeId(key)))) return `Requires ${required.map(key => getNodes()[key]?.name).join(' and ')}`;
     if ((index === 8 && owned.has(nodeId(9))) || (index === 9 && owned.has(nodeId(8)))) return 'Other specialty chosen';
@@ -639,18 +544,18 @@
     const tree = trees[selectedTree], nodes = tree.nodes || [], focus = document.activeElement?.dataset?.focusKey;
     const cards = nodes.map((node, index) => {
       const id = node.id, has = owned.has(id), reason = reasonFor(index);
-      return `<article class="pp-node ${index === 0 ? 'pp-root' : index === 7 ? 'pp-wide' : ''} ${has ? 'pp-owned' : ''} ${reason ? 'pp-locked' : ''}"><div class="pp-meta"><span>${has ? 'Owned' : reason ? 'Locked' : 'Available'}</span><span>${unlocks[index]} ${index ? 'clears' : 'clear'} · 1 point</span></div>
+      return `<article class="pp-node ${index === 0 ? 'pp-root' : index === 7 ? 'pp-wide' : ''} ${has ? 'pp-owned' : ''} ${reason ? 'pp-locked' : ''}"><div class="pp-meta"><span>${has ? 'Owned' : reason ? 'Locked' : 'Available'}</span><span>${unlocks[index]} ${index ? 'milestones' : 'milestone'} · 1 point</span></div>
         <h4>${node.name}</h4><p>${node.effect}</p>
         <button type="button" data-pick="${index}" data-focus-key="pick-${id}" ${reason ? 'disabled' : ''}>${has ? 'Refund ' + refundSet(index).size + (refundSet(index).size === 1 ? ' point' : ' points') : reason || 'Unlock perk'}</button></article>`;
     });
     host.innerHTML = `<div class="pp-shell"><div class="pp-head"><div><p class="eyebrow">Harbor progression</p><h3>Perk planner</h3><p class="pp-muted">${tree.pitch || 'Plan a build for this harbor.'}</p></div>
         <button type="button" data-action="reset" data-focus-key="reset">Reset build</button></div>
         <div class="pp-controls">
-        <label>Campaign clears<input data-input="clears" data-focus-key="clears" type="number" min="0" max="30" value="${clears}"></label>
+        <label>Milestones<input data-input="clears" data-focus-key="clears" type="number" min="0" max="30" value="${clears}"></label>
         <label>Mastery bonuses<input data-input="bonus" data-focus-key="bonus" type="number" min="0" max="${maximumBonus(clears)}" value="${bonus}"></label>
         <button type="button" data-action="undo" data-focus-key="undo" ${history.length ? '' : 'disabled'}>Undo last change</button></div>
         <div class="pp-tabs" role="group" aria-label="Perk trees">${trees.map(routeMap).join('')}</div>
-        <div class="pp-summary" aria-live="polite"><strong>${Math.max(0, pointsAvailable(clears, bonus) - owned.size)} points left</strong><span>${owned.size} spent</span><span>${clears} clears · ${bonus} bonus</span></div>
+        <div class="pp-summary" aria-live="polite"><strong>${Math.max(0, pointsAvailable(clears, bonus) - owned.size)} points left</strong><span>${owned.size} spent</span><span>${clears} milestones · ${bonus} bonus</span></div>
         <p class="pp-notice" role="status">${notice}</p>
         <div class="pp-tree" aria-label="${tree.name} perk tree">${cards[0]}
         <div class="pp-columns">${cards[1]}${cards[2]}</div>
@@ -693,13 +598,13 @@
       <div class="section-head" id="visual-direction" style="scroll-margin-top:6rem"><p class="eyebrow">09 · The five locations</p><h2>Five shores of the same river</h2><p>We want opening a new dock to feel like stepping into another world. These are our plans for the five shores. The pictures show the earlier Unity scenes, before the new landscapes and ghost designs.</p></div>
       <div class="locations">
         <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/tinbell.webp" alt="Unity view of Tinbell Pier and its bell arch" loading="lazy"></figure><div><p class="eyebrow">01 · First Bell</p><h3>Tinbell Pier · Bell Coast</h3><p>Picture an old Greek coast at sunset, with cypress trees and a bronze bell above one gate. As the pier grows, a shaded row of limestone columns follows the curve of the bay.</p></div></article>
-        <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/slate.webp" alt="Unity scene view of the Slate Steps terminal" loading="lazy"></figure><div><p class="eyebrow">02 · Echo Stair</p><h3>Slate Steps · Jade Hollow</h3><p>A waterfall drops into a forest pool surrounded by Maya-inspired terraces. Two stone pillars split the hall. As you expand, more of the terraces emerge above the trees.</p></div></article>
+        <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/slate.webp" alt="Unity scene view of the Slate Steps terminal" loading="lazy"></figure><div><p class="eyebrow">02 · Echo Stair</p><h3>Slate Steps · Jade Hollow</h3><p>A waterfall drops into a forest pool surrounded by Maya-inspired terraces. The path bends around a pool. As you expand, more of the terraces emerge above the trees.</p></div></article>
         <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/gull.webp" alt="Unity scene view of the Gull Market terminal" loading="lazy"></figure><div><p class="eyebrow">03 · Lantern Exchange</p><h3>Gull Market · Reed Delta</h3><p>On an ancient Egyptian-inspired river delta, stalls spread under linen awnings between the palms. The first few baskets grow into a covered market stretching along the reeds.</p></div></article>
         <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/driftwood.webp" alt="Unity scene view of the exposed Driftwood Quay terminal" loading="lazy"></figure><div><p class="eyebrow">04 · Veil Crossing</p><h3>Driftwood Quay · Snow Fjord</h3><p>A timber landing reaches into a Norse fjord. Snow sits high on the peaks while rain drums on the shelter roofs. Each covered stretch gives the waiting ghosts a little more shelter.</p></div></article>
-        <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/lantern.webp" alt="Unity scene view of the Lantern Harbor terminal" loading="lazy"></figure><div><p class="eyebrow">05 · Last Beacon</p><h3>Lantern Harbor · Maple Isles</h3><p>In a valley inspired by old Japan, red maples hang over the water. As each gate opens, its pavilion lights up across the inlet. From the bridge you can see both rows of lanterns leading to the final beacon.</p></div></article>
+        <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/lantern.webp" alt="Unity scene view of the Lantern Harbor terminal" loading="lazy"></figure><div><p class="eyebrow">05 · Last Beacon</p><h3>Lantern Harbor · Maple Isles</h3><p>In a valley inspired by old Japan, red maples hang over the water. As each gate opens, its pavilion lights up across the inlet. From the bridge you can see both rows of lanterns leading to the harbor beacon.</p></div></article>
       </div>
       <p class="caption-note">Saved Unity scenes with staged activity. The game still needs a full playthrough test.</p>
-      <div class="section-head" id="destinations" style="scroll-margin-top:6rem"><p class="eyebrow">Character concepts · Front and back</p><h2>Who comes through the arch?</h2><p>Each port welcomes its own ghosts. At Slate Steps a little waterfall floats into line. At Lantern Harbor two tails curl behind each new arrival like flames. The whole crowd changes when you open a new dock.</p><p>These are the five character designs. Look at a ghost to see where it came in. Look at its ticket to see when it leaves.</p></div>
+      <div class="section-head" id="destinations" style="scroll-margin-top:6rem"><p class="eyebrow">Character concepts · Front and back</p><h2>Who arrives here?</h2><p>Each port welcomes its own ghosts. At Slate Steps a little waterfall floats into line. At Lantern Harbor two tails curl behind each new arrival like flames. The whole crowd changes when you open a new dock.</p><p>These are the five character designs. Look at a ghost to see where it came in. Its ticket shows the next sailing and gate.</p></div>
       <div class="locations">
         <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/bell-coast.webp" style="aspect-ratio:3/2;object-fit:contain" alt="Bell Coast ghost from the front and back. Flared glass body with a swinging drop." loading="lazy"></figure><div><p class="eyebrow">Tinbell Pier · bell</p><h3>Bell Coast</h3><p>A little glass bell floats above the ground. Watch the drop inside swing when the ghost stops.</p></div></article>
         <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/jade-hollow.webp" style="aspect-ratio:3/2;object-fit:contain" alt="Jade Hollow ghost from the front and back. Square head and floating stone terraces." loading="lazy"></figure><div><p class="eyebrow">Slate Steps · three steps</p><h3>Jade Hollow</h3><p>Look for a square head and floating stone steps. A tiny waterfall runs right through the gaps.</p></div></article>
@@ -708,15 +613,12 @@
         <article><figure><img src="design/17_Game_Presentation/outputs/partner-site-media/maple-isles.webp" style="aspect-ratio:3/2;object-fit:contain" alt="Maple Isles ghost from the front and back. Swept curl and two flame tails." loading="lazy"></figure><div><p class="eyebrow">Lantern Harbor · maple leaf</p><h3>Maple Isles</h3><p>The head curls to one side like a flame in the wind. Two flowing tails follow the turn a moment later.</p></div></article>
       </div>
       <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/tinbell-spirit-study.webp" alt="A hooded passenger beside the stepped Jade Hollow ghost and the flowing Maple Isles ghost at Tinbell" loading="lazy"><figcaption><span>Unity · Character test</span> The old passenger on the left gives us a size comparison. Jade Hollow is in the middle and Maple Isles is on the right. We placed them together to check how they look in the queue. This was a size test. In the game they belong at Slate Steps and Lantern Harbor respectively.</figcaption></figure>
-      <p class="section-end"><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules">Check the arrival docks and boarding rules</a> or <a href="#plan">jump to the development guides</a>.</p>
+      <p class="section-end"><a href="#rules">Check the arrival docks and boarding rules</a> or <a href="#plan">jump to the development guides</a>.</p>
     </section>
 
     <section class="chapter" id="variety">
-      <div class="section-head"><p class="eyebrow">10 · Variety</p><h2>Different arrivals, different decisions</h2></div>
-      <div class="split">
-        <div class="prose"><p>Some parties need several services in order. Others have optional requests. Transfers can have tight cutoffs, and step-free routes must remain open. A crowded desk, an exposed path or two departures can each change the best plan.</p><p>Regional Connection brings lighter traffic, Market Transfer puts more pressure on stock, and Weather Rush brings a coastal squall. A storm can make shelter more valuable than another counter. Check the report to see which delay actually mattered.</p></div>
-        <div class="prose"><p>After the campaign, 12 challenges add restrictions such as a single gate, limited stock or no automation. Three bounded free-play templates let you try different passenger mixes and intensity levels. These modes keep local results without paying campaign rewards.</p><p>Replay a cleared operation to recover unclaimed mastery Trust. Its fares and sales pay only once. A missed departure never destroys the terminal or puts you in debt.</p></div>
-      </div>
+      <div class="section-head"><p class="eyebrow">10 · Local challenges</p><h2>Same destination, different problems</h2><p>At Slate Steps a whole group can arrive together. At Gull Market a parcel queue might spill into the main aisle. A long fjord crossing can leave a perfectly good dock waiting for a boat.</p></div>
+      <div class="split prose"><div><h3>Where the ferry is</h3><p>Select a vessel to see its home, seats, passengers, current trip and estimated return. Follow it across the water or jump home.</p></div><div><h3>Where the delay is</h3><p>Look for the longest wait, full sailings and idle berths. A warning stays with its dock until the problem clears.</p></div></div>
     </section>
 
     <section class="chapter" id="art">
@@ -732,7 +634,7 @@
       </div>
       <div class="split prose">
         <div><h3>Built from harbor shapes</h3><p>Pointed arches and buttresses take inspiration from <a href="https://www.english-heritage.org.uk/visit/places/whitby-abbey/history-and-stories/history/significance/">Whitby Abbey</a> and the waterfront facade of <a href="https://palazzoducale.visitmuve.it/en/building-and-history/">Venice’s Doge’s Palace</a>. Working quays, bridges and boatyards inform the timber decks and slender ferries. The designs remain original to this world.</p></div>
-        <div><h3>Readable from above</h3><p>You should be able to tell where a ghost is going just from its shape. A fixed elevated view keeps the floor and gates visible. Dark water carries broken cyan reflections, while lantern pools warm the stone. The interface uses clear labels, shapes and route lines alongside color.</p></div>
+        <div><h3>Readable from above</h3><p>You should be able to tell where a ghost arrived just from its shape. A fixed angle with free pan and zoom keeps the floor and gates visible. Dark water carries broken cyan reflections, while lantern pools warm the stone. The interface uses clear labels, shapes and route lines alongside color.</p></div>
       </div>
       <div class="detail-images">
         <figure><img src="design/17_Game_Presentation/outputs/partner-site-media/architecture.webp" alt="Unity study of the Tinbell Gothic portal and lanterns" loading="lazy"><figcaption>Unity study · Architecture and materials</figcaption></figure>
@@ -759,19 +661,14 @@
     </section>
 
     <section class="chapter" id="endgame">
-      <div class="section-head"><p class="eyebrow">13 · The endgame</p><h2>The Coastal Service Charter</h2><p>The final challenge asks whether your five crossings can work together. Across five successive cycles, you focus on a different terminal each time while the other four run their saved automated policies.</p></div>
-      <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/charter-concept.webp" alt="Concept art of the developed five-stop spectral river network" loading="lazy"><figcaption><span>Concept art</span> The intended scale and atmosphere of the connected harbor.</figcaption></figure>
-      <div class="charter-route" aria-label="Charter focus rotates through all five terminals">
-        <span>Tinbell</span><span>Slate</span><span>Gull</span><span>Driftwood</span><span>Lantern</span>
-      </div>
-      <div class="prose"><p>All five stops operate in every cycle. Plan stock, layouts and policies between shifts. During each shift, intervene at the focus stop. The result combines on-time travelers across the five cycles and checks each terminal’s performance. Gold also requires valid step-free routes throughout.</p><p>The intended payoff is a fully connected route, a completed five-part result and a brief musical and visual celebration. Afterward you can run more Network Cycles, improve your best Charter result or take on the extra challenges.</p></div>
-      <p class="section-end">Bronze needs 75% on time across the network and at least 60% at each stop. Silver raises those goals to 85% and 75%. Gold needs 95% across the network and 85% at every stop. All four remote stops must be automated during each Charter cycle.</p>
-      <figure class="map-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/network.webp" alt="Unity route-map scene showing the five named terminals connected along the river" loading="lazy"><figcaption><span>Unity · route-map scene</span> The current presentation of the five-stop route.</figcaption></figure>
+      <div class="section-head"><p class="eyebrow">13 · The full network</p><h2>All five shores are open. Now what?</h2><p>Watch the lights come on around the river. The hands rise as souls reach the center. You can stay with that moment or go straight back to the market. The boats keep running either way.</p></div>
+      <div class="split prose"><div><h3>Keep improving</h3><p>See how many souls you can help without letting a quieter dock fall behind. Change a boat assignment, invest in a new berth or expand the busiest market.</p></div><div><h3>Keep playing</h3><p>Opening the fifth harbor leaves you with the whole network. There’s no final score screen that takes it away from you.</p></div></div>
     </section>
 
     <section class="chapter" id="progress">
-      <div class="section-head"><p class="eyebrow">14 · Current development</p><h2>What is taking shape in Unity</h2><p>The audiovisual foundation is underway. The five terminals, the network map and the menu have audiovisual presentation in Unity. The scenes use staged activity and example states so we can inspect the harbor while gameplay is being built.</p></div>
-      <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/tinbell-current.webp" alt="Tinbell Pier in Unity with the ferry moored below the lit ticket hall" loading="lazy"><figcaption><span>Unity · Tinbell Pier</span> Tinbell in development, with staged passengers and a sample HUD. The video below shows an earlier build.</figcaption></figure>
+      <div class="section-head"><p class="eyebrow">14 · Current development</p><h2>What’s actually in Unity?</h2><p>These are captures of two separate Unity scenes. The shared water, purchases, central crossing and continuous economy shown above are design targets. The old shift HUD in these captures belongs to the earlier build.</p></div>
+      <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/tinbell-live-art.webp" width="1672" height="941" style="height:auto" loading="lazy" alt="Tinbell Pier in the current Unity scene"><figcaption>Unity · Tinbell Pier, individual scene.</figcaption></figure>
+      <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/slate-live-art.webp" width="1672" height="941" style="height:auto" loading="lazy" alt="Slate Steps and its temple in Unity"><figcaption>Unity · Slate Steps, individual scene. Live passenger clearance and departure timing still need work.</figcaption></figure>
       <figure class="video-figure">
         <video controls preload="none" poster="design/17_Game_Presentation/outputs/partner-site-media/tinbell-wing-two.webp" width="960" height="540" aria-label="Silent staged Unity presentation of terminal growth and vessel movement">
           <source src="design/17_Game_Presentation/outputs/partner-site-media/harbor-presentation.mp4" type="video/mp4">
@@ -779,25 +676,30 @@
         </video>
         <figcaption><span>Unity · 19 seconds · silent</span> See Tinbell grow, watch the ferry arrive and leave, then visit the other four stops. These are staged scene views.</figcaption>
       </figure>
-      <p class="section-end"><a href="#demo">Listen to the earlier Tinbell sound demonstration ↑</a> or explore the <a href="#art">architecture, spirit and ferry studies</a>.</p>
-      <div class="split prose"><div><h3>In place</h3><p>The scenes have harbor structures, floor and water materials, service fixtures, spirits, vessels, lighting and audio. There are also screens for the menu, operations and network, plus a staged Charter finale.</p></div><div><h3>Next milestones</h3><p>Connect the presentation to the gameplay systems as they come online, then review complete playable shifts together. The art and audio still need a final in-game review, along with accessibility and performance checks on target hardware.</p></div></div>
     </section>
 
     <section class="chapter" id="plan">
-      <div class="section-head"><p class="eyebrow">15 · Shared development</p><h2>Two sides of the same game</h2></div>
-      <div class="split">
-        <div class="prose"><h3>Audiovisual production</h3><p>We build the models, environments, textures, materials and shaders. We prepare characters, animation, visual effects, sound, music and interface assets, then assemble reusable prefabs and Unity scenes.</p></div>
-        <div class="prose"><h3>Gameplay integration</h3><p>Our development partner implements the simulation, routing, economy, progression and saves, and connects those systems to the prepared scenes and presentation events. Together we review playable shifts and refine the experience.</p></div>
+      <div class="section-head"><p class="eyebrow">15 · Developer reference · River v2</p><h2>What the game needs to do</h2><p>Use this section for the current design. The old timed operations, medal gates, network cycles and Charter finale are retired from the main game. Older scenarios remain useful as test cases.</p></div>
+      <p class="section-end"><strong>Decided</strong> · One continuous 3D world, fixed purchasable docks, upgrades, shared earnings and the Dreaming River at the center. <strong>Working defaults</strong> · Timing, prices, payout rules and unlock details below are for the first playable test. They can change after we try them.</p>
+<div id="rules" class="branch-list" style="scroll-margin-top:6rem">
+        <article><span>01</span><div><h3>One clock for the whole river</h3><p>Drive every owned harbor and ferry from one fixed simulation tick. Start at 1×. Pause, 2× and 4× affect game time everywhere. While paused you can inspect and preview. Apply confirmed edits in order on the first tick back. No offline earnings. Camera position, menus, render rate and unloaded art never advance or stop a dock.</p></div></article>
+        <article><span>02</span><div><h3>One map, five independent ports</h3><p>Keep the existing dock IDs, local 12×8 boards, blocked cells, routes and east wings up to 16 columns. Reserve space for both upgrades on the map. Give each harbor a world anchor and berth positions. Pan and zoom without changing the elevated angle. Use one central destination with separate approach lanes. Exact coastline and travel distances are still open.</p></div></article>
+        <article><span>03</span><div><h3>Buying and upgrading</h3><p>Start with Tinbell, a desk, one berth and a ferry. Show the other four locations with price and starter kit. On confirmation, recheck ownership, funds and space. Deduct once and create the starter service together. Reject duplicate or invalid purchases without charging. Apply capacity upgrades on the next loading visit. Never evict a passenger already aboard.</p></div></article>
+        <article><span>04</span><div><h3>Arrivals and service</h3><p>Feed each open dock a local stream of timed arrivals. Register the whole party, complete required services, then route to a reachable gate. Skip optional purchases if stock or time runs out. Reserve enough seats for the whole party. If they miss a sailing, retain their queue position for the next eligible boat. Never spawn a party larger than the largest boat serving that dock.</p></div></article>
+        <article><span>05</span><div><h3>From berth to rebirth</h3><p>A returning ferry claims a free berth or waits offshore. Start the maximum wait on docking. Close admission when full or time runs out. If empty, wait for the first eligible party. Finish all reserved boarding before moving. Follow the actual walkway to the stair. Sail to the center, transfer the manifest once, then return empty to the same harbor. The hands can welcome several boats together without stopping traffic.</p></div></article>
+        <article><span>06</span><div><h3>Money and measurements</h3><p>A sale consumes one item and credits its price once. Pay the fare once per delivered soul at river transfer. Empty returns earn nothing. Show operating income over the last 60 simulated seconds, less running expenses. Show one-time investments separately. If fewer than 60 seconds have elapsed, show a warming-up indicator. A full ferry can still lose money if it spends too long waiting.</p></div></article>
+        <article><span>07</span><div><h3>Save and recovery</h3><p>Persist tick, speed, random stream, balance, recent ledger, ownership, upgrades, stock, party queues, seat reservations, vessel phase, route progress, timers and paid trip IDs. Loading during transfer must never duplicate souls or credits. Preserve older saves separately until a versioned migration is tested. Never silently reset progress.</p></div></article>
+        <article><span>08</span><div><h3>First playable check</h3><p>Run Tinbell, buy Slate while a ferry is out and improve one boat. Watch both docks for several round trips. Pan away, pause, resume, save during boarding and reload at delivery. Replay identical tick-stamped commands at 1× and 4×. Expect identical balances, passenger totals and boat states at the same tick. Check that nobody walks through the pool or chases a departing boat.</p></div></article>
       </div>
-      <div class="prose"><h3>Where to start in Unity</h3><p>Use <code>release/v0.1.0</code> for shared work. Follow two bell ghosts through Tinbell on different sailings. Change their gates. Their shapes should stay the same and each ticket should keep its original time. Opening Gate B alone should never add a sailing.</p>
-        <p>Start with the <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/MASTER_GAME_DESIGN.md">game design</a> and <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/17_Game_Presentation/FIRST_VERTICAL_SLICE.md">first playable shift</a>. For bookings, use the <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/07_World_Design/WORLD_DESIGN.md#five-shores-and-crossing-rules">five arrivals and boarding rules</a>. Keep a family on one booking. If a ghost model is missing, use a neutral spirit and keep the same boarding rules.</p>
-        <p>For the visuals, see the <a href="#destinations">five ghost concepts</a>, <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/CHARACTER_DESIGN_GUIDE.md">character guide</a>, <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/09_Art_and_Audio/MATERIAL_AND_SHADER_SPECIFICATION.md#graphics-settings-and-fallback-art">graphics settings</a> and <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/11_Technical_Architecture/PERFORMANCE_SPECIFICATION.md">performance targets</a>.</p>
-      </div>
+      <p class="section-end"><strong>Still to tune</strong> · Dock costs, operating expenses, arrival rates, route lengths, ferry sizes, departure timers, perk rewards and recovery when money runs low. Keep these in data. The old shift tables and mockup prices don’t set the live balance.</p>
+      <p class="section-end"><strong>Why these choices?</strong> · Anno’s <a href="https://www.anno-union.com/x-marks-the-spot/">building previews</a> let you try a layout before paying. Its <a href="https://www.anno-union.com/updates/game-update-4-july-30-2019/">pier improvements</a> show why free berths matter. Its <a href="https://www.anno-union.com/updates/game-update-7-march-24-2020/">statistics changes</a> informed how we show upgrades. We also liked how <a href="https://factorio.com/blog/post/fff-380">Factorio keeps the map interactive</a>.</p>
+      <p class="section-end"><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/REALTIME_RIVER.md">Detailed simulation rules and test cases ↗</a> · <a href="#perks">Perk planner</a> · <a href="#destinations">Spirit designs</a></p>
     </section>
+
   </main>
   <footer class="site-footer">
-    <div><strong>Last Stop Market</strong><p>Shared game vision · Spectral River Harbor</p></div>
-    <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/MASTER_GAME_DESIGN.md">Technical design documentation ↗</a>
+    <div><strong>Last Stop Market</strong><p>The Dreaming River · Real-time design</p></div>
+    <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/REALTIME_RIVER.md">Technical design documentation ↗</a>
     <a href="#game">Back to the beginning ↑</a>
   </footer>
   <script>

@@ -1,5 +1,9 @@
 # First Audiovisual Prototype: Scope and Acceptance Brief
 
+> **Current design · D-055** — The new playable target is Tinbell plus a second purchasable harbor operating at the same time. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 **Status:** bounded prototype brief for the selected Spectral River Harbor visual direction; not a production commitment or full-game approval. Treat the [Art Direction Bible](../09_Art_and_Audio/ART_DIRECTION_BIBLE.md), [Color and Lighting Bible](../09_Art_and_Audio/COLOR_AND_LIGHTING_BIBLE.md), and [First Unity Reference Scene plan](../09_Art_and_Audio/FIRST_UNITY_REFERENCE_SCENE.md) as the visual target. The supplied terminal, key-art, and Charter images are AI-assisted concept art, not Unity renders, exact gameplay screenshots, or approved production assets. Create only the explicitly bounded slice assets; keep the game rules and acceptance claims below unchanged.
 
 ## Objective

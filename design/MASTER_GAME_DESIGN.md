@@ -1,5 +1,9 @@
 # MASTER GAME DESIGN — Last Stop Market
 
+> **Current design · D-055** — One continuous river connects five fixed harbors. Buy docks and upgrades while all owned services run. Ferries take local souls to the living current for rebirth and return empty. [Real-time rules and test cases](REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 - **Version:** 1.4 — Spectral River Harbor visual integration
 - **Date:** 2026-12-14
 - **Design completion:** The incremental redesign is selected and its canonical specifications, data, schemas, bounded model reports, and presentation are assembled; remaining design and model gaps are tracked in project status

@@ -1,4 +1,9 @@
 # Presentation Asset Provenance
+## Dreaming River · D-055
+
+The hero and both purchase examples are hosted GPT Image concepts. The two individual dock views in Development are muted Unity Editor camera captures from the saved Tinbell and Slate scenes. The shared map and prices are illustrative. No runtime economy is demonstrated.
+
+In the asset workspace, use outputs/concepts/river-world as the source. Convert to WebP at original size, quality 91, method 6. The media folder uses dreaming-river for soul-journeys/06-river-dreamer, buy-slate for live-01-buy, two-harbors for live-02-running, tinbell-live-art for SCN_Tinbell_Pier-home and slate-live-art for SCN_Slate_Steps-home. Preserve these files during older media refreshes. The following entries document previous editions.
 
 ## Current design and decision status
 

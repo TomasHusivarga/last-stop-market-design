@@ -1,5 +1,9 @@
 # Progression and Initial Release Content
 
+> **Current design · D-055** — Purchase fixed harbors with credits. Progress continues after all five open. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+
+## Previous design reference
+
 **Design status:** Complete provisional design specification. Numerical targets are not balanced or playtested. Design completion is separate from gameplay, technical and commercial validation.
 
 Last Stop Market is an active incremental-management game about operating an island ferry network one shift at a time. The player configures each terminal, buys and allocates stock, runs scheduled service, intervenes with limited dispatch orders, then invests in capabilities that introduce new layout, routing, inventory or automation decisions. There is no idle or offline progress.
