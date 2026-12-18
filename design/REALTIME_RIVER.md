@@ -2,15 +2,15 @@
 
 [Back to the illustrated guide](https://tomashusivarga.github.io/last-stop-market-design/#plan)
 
-**Current design · D-055 and D-056.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
+**Current design · D-055 through D-057.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
 
 ## The crossing · D-056
 
 At normal zoom, follow a single queue and see the ferry pull away. Follow it far enough that the harbor drops out of view. Ships from different islands share the last stretch to the lantern. The Reaper helps the passengers move on to another life. No battle or sorting step interrupts service.
 
-The first Unity layout places Tinbell southwest, Slate northwest, Gull north, Driftwood northeast and Lantern southeast. Seven smaller settlements send their own boats into the channels. Keep these decorative trips outside player berths, money, manifests and traffic constraints. The route lines in the layout show intent only. Check travel times against actual sailing distances before fixing the economy.
+Use the approved game-world-wide scene for the art and distances. Tinbell sits southwest, Slate northwest, Gull north, Driftwood northeast and Lantern southeast. Seven smaller settlements send their own boats into the channels. Keep these decorative trips outside player berths, money, manifests and traffic constraints.
 
-Review the spacing, approaches and room for expansion before refining coastlines or making new assets. The compact painting sets the mood. The wide view sets the scale. [See the Unity layout](https://tomashusivarga.github.io/last-stop-market-design/#progress).
+The twelve boats you see now follow a repeating preview. For ferry service, measure each actual journey from the berth along its bends to the lantern. Test how many people are still waiting when the boat gets back before settling fares and capacity. Keep the smaller game-world scene for comparison. [See the Unity layout](https://tomashusivarga.github.io/last-stop-market-design/#progress).
 
 ## What stays fixed
 

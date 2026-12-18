@@ -1,6 +1,6 @@
 # GameSheet Project Status
 
-> **Current design · D-056** — The first game-world layout is in Unity for review. Tinbell and Slate are static copies. The three other ports, seven settlements and central Reaper are stand-ins. Shared traffic, purchases and the continuous economy remain unverified. [Real-time rules and test cases](REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+> **Current design · D-057** — Use game-world-wide for the world art. Five harbors, seven small settlements and the central Reaper share one scene. The twelve moving boats demonstrate scale and routes. The continuous economy, live boarding and save integration still need testing together. [Real-time rules and test cases](REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
 
 ## Previous design reference
 

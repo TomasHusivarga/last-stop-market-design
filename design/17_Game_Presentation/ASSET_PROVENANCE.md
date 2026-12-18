@@ -73,3 +73,7 @@ The standalone packaging tool is `tools/build_standalone_presentation.py`; it em
 ## River world · D-056
 
 Hosted ChatGPT image generation produced the Reaper composition (06-reaper) and wider spacing study (07-open-water). The guide uses reaper.webp and open-water.webp. world-layout.webp is a Unity camera capture of the static game-world layout. None of these images demonstrates running ferry service.
+
+## Wide world · D-057
+
+world-wide.webp and keeper.webp come from the game-world-wide Unity camera at 1920 × 1080. The scenic vessels follow preview routes. The previous world-layout.webp shows the earlier comparison scene.
