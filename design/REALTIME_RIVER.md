@@ -2,7 +2,7 @@
 
 [Back to the illustrated guide](https://tomashusivarga.github.io/last-stop-market-design/#plan)
 
-**Current design · D-055 through D-057.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
+**Current design · D-055 through D-058.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
 
 ## The crossing · D-056
 
@@ -39,7 +39,7 @@ At each tick apply commands in submission order, progress existing voyages and r
 ### Investment
 
 1. Provide a complete first service at Tinbell with at least one free path, required service, berth and ferry. A new dock purchase creates the same minimum working set atomically. Start arrivals only after activation.
-2. Show the quote, equipment, local demand estimate and trip time before purchase. Allow any closed dock the player can afford. No operation counter. Keep optional guidance separate from purchase eligibility.
+2. Show the quote, equipment, local demand estimate and trip time before purchase. Allow any closed dock once the displayed funding and service conditions are met. Never require offerings from a closed shore. No operation counter. Keep optional guidance separate from purchase eligibility.
 3. Preview construction on the 12×8 local floor. Preserve fixed parcels and blocked cells, east growth to 14 and 16 columns, service access and a walkable path to every active gate and berth. Reject a move into occupied space. Explain why and leave the old layout intact.
 4. Upgrades change one measured constraint at a time. Desks shorten future service jobs. A berth adds a simultaneous docking slot. A vessel adds a sailing. Seat changes start with the next loading visit. A stock runner moves existing items only. An upgrade can improve revenue only if there is demand.
 
@@ -52,14 +52,14 @@ At each tick apply commands in submission order, progress existing voyages and r
 | Queue | Use reachable gates and the actual walk to a berthed vessel. Keep parties intact. Reserve seats in stable arrival order. Never generate a party larger than that dock’s largest vessel. Keep a missed party for the next suitable boat. |
 | Load | Start a maximum dwell timer at docking. Close admission when full or time expires. If empty after timeout, wait for the first eligible party. Count reservations against seats. Finish every reserved boarding before release. If a route breaks, release invalid reservations and return affected parties to the queue once. |
 | Sail | Release the berth only after boarding finishes. Follow the route from the actual stair to the central transfer point. The simulation owns timing, even without rendered models. Presentation samples the same progress. |
-| Transfer | Mark the trip delivered once. Credit the fare per soul and empty the manifest in one transaction. The Reaper can receive several boats together. Animation events never award money. |
+| Transfer | Mark the trip delivered once. Credit the origin shore’s offering per soul and empty the manifest in one transaction. The Reaper can receive several boats together. Animation events never award money. |
 | Return | Travel back to the home dock empty. Claim one free berth or wait offshore in arrival order. Repeat automatically. |
 
 ### Economy and reporting
 
-Pool credits across all harbors. Balance changes by delivered fares plus completed sales minus operating expenses and confirmed purchases. Record each under a separate ledger category. Show operating net over the last 60 simulated seconds, excluding capital purchases. Show elapsed history until a full minute is available. Keep starter service viable without stock or additional spending. For the first test use zero mandatory upkeep until a recovery rule is tested.
+**D-058.** Pay each home shore in its own offerings at transfer. Local upgrades spend local offerings. Major improvements draw from multiple working shores. Ownership and first delivery are separate. Optional lantern actions can help a running harbor. Ignoring them leaves normal service running.
 
-Example only. With 1,240 CR, an 800 CR purchase leaves 440 CR. Eight delivered souls at 5 CR each add 40 CR, leaving 480 CR before other activity. Replaying that arrival or watching the empty return must still leave 480 CR.
+[Implementation table, opening ledger, activity triggers and save cases](05_Economy_and_Balancing/RIVER_BALANCE.md). The playable Tinbell baseline still pays CR. The trial replaces that fare, keeps commerce separate and records operating net per unit over 60 simulated seconds, excluding capital purchases. Use zero mandatory upkeep during calibration.
 
 Show arrivals/minute, souls delivered/minute, longest wait, seat occupancy, berth utilization, round-trip time and operating net by harbor. A boat carrying eight every 60 seconds can serve at most eight per minute. At twelve arrivals per minute the backlog grows by four even with perfect service. A half-empty boat next to a long ticket line points to a different problem.
 
@@ -67,7 +67,7 @@ The Lantern Lines planner explores perk choices. Milestone thresholds, mastery b
 
 ### Persistence and acceptance
 
-Persist version, simulation tick, speed, random stream, pending orders, command receipts, ledger window, upgrades, ownership, local layouts, queues, service progress, inventory, reservations, ferry IDs, home berths, manifests, trip IDs, phase progress and transfer receipts. Preserve pre-river saves. Use a separate version until migration is tested.
+Persist version, simulation tick, speed, random stream, pending orders, command receipts, per-unit ledgers, offering balances, operational flags, activity receipts and timers, upgrades, ownership, local layouts, queues, service progress, inventory, reservations, ferry IDs, home berths, manifests, trip IDs, phase progress and transfer receipts. Preserve pre-river saves. Use a separate version until migration is tested.
 
 - Run two docks at once. Buy the second while the first boat is out. Spam confirmation, try insufficient funds and load a pending purchase. Expect exactly one valid debit and a complete starter kit.
 - Pause mid-boarding. Verify no progress. Repeat identical commands at identical ticks for all speeds and with the camera away. Compare balances, queue order, stock, reservations and trip phases.

@@ -1,6 +1,6 @@
 # Lantern Lines · the harbor perk tree
 
-> **Current design · D-055** — Keep the six branches as a prototype. Replace clear requirements and shift effects before shipping. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+> **Current design · D-058** — Keep the six branches in the planner only. No live point grants, reset timers, shift bonuses or direct wallet grants. Test first delivery per shore as a one-time milestone. Restoring a save or changing speed cannot retrigger it. No perk may bypass a mixed quote. [Implementation table and examples](../05_Economy_and_Balancing/RIVER_BALANCE.md) · [Real-time rules](../REALTIME_RIVER.md). Earlier shift rules below are historical.
 
 ## Previous design reference
 

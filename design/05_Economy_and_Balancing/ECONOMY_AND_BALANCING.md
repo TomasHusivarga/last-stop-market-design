@@ -1,6 +1,6 @@
 # Economy and Balancing
 
-> **Current design · D-055** — Use one shared balance and an event ledger. The working proposal pays at delivery and records upgrades separately from operating earnings. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+> **Current design · D-058** — One wallet per shore pays for local work. Major upgrades draw from several operational shores. The trial keeps shop credits separate. The old economy JSON does not set continuous fares. [Implementation table and examples](../05_Economy_and_Balancing/RIVER_BALANCE.md) · [Real-time rules](../REALTIME_RIVER.md). Earlier shift rules below are historical.
 
 ## Previous design reference
 

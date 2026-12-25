@@ -1,6 +1,6 @@
 # GameSheet Project Status
 
-> **Current design · D-057** — Use game-world-wide for the world art. Five harbors, seven small settlements and the central Reaper share one scene. The twelve moving boats demonstrate scale and routes. The continuous economy, live boarding and save integration still need testing together. [Real-time rules and test cases](REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+> **Current design · D-058** — Tinbell has manual service, staff and a working credit ledger. Local offerings, mixed purchases and optional activities are design targets. Other shores still need live calibration. [Implementation table and examples](05_Economy_and_Balancing/RIVER_BALANCE.md) · [Real-time rules](REALTIME_RIVER.md). Earlier shift rules below are historical.
 
 ## Previous design reference
 

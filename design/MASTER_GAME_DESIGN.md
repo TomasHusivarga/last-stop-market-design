@@ -1,6 +1,6 @@
 # MASTER GAME DESIGN — Last Stop Market
 
-> **Current design · D-056** — Five island harbors share one river. Buy and improve the docks while ferries carry local souls to the Grim Reaper’s lantern for rebirth and sail home empty. [Real-time rules and test cases](REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+> **Current design · D-058** — Run five island harbors in real time. Each crossing earns the home shore’s offerings at the Reaper. Invest locally or combine offerings from several working ports. Help while staff keep serving, or let the network run. [Implementation table and examples](05_Economy_and_Balancing/RIVER_BALANCE.md) · [Real-time rules](REALTIME_RIVER.md). Earlier shift rules below are historical.
 
 ## Previous design reference
 

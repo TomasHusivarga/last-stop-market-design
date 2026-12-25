@@ -1,0 +1,93 @@
+# Tinbell to the second shore
+
+[Back to the river](../REALTIME_RIVER.md) · [Player guide](https://tomashusivarga.github.io/last-stop-market-design/#plan)
+
+**D-058, selected.** Each shore has its own offerings. Spend them locally or combine offerings from several working harbors for major improvements. Players can earn more by getting involved while their staff keep working. They can also leave the river running without doing the optional activities.
+
+**Read the columns separately.** The current build pays credits. The proposed replacement pays offerings instead. All amounts, prices, gates and activities in the trial are adjustable. Do not combine the two fare systems.
+
+## Tinbell implementation table
+
+| Action | Current Tinbell, fe7e343 | First trial | Trigger and limits |
+|---|---|---|---|
+| Open | 120 CR, manual desks, four tea and two snacks | Keep 120 commercial CR and zero offerings for comparison | Once per fresh save. No upkeep. Free walking, tickets and boarding |
+| Arrive | Every 120 simulated seconds, two commuters at 0, day tripper at 15, transfer at 35, family of two at 60, commuter at 85 | Same schedule | Six parties, seven souls. Keep the family together |
+| Serve | E calls the longest waiting eligible party. Ticket service takes 6 s | Keep free manual service | One call per party. No fare at the desk |
+| Hire | Ticket 60, information 30, tea 40, snack 40 CR | Test shared shop CR for staff and stock against local-only costs | Open harbor, available funds after reservations. One clerk per counter, paid once next tick. No wages |
+| Stock and sell | Tea costs 4 and sells for 9 CR. Snack costs 5 and sells for 11 CR | Keep shop receipts in CR for this test | One crate per sale, limit 24 per good including pending orders. Pay for stock next tick. Consume and credit once on completed service |
+| Sail | Eight seats, wait up to 30 s from docking, outbound 45 s, return 45 s | Keep this Tinbell timing for comparison | Leave earlier if full or the next party cannot fit. Never send an empty boat out |
+| Deliver | 2 CR per soul | 2 obols per Tinbell soul, zero fare CR | At the lantern only. Return empty, no income |
+| Improve locally | No live expansion purchase | Test 40 obols for two more seats on one Tinbell boat, once | Next loading visit. Show recent full sailings first. This costs 20 deliveries and cannot help a half-empty boat |
+| Open another shore | Unavailable | Test 420 obols for any second dock. Later purchases cost 140 deliveries from each existing shore | Require all owned docks operational in this trial. Never ask for the new shore’s own currency. No mandatory market purchase |
+| Shared improvement | Unavailable | Test one network signal upgrade for 10 deliveries from each operational shore, minimum two | All owned docks working. Reduce future outward legs by 5% once, rounded up to a tick. No change to a trip in progress |
+
+Commercial CR is a proposed way to keep tea, snacks and staff separate from progression. A local-only alternative charges the same numerical costs in Tinbell obols and starts with 120 obols instead. Do not convert an existing wallet or lock in either commercial model yet. In the shared trial, reserve at least 90 CR for the two essential clerks if the player wants unattended service immediately. If all stock runs out below 4 available CR, test one free tea on request with no pending stock, no resale and no stacking. Keep ticket and information service free by hand. Reject the rescue if it becomes the best way to restock.
+
+## Offerings
+
+These are fictional objects inspired by each place. The counts are test values. Store whole units by source harbor, even when two boats arrive on the same tick.
+
+| Stable dock ID | Inspiration | Proposed wallet ID | One soul | Cost of 10 deliveries | Later dock contribution |
+|---|---|---|---:|---:|---:|
+| tinbell | Greek, worn obols | obol | 2 | 20 | 280 |
+| slate-steps | Maya, jade breath bead | jade_bead | 1 | 10 | 140 |
+| gull-market | Egyptian, heart scarab | heart_scarab | 1 | 10 | 140 |
+| driftwood-quay | Norse, cut silver | silver_fragment | 1 | 10 | 140 |
+| lantern-harbor | Japanese, cord of copper coins | copper_coin | 6 | 60 | 840 |
+
+A cord represents six coins, never an extra unit. No exchange rate. A local upgrade spends only its own wallet. A mixed quote lists exact amounts by ID. Display the missing amount or the missing first crossing.
+
+**Example.** Thirty Tinbell deliveries grant 60 obols. At 210 deliveries, spend 420 to open Slate with a working berth, vessel, accessible route and essential service included. Ownership starts immediately. The first nonempty Slate transfer activates its permanent operational flag. An empty trip or a hire cannot do that. Keep every owned harbor running off camera. Give a newly purchased port its two essential positions staffed at no extra charge in this projection. After another ten Tinbell deliveries and ten Slate deliveries, the signal costs 20 obols and 10 beads. With only nine beads, keep both balances unchanged.
+
+## One crossing, two ledgers
+
+The current deterministic simulation ran at four ticks per second. Wait for the queue before pressing E, around 10.25 s. Hire at 13 s. On the next step 120 becomes 60 CR. Order tea at 15 s, leaving 56 and five tea. Two commuters depart at 30 s. Serve tea around 35.25 s. The sale leaves four tea and 65 CR. At 75 s the build shows 69 CR. The proposed shared shop trial would show 65 CR and four obols. Neither balance changes on the empty return at 120 s. Ignore the exact frame if the queue or route changes.
+
+For each currency separately, operating net over 60 simulated seconds includes completed revenue minus stock and operating expenses. Keep the hire, construction and upgrades out of that number. Show elapsed time for shorter windows. The example through 75 s totals +9 minus 4 in shop operations, a separate 60 capital debit and four obols in the trial. Never add unlike units.
+
+## Optional play while the docks run
+
+Trial only. Show an opportunity when the world state makes it useful. No prompt stops service. No rewards from clicking repeatedly, playing an animation or returning to the camera. All timers below use simulation time.
+
+| Moment | Eligibility and input | Ignored | Settlement, limits and saved state |
+|---|---|---|---|
+| Learn the desk | Someone waiting without a clerk. Press E and preview the next hire | Normal patience applies until staffed | Existing call, no extra reward. Keep queue and current job. Show which job the hire takes over |
+| Guide a light | Operational shore, spare seat last trip and no gate backlog. Choose a wandering light | Light drifts away | One extra single traveler enters normal ticketing, at most one per dock per 120 s. Save party ID and cooldown. Only a delivered traveler earns a normal fare |
+| Help the clerk | Staffed ticket line with two waiting. Select the desk | Clerk works normally | Shorten the next 6 s ticket job to 5 s once. Same 120 s opportunity as guiding. Save the pending job ID. No direct reward |
+| Ring the bell | Full boat and another party waiting. Select its bell before release | Standard round trip | Alternative to help or guide. Shorten this outward leg by 3 s. Use only the greater of bell or signal savings. Save trip ID and resulting ticks. Return unchanged |
+| Find a keepsake | A passenger offers a clue. Match one drifting item before transfer | Passenger continues without delay | Test one short story and +2 commercial CR on correct match once per 300 s per harbor. Save clue, match receipt and timer. Compare with a generic pickup |
+| Light a farewell | Watch a loaded transfer and select the lantern | Souls cross normally | Optional flourish once per trip, no money. Save used trip. No camera takeover |
+
+Test alternating a guided delivery and its keepsake as a two-step combo. On a correct match, hold the lantern glow until the next departure. No stacked payout. Compare a rare story with routine pickups before adding more. Leave merchants disabled until a test proves they cannot bypass a locked shore or create a profitable exchange loop.
+
+## Timing evidence
+
+Two-hour runs of the existing Tinbell simulation, fresh starts, 420 arrivals each. Each row uses the same arrivals and ferry. Manual policies check for one call each second unless specified. No stock orders unless marked. Sales and stock are gross CR. Ending CR includes starting funds and capital. Unresolved travelers remain in service or transit.
+
+| Policy | Delivered | Gave up | Calls | Sales | Stock | Hires | End CR |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| No input | 0 | 418 | 0 | 0 | 0 | 0 | 120 |
+| Manual | 415 | 0 | 426 | 58 | 0 | 0 | 1008 |
+| Manual every 15 s | 410 | 4 | 422 | 58 | 0 | 0 | 998 |
+| Manual every 35 s | 205 | 209 | 184 | 58 | 0 | 0 | 588 |
+| Ticket only, unattended | 354 | 60 | 0 | 0 | 0 | 60 | 768 |
+| Ticket plus manual help | 415 | 0 | 66 | 58 | 0 | 60 | 948 |
+| Ticket and information, unattended | 410 | 0 | 0 | 0 | 0 | 90 | 850 |
+| Manual, reorder at zero | 415 | 0 | 481 | 611 | 258 | 0 | 1303 |
+| Both shops and information first, then manual | 415 | 0 | 360 | 58 | 0 | 110 | 898 |
+
+Waiting 35 seconds between calls lost 209 souls. Show the ticket hire before the first commuter runs out of patience. The ticket clerk saved 360 calls against prompt manual service with no financial payback. Against doing nothing it unlocked 354 deliveries. Adding information to an unattended desk saved 60 walkaways, delivered 56 more and gained 82 CR after the 30 CR hire. Restocking added 295 operating CR over manual alone. Starting with shops left just 10 CR but manual service recovered. Keep these prices as controls. Show the next bottleneck before suggesting upgrades.
+
+With both essential clerks, 410 souls crossed on 60 sailings, about 85% of seats. After 10, 30, 60, 90 and 120 minutes they delivered 29, 97, 200, 305 and 410 souls. That gives 58, 194, 400, 610 and 820 obols before spending. At 60 minutes, ten extra delivered wanderers would make 420 rather than 400. A full ferry that displaces ten ordinary travelers adds zero. Count actual extra deliveries.
+
+**Price experiment.** Replaying that trace at each new port as a proxy, every one of the 24 orders can open docks two through five at about 62, 104, 147 and 189 simulated minutes without optional play or local spending. Doubling the intervals still reaches all five. At 1× the second dock starts working near minute 63. Different routes, demand and purchases will change this. These are projections, not measured play sessions.
+
+As a stress test only, adding a separate bonus of 15%, 30%, 50%, 75%, 100% or 200% of each boat’s souls, rounded down per boat, moved dock two to about 56, 50, 44, 38, 32 or 21 minutes. Sustained double and triple rewards skip much of the opening. Start with one guided soul per cycle and compare actual deliveries before adding multipliers.
+
+## Persistence and tests
+
+Use versioned wallets, owned and operational flags, pending orders, stock, cooldowns, party IDs, trip phase and receipts. Validate the entire manifest and post it with the first-delivery flag, removal of passengers and transfer receipt in a single transaction keyed by shore, vessel and trip. Serialize same-tick changes by stable IDs. Validate the full purchase quote and eligibility again before any debit. Commit every cost and grant together or refuse all. Persist command results, including refusals. A corrected purchase needs a fresh ID. Reload before and after each transaction and replay twice.
+
+Keep a backup of legacy saves. Trial migration keeps documented CR, staff, travelers, stock and ownership, initializes offerings at zero and marks operational only where a prior delivery is provable. Otherwise await the next transfer. Never replay a historical fare. Reject ambiguous in-flight payments and preserve the original save for recovery. No automatic migration until tested.
+
+Check pause and equal command ticks at 1×, 2× and 4×, camera away, simultaneous transfers, rapid confirmation, skipped prompts and depleted funds. The ledger model checks receipt replay, a failed mixed purchase, speed grouping and progression orders. Live multi-dock play, reload, camera parity, active bonuses and the recovery grant still need implementation and tests. At 10, 30, 60, 90 and 120 real minutes record simulated time, first hire and payout, next goal understood, longest gap without a decision, queues, occupancy, repeat actions, stops and reasons to return. Drop an activity if it feels mandatory or does nothing useful on repeat.
