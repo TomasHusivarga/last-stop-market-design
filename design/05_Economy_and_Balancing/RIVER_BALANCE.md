@@ -13,7 +13,7 @@
 | Open | 120 CR, manual desks, four tea and two snacks | Keep 120 commercial CR and zero offerings for comparison | Once per fresh save. No upkeep. Free walking, tickets and boarding |
 | Arrive | Every 120 simulated seconds, two commuters at 0, day tripper at 15, transfer at 35, family of two at 60, commuter at 85 | Same schedule | Six parties, seven souls. Keep the family together |
 | Serve | E calls the longest waiting eligible party. Ticket service takes 6 s | Keep free manual service | One call per party. No fare at the desk |
-| Hire | Ticket 60, information 30, tea 40, snack 40 CR | Test shared shop CR for staff and stock against local-only costs | Open harbor, available funds after reservations. One clerk per counter, paid once next tick. No wages |
+| Hire | Ticket 60, information 30, tea 40, snack 40 CR | Pay staff and restock from one shared CR wallet | Open harbor, available funds after reservations. One clerk per counter, paid once next tick. No wages |
 | Stock and sell | Tea costs 4 and sells for 9 CR. Snack costs 5 and sells for 11 CR | Keep shop receipts in CR for this test | One crate per sale, limit 24 per good including pending orders. Pay for stock next tick. Consume and credit once on completed service |
 | Sail | Eight seats, wait up to 30 s from docking, outbound 45 s, return 45 s | Keep this Tinbell timing for comparison | Leave earlier if full or the next party cannot fit. Never send an empty boat out |
 | Deliver | 2 CR per soul | 2 obols per Tinbell soul, zero fare CR | At the lantern only. Return empty, no income |
@@ -21,7 +21,19 @@
 | Open another shore | Unavailable | Test 420 obols for any second dock. Later purchases cost 140 deliveries from each existing shore | Require all owned docks operational in this trial. Never ask for the new shore’s own currency. No mandatory market purchase |
 | Shared improvement | Unavailable | Test one network signal upgrade for 10 deliveries from each operational shore, minimum two | All owned docks working. Reduce future outward legs by 5% once, rounded up to a tick. No change to a trip in progress |
 
-Commercial CR is a proposed way to keep tea, snacks and staff separate from progression. A local-only alternative charges the same numerical costs in Tinbell obols and starts with 120 obols instead. Do not convert an existing wallet or lock in either commercial model yet. In the shared trial, reserve at least 90 CR for the two essential clerks if the player wants unattended service immediately. If all stock runs out below 4 available CR, test one free tea on request with no pending stock, no resale and no stacking. Keep ticket and information service free by hand. Reject the rescue if it becomes the best way to restock.
+## When the till is empty
+
+Use one shared credit balance for hiring, buying stock and sales across all shores. Keep local offerings for upgrades and expansion. No exchange rate. Otherwise the same 60-unit hire would cost 30 deliveries at Tinbell and only 10 at Lantern. Tickets and information are always free to handle yourself.
+
+Start with 120 CR. Hiring both essential clerks leaves 30. Serve two cups from starting stock to reach 48, hire tea help for 40 and keep 8. Leaving both clerks alone still earns offerings. Without shop service it earns no credits.
+
+If a real tea customer would go unserved, a supplier can cover that cup. The counter needs zero tea and no incoming tea. Check settled network funds of 0–3 CR before reservations. Lock one eligible request across all shores in stable shore order, keyed by shore, party and service. Anyone can serve it at the normal speed, including the tea clerk. Never hold up a departing passenger.
+
+- On completion settle 9 gross less 4 cost and 1 supplier fee together. The player gets 4 CR, no stock or debt. A paid cup earns 5 after restocking. Repeated depletion earns less.
+- Expiry or cancellation releases the lock with no payment. Save the claim and final receipt. Ignore repeat callbacks, including after reload. At 4 CR or more use normal stock. Offer staffed counters an optional one-unit paid reorder at zero stock, using available funds after reservations and next-tick settlement. Never stack pending orders.
+- From zero, nine served orders with paid replenishment after the first leave 44 CR. A 40 CR hire still leaves one refill. Without a tea customer or service there is no payout.
+
+**Affordability check.** Simply subtracting fares from the old automatic and active schedules would put them 32 and 6 CR below zero by minute ten. We ran Tinbell again with spending capped at earned shop credits plus starting cash. The test tried hires in ticket, information, tea and snack order, then restocked empty shelves each second after reserving hire costs. With no manual help it stopped at two clerks and 30 CR, yet delivered 410 souls in two hours. With manual help once a second when needed it reached three hires by minute ten and four by minute thirty. Four manual services, 415 deliveries and 303 CR by minute 120. That still leaves long stretches without decisions. Test the optional activities below. This run used existing shop behavior. Supplier service is a separate ledger test.
 
 ## Offerings
 
@@ -90,4 +102,4 @@ Use versioned wallets, owned and operational flags, pending orders, stock, coold
 
 Keep a backup of legacy saves. Trial migration keeps documented CR, staff, travelers, stock and ownership, initializes offerings at zero and marks operational only where a prior delivery is provable. Otherwise await the next transfer. Never replay a historical fare. Reject ambiguous in-flight payments and preserve the original save for recovery. No automatic migration until tested.
 
-Check pause and equal command ticks at 1×, 2× and 4×, camera away, simultaneous transfers, rapid confirmation, skipped prompts and depleted funds. The ledger model checks receipt replay, a failed mixed purchase, speed grouping and progression orders. Live multi-dock play, reload, camera parity, active bonuses and the recovery grant still need implementation and tests. At 10, 30, 60, 90 and 120 real minutes record simulated time, first hire and payout, next goal understood, longest gap without a decision, queues, occupancy, repeat actions, stops and reasons to return. Drop an activity if it feels mandatory or does nothing useful on repeat.
+Check pause and equal command ticks at 1×, 2× and 4×, camera away, simultaneous transfers, rapid confirmation, skipped prompts and depleted funds. The ledger model checks receipt replay, a failed mixed purchase, speed grouping and progression orders. Live multi-dock play, reload, camera parity, active bonuses and the supplier service still need implementation and tests. At 10, 30, 60, 90 and 120 real minutes record simulated time, first hire and payout, next goal understood, longest gap without a decision, queues, occupancy, repeat actions, stops and reasons to return. Drop an activity if it feels mandatory or does nothing useful on repeat.
