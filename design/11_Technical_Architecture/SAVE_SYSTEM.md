@@ -34,15 +34,15 @@ Save and reopen just before and after hiring and again around expiry. In the cur
 
 #### Moving or closing a busy stall
 
-Hire ticket and information clerks at opening. Call snack for party 11 at 1068, then close the stall before stepping. Across 225 legal placements the simulation dropped the request with NoCounter, retained two units and made no sale, but still held the call at 1600. Clear that call on closure. Save and reopen on both sides of the edit, then reopen the stall and check that no successor inherits service.
+Hire ticket and information clerks at opening. Call snack for party 11 at 1068, then close the stall before stepping. Of 225 placements accepted by the older check, 176 fit the full D-060 floor mask. In all 176 the simulation dropped the request with NoCounter, retained two units and made no sale, but still held the call at 1600. Clear that call on closure. Save and reopen on both sides of the edit, then reopen the stall and check that no successor inherits service.
 
-A legal move without closure must preserve an accepted call. All 439 accepted moves in the sweep gave one sale for 11 CR at 1108 with one unit left. Verify the same identity and stock through reload.
+A legal move without closure must preserve an accepted call. Of 352 in-mask trials, 176 moves at 1068 and 168 at 1108 succeeded. Each gave one sale for 11 CR at 1108 with one unit left. Verify the same identity and stock through reload.
 
 Save immediately before step 1108. Closing before that step instead of after it gave NoCounter, no sale and two units left. With the stall open expect one sale before closure. Restore on both sides and compare the receipt and remaining stock.
 
-Run a separate control without calling or closing. At 1068 move occupied snack from (8,3), rotation 0 to (4,0), quarter turn 3. Party 11 boarded at 1070 instead of 1440. Check remaining walking time when the queue relocates. Trial preserving the walk or deferring occupied moves with the partner before choosing a rule.
+Run a separate control without calling or closing. The old (4,0) rotation 3 target occupies a protected lane and is invalid under D-060. Move snack from (8,3) to (5,2), both rotation 0, before step 1068. Both destination cells are buildable. Without the move, party 11 reached the gate at 1094, boarded at 1440 and sailed at 1560. With one move they reached the gate and boarded at 1074 and sailed at 1080. Check remaining walking time when the queue relocates. Trial preserving the walk or deferring occupied moves with the partner before choosing a rule.
 
-In a two-hour simulation, moving near at 1068 and returning at 1073 every 480 ticks when legal produced 116 edits, 415 deliveries and 860 CR. The unchanged run ended at 410 deliveries and 850 CR. A single move gave no final wallet advantage. Compare the repeated sequence through restore as well.
+Repeat the move and return at 1073 every 480 ticks when legal. First boarding in this control was 1078. After two simulated hours the unchanged run ended at 410 deliveries and 850 CR. Both the single move and the repeated sequence (116 edits) ended at 415 and 860 CR. Repetition gave no further gain in this trial. Compare through restore separately.
 
 ### Tinbell regression
 

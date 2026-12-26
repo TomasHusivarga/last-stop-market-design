@@ -171,6 +171,10 @@ Apply the shared signal once per network. Include later acquisitions and new ves
 
 In 42 trials each shore ran an independent copy of Tinbell demand. This is a projection. With no signal, buying two extra seats for 40 obols at tick 1741 and applying them at 1920 delayed the second dock from tick 14929 to 16141 at ordinary demand. With double demand, buying at 1440 and applying at 1619 brought it forward from 10080 to 9000. Show recent full departures and parties left behind before offering seats. Avoid promises about unlocking sooner.
 
+**Demand mix control.** In 32 paired two-hour Tinbell projections, double each arrival row independently using mask bits 0 through 4 in catalog order. Hire both essential clerks at opening, give no manual help and set credit fares to zero. Count two obols per delivery. Compare saving with spending 40 on the first affordable command and applying ten seats at the next return. Check the 420 threshold before each step. Buying reached it sooner in 11 pairs and later in 21.
+
+Masks 26 and 28 both produced 660 arrivals, purchase at tick 1555 and application at 1734. Both recorded three waiting-person observations over the last three departures at purchase, possibly counting the same person twice. For 26 the threshold moved from 10603 to 10333 and deliveries from 605 to 652. For 28 it moved from 10219 to 10393 and deliveries from 609 to 651. Keep cost and backlog visible without predicting an opening date.
+
 ## Persistence and tests
 
 Use the [running harbor save contract](../11_Technical_Architecture/SAVE_SYSTEM.md) for active play. Check Rates with one manual call at tick 43 and one hire at tick 72. With no other orders the current simulation shows −56 CR at tick 311 and +4 at 312 while the wallet remains at 64. The 60 CR hire has just aged out of the rolling minute. Report it separately as capital. The target operating result at both ticks is +4 CR with current fares, or 0 CR and +4 obols in the offering trial. Check the same values after reload.
