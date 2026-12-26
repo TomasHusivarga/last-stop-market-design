@@ -48,6 +48,8 @@ At each tick apply commands in submission order, progress existing voyages and r
 
 In the e62e992 input review the controller had no initial focus and Menu selected Stock. Verify a controller-only start, first call, pause, pending hire, resume and return to service. Escape during a drag also closed Layout while retaining selection. Check that one press cancels just the drag and that arrow input moves either the fixture or the toolbar focus, never both.
 
+**Pending hire handoff.** The current art checkout hides the desk offer after confirmation. It has no public pending flag. Once the partner’s 5ab3b5e is integrated, use HarborSimulation.IsHirePending for the ticket desk. While paused and queued show “Hire queued · resumes with play” at the desk without a click target. Keep the existing Staff row. A disabled purchase can also mean insufficient funds. Never infer a hire from that state. Verify the hint clears on resume, refusal and reset. The first successful payment and the next guest’s service start must occur in that order, even within the same tick.
+
 ### Investment
 
 1. Provide a complete first service at Tinbell with at least one free path, required service, berth and ferry. A new dock purchase creates the same minimum working set atomically. Start arrivals only after activation.
