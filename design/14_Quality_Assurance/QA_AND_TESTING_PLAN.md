@@ -8,6 +8,18 @@ Follow [D-060](../REALTIME_RIVER.md#building-a-dock) from an empty Tinbell site 
 
 Recheck placement on purchase commit for the proposed footprint, before opening and on restore. In a two-stand Tinbell trial with Information at (8,1) and rotation 0, ticket at (2,1) or (4,1) passed and delivered nine or ten respectively over 960 steps. PlacementRules.Check rejected (7,1) and (8,1) for overlap and (11,1) as off floor. Calling HarborPlanBuilder.Build directly still delivered nine, nine and eight. Plan creation alone cannot validate a layout. This is a simulation control. No UI bypass has been demonstrated.
 
+Keep incomplete drafts editable without spending or advancing the harbor. Validate every placed fixture, the full footprint and access to each required service before opening. During moves also check every current passenger. An empty CheckHall inspects no passengers and returned no problem in all six forced Tinbell simulations below.
+
+| Forced layout | Static checks | Result with present staff hired |
+| --- | --- | --- |
+| Empty or Information only | No Ticket | First arrival cannot get a ticket |
+| Ticket only | Ticket passes | Party 4 needs Information at tick 140 |
+| Ticket (2,1) rotation 2 and Information (2,2) rotation 0 | FixtureCutOff/FixtureCutOff | Party 4 cannot reach Information at 140 |
+| Rotate that Information post to 1 | Both pass | 30 delivered after 2,400 ticks |
+| Place Information at (2,1) rotation 0 | OverFixture | 30 delivered despite the invalid overlap |
+
+These are direct plan and simulation tests. They do not establish that the current player interface permits invalid opening.
+
 Test zero-credit recovery on a crowded starter pier. With only Ticket and Information placed, both hires cost 90 CR and six accepted snack orders cost 30. Four tea and eight snacks remain. The simulation delivered 16 passengers by tick 1440 with no sales. Restoring the included Tea Counter at tick 480 for free and serving manually gave 18 CR in sales. Exclude the current 32 CR of fares from future commercial recovery. Require a legal free way to make room and place Tea at zero CR without paid demolition. Before packing a stand, resolve or preserve its paid staff, stock and pending orders against its stable ID. Repeat through reload and reject duplicate debits.
 
 For expansion, retain all six original Tinbell fixtures and add tea-0, tea-4 and tea-10 at (0,3), (4,3) and (10,3), rotation 0. Placement passed. The Desk simulation reported seven stations, two hires (tea-4 and Ticket) for 100 CR and nine delivered over 960 steps. Adding tea-6 at (6,3) instead closes the route. PlacementRules reported GateCutOff even though CheckHall returned None.
