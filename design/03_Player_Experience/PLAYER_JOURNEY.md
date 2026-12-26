@@ -1,5 +1,17 @@
 # Player Journey — Full-Game Design
 
+## First launch on the river
+
+Start with the [Tinbell site and included equipment](../REALTIME_RIVER.md#building-a-dock). Choose where to place the ticket desk and Information. Preview the service fronts, queue and clear walk to the ferry. Cancel freely, try another position or request a suggestion. Show any missing essentials and blocked paths before opening. Keep room for the included shops even at zero credits.
+
+Open explicitly. Call the first waiting commuter, see them board and follow the ferry to transfer. Hiring is optional. When an item sells, show the earning at its stall and separate simultaneous spending near the wallet. Return from Build to an unobstructed pier. Continue an existing save with its layout intact.
+
+Use offerings to buy another site. Keep Tinbell running while planning the new dock. Its own arrivals begin when the player opens it. The first paid transfer counts toward progression. See [running harbor saves](../11_Technical_Architecture/SAVE_SYSTEM.md#restoring-construction).
+
+## Historical campaign reference
+
+The timed onboarding below is superseded by D-060.
+
 **Status:** Provisional journey aligned to economy v3 and content bundle v2. The campaign, contract, and Charter durations and emotional outcomes remain design hypotheses; no player study or duration measurement has occurred.
 
 ## First launch and onboarding

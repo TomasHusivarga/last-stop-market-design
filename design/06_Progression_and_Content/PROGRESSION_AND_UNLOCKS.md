@@ -1,6 +1,6 @@
 # Progression and Initial Release Content
 
-> **Current design · D-055** — Purchase fixed harbors with credits. Progress continues after all five open. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+> **Current design · D-058 and D-060** — Buy sites with offerings. [Place the included stands](../REALTIME_RIVER.md#building-a-dock) and confirm access before opening. Opening starts arrivals. The first paid transfer makes a shore operational for further purchases. Progress continues after all five open. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
 
 ## Previous design reference
 
