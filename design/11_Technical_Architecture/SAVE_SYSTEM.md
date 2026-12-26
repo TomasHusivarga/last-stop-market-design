@@ -16,6 +16,10 @@ Keep original transfer tick, ordered appearances, exact currency and amount, and
 
 Save the intended shore, desk and party for each accepted call. Compare with [calls at expiry](../05_Economy_and_Balancing/RIVER_BALANCE.md#regression-for-calls-at-expiry). With no hires, call at 114 and 115. Save after the second call while party 1 is busy, then again just before step 136. Restore each separately. Party 2 must expire at 136 and party 3 must never inherit the call at 138. As a positive control call at 111 and 112, save while busy and reload. Party 2 must start exactly once at 135.
 
+#### When a clerk takes over
+
+Save and reopen just before and after hiring and again around expiry. In the current simulation, calls at 114 and 115 followed by a hire at 116 leave the desk both staffed and called for 22 states including 137. Verify the visible marker independently. On successful payment retire the pending manual call, keep service 1 running and let the clerk start 3 once at 138, as when omitting call 115. Expect 60 CR. If hiring at 139, no inherited start at 138 is allowed. The clerk should start 3 at 139. With calls at 111 and 112 plus hire at 116, start 2 exactly once at 135. A rejected hire must preserve a valid call.
+
 ### Tinbell regression
 
 Start fresh. Call the desk at tick 43 and hire at tick 72. Issue no other orders. Repeat each case by saving and reopening twice.
