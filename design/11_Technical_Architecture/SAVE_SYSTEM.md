@@ -46,6 +46,8 @@ At Tinbell hire Ticket and Information before step 0. Call Snack for family 11 a
 
 The current Tinbell simulation counts the closed hire as −1 CR, accepts that crate and settles stock first. Tea loses its clerk and the wallet ends at 39 CR with 8 Tea and 3 Snack. Omitting either the closed hire or the extra crate gives the intended staffed Tea counter, 3 CR, 7 Tea and 3 Snack. This is a simulation regression. Verify panel behavior and actual saves separately.
 
+In the same paused test on partner revision 5ab3b5e, Tea reports pending in all three cases. Closed Snack still reports pending when its hire was queued. Both can later be refused. Save and reopen before settlement. Require the exact command and counter to survive, then clear the queue indication on either refusal or payment. A pending flag alone never proves a debit.
+
 A legal move without closure must preserve an accepted call. Of 352 in-mask trials, 176 moves at 1068 and 168 at 1108 succeeded. Each gave one sale for 11 CR at 1108 with one unit left. Verify the same identity and stock through reload.
 
 Save immediately before step 1108. Closing before that step instead of after it gave NoCounter, no sale and two units left. With the stall open expect one sale before closure. Restore on both sides and compare the receipt and remaining stock.

@@ -58,6 +58,8 @@ Expose authoritative available CR after all pending hires and orders. Never infe
 
 **Pending hire handoff.** The current art checkout hides the desk offer after confirmation. It has no public pending flag. Once the partner’s 5ab3b5e is integrated, use HarborSimulation.IsHirePending for the ticket desk. While paused and queued show “Hire queued · resumes with play” at the desk without a click target. Keep the existing Staff row. A disabled purchase can also mean insufficient funds. Never infer a hire from that state. Verify the hint clears on resume, refusal and reset. The first successful payment and the next guest’s service start must occur in that order, even within the same tick.
 
+In Staff, show “Queued” while the session confirms a pending hire. Use “Hired” only after StaffHired settles payment. On refusal clear the pending label and refresh the actual reason. Closing the panel leaves accepted commands intact.
+
 ### Building a dock
 
 **D-060 · Owner decision, 26 December.** Start Tinbell in planning. At every shore the player chooses the positions of all operational stands, including the first ticket desk, Information, shops, services and later additions. Keep the land, entrance stairs, protected walking lanes, berth access and sailing routes fixed. Extend usable floor within the existing eastward expansion rules. Freeform coastline construction remains undecided.

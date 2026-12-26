@@ -37,6 +37,8 @@ Use one shared credit balance for hiring, buying stock and sales across all shor
 
 Start with 120 CR. Hiring both essential clerks leaves 30. Serve two cups from starting stock to reach 48, hire tea help for 40 and keep 8. Leaving both clerks alone still earns offerings. Without shop service it earns no credits.
 
+Set up the empty-stock recovery test explicitly with 0–3 CR. Selling all four starting teas and both snacks earns 58 CR. After paying all four hires, the balance before any fare is still 120 + 58 − 170 = 8 CR. That ordinary sellout cannot establish the emergency case.
+
 Check ordinary paid alternatives first. A day-tripper who accepts tea or a snack takes a stocked snack before any supplier claim. A snack-only family never consumes emergency tea. Test with 0 CR before the sold-out request is discarded, with a paid restock already on its way, and with an imminent departure. The current Tinbell roster offers one potential tea customer at 15 seconds and every 120 seconds thereafter. Even if all nine qualify, the ninth arrives no earlier than 16:15.
 
 If a real tea customer would go unserved, a supplier can cover that cup. The counter needs zero tea and no incoming tea. Check settled network funds of 0–3 CR before reservations. Lock one eligible request across all shores in stable shore order, keyed by shore, party and service. Anyone can serve it at the normal speed, including the tea clerk. Never hold up a departing passenger.
