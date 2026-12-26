@@ -6,9 +6,15 @@ Resume at the saved simulation tick. The version 3 rule that restarts a shift is
 
 Save the state at a tick boundary, including the next tick to run, time controls, wallets, ownership, staff, pending commands and reserved funds. Keep each queue in order, active service and remaining duration, stock, cooldowns, ferry phase and leg progress. For each journey retain shore, vessel, voyage, capacity at departure, ordered party members and appearances, count and the transfer receipt with its original transfer tick. See [voyage and receipt fields](../REALTIME_RIVER.md#passenger-colours-from-cabin-to-lantern).
 
+### Restoring construction
+
+Persist [site ownership and planning](../REALTIME_RIVER.md#building-a-dock), granted and unplaced inventory, stable instance IDs, positions, rotations, closures, expansion extent and opening state. Preserve existing player placements on migration. Never regenerate a suggested layout or regrant placed items. Reopen after purchase, after just Ticket, after placing Information and after expansion. A planning site has no arrival schedule. On opening start one clock. Reload twice without a second grant, charge or clock reset.
+
+Revalidate occupied cells, bounds, service fronts and connections before activating a restored site. Preserve invalid saves for recovery without charging, starting arrivals or replacing the player’s layout. See [placement controls](../14_Quality_Assurance/QA_AND_TESTING_PLAN.md#player-built-docks).
+
 ### Opening a shore and retaining old receipts
 
-Save every owned shore’s opening tick, next arrival, party sequence and random state or equivalent deterministic cursor, including ports with no transfer yet. Retain the starter grant, staffed positions and original debit. Compare uninterrupted play with a cold load just after purchase before the first arrival and again in flight. Replay the command. Expect one starter set, one schedule, one debit, identical first party and exactly one payment and operational change.
+For each open shore save its opening tick, next arrival, party sequence and random state or equivalent deterministic cursor, including ports with no transfer yet. Retain the starter grant, staffed positions and original debit. Compare uninterrupted play with a cold load just after purchase before the first arrival and again in flight. Replay the command. Expect one starter set, one schedule, one debit, identical first party and exactly one payment and operational change.
 
 Keep original transfer tick, ordered appearances, exact currency and amount, and consumed status. Test simultaneous vessels and settlement of a lower serial after a higher one. After a cold restart reject new passengers on a paid voyage and old passengers on a fresh voyage independently. A high-water serial alone cannot protect both. Preserve this history until a replacement passes both checks. Measure save size and load time on long partner runs. The historical v3 cap does not apply here.
 

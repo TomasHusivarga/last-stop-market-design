@@ -2,7 +2,7 @@
 
 [Back to the illustrated guide](https://tomashusivarga.github.io/last-stop-market-design/#plan)
 
-**Current design · D-055 through D-059.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
+**Current design · D-055 through D-060.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
 
 ## The crossing · D-056
 
@@ -23,7 +23,7 @@ Before approving scenery at any shore, check the largest supported configuration
 ## What stays fixed
 
 - Souls arrive from five different shores. Each local body tells you where someone entered. All loaded boats sail to the Grim Reaper’s lantern at the center. Souls become lights and move on to another life. Empty boats come back. Nobody chooses a soul’s fate.
-- The player buys existing harbors, improves them and uses the income to expand. Tinbell is the starter. The rest are visible on the map. All owned docks operate together while the game runs, including those outside the camera.
+- Tinbell starts as an owned site. Buy additional sites on the four visible shores. Build and open each dock. Open docks keep serving off camera.
 - Keep each local board, routes, obstacles, expansion envelope and visual bindings. A boat berth, a ticket gate and a vessel are separate resources. Pan and zoom on the same elevated axis. Keep the center reachable from every berth. Neither an exact coastline nor a final rendering or streaming solution has been selected.
 
 | Harbor | Arrival landscape | What should stand out |
@@ -58,13 +58,23 @@ Expose authoritative available CR after all pending hires and orders. Never infe
 
 **Pending hire handoff.** The current art checkout hides the desk offer after confirmation. It has no public pending flag. Once the partner’s 5ab3b5e is integrated, use HarborSimulation.IsHirePending for the ticket desk. While paused and queued show “Hire queued · resumes with play” at the desk without a click target. Keep the existing Staff row. A disabled purchase can also mean insufficient funds. Never infer a hire from that state. Verify the hint clears on resume, refusal and reset. The first successful payment and the next guest’s service start must occur in that order, even within the same tick.
 
+### Building a dock
+
+**D-060 · Owner decision, 26 December.** Start Tinbell in planning. At every shore the player chooses the positions of all operational stands, including the first ticket desk, Information, shops, services and later additions. Keep the land, entrance stairs, protected walking lanes, berth access and sailing routes fixed. Extend usable floor within the existing eastward expansion rules. Freeform coastline construction remains undecided.
+
+Include Ticket and Information at no extra charge. Let the player place either first, rotate, try another position and cancel without consuming equipment. Keep starter shop access, stock and recovery available. Offer layout suggestions only on request and validate them like hand placements. Show missing services and unreachable fronts. Allow an incomplete plan, but open only after all required services and clear paths are confirmed. Keep a valid starter arrangement possible without buying anything else. Show the difference between placing included equipment, adding a new stand and moving an existing one.
+
+Ownership, opening and the first paid transfer are distinct. Opening starts one local arrival schedule. The first settled nonempty transfer qualifies the shore for progression. Never wait for a delivery to begin arrivals. Do not start traffic on an incomplete site. Existing open harbors keep operating while another is planned. Retain the trial staffing entitlement on purchased shores separately from placement.
+
+**Partner implementation gap.** Em HallLayout.ForHarbor builds from HarborPlanBuilder.StartingFixtures and catalog placements. The Tinbell startsAt entries relocate tea and snack. Move replaces an existing ID. These paths do not grant, place from inventory or create new instances. Provide persistent site state, stable stand IDs, included inventory, preview and cancel, validated confirmation, expansion and explicit opening. Keep this data separate from decorative structures. Current Em content defines only Tinbell.
+
 ### Investment
 
-1. Provide a complete first service at Tinbell with at least one free path, required service, berth and ferry. A new dock purchase creates the same minimum working set atomically. At the tick the purchase succeeds, grant the working berth, ferry, accessible route and required service together. The trial includes two staffed essentials. Start the new shore’s arrival clock immediately, even off camera. It advances on simulation ticks only. No restock, opening visit or delivery is required. Only the first settled nonempty transfer makes the shore operational for further purchases. Failed or repeated commands cannot charge again or create a second grant or schedule.
+1. Buying a site grants one berth, ferry and starter inventory in a single transaction. No stand is placed automatically. Reject invalid or repeated purchases without another charge or grant. See [building a dock](#building-a-dock).
 
    **Check each entrance before choosing defaults.** In 24 diagnostic layouts (three widths and eight assumed approaches), the old tea service front was unreachable. Copying Tinbell to Gull puts shops on blocked cells (3,3) and (8,3). Row 4 cuts access to both benches. For comparison only, use orientation 0, ticket (6,2), tea and snack (1,3) and (9,3) at Gull and (2,3) and (8,3) elsewhere. These passed 24 grid checks without crossing the boarding tile early. Walk the real stairs and inspect both queues, the first clerk, Information, benches and the ferry approach in traffic at every width before choosing a layout.
 
-   **Stress the queues before moving the desk.** Keep the current default. Double Tinbell arrivals, hire ticket and information clerks at tick 0 and inspect ticks 516–536. At (6,2) facing 0, ticket position three and the gate head came within 0.559 units against a combined radius of 0.8. The default avoided that pair. At fourfold demand, compare Lantern east (9,7) with west at tick 49. The assumed east approach offered four slots for eight parties, west 24 slots. Check Gull east (10,7) for entrance offsets 0, 1, 2, 0. Inspect the turn toward the entrance and overflow at the last slot in the Player. These are diagnostic projections.
+   **Stress the queues before moving the desk.** Keep the current layout as a diagnostic control. Double Tinbell arrivals, hire ticket and information clerks at tick 0 and inspect ticks 516–536. At (6,2) facing 0, ticket position three and the gate head came within 0.559 units against a combined radius of 0.8. The default avoided that pair. At fourfold demand, compare Lantern east (9,7) with west at tick 49. The assumed east approach offered four slots for eight parties, west 24 slots. Check Gull east (10,7) for entrance offsets 0, 1, 2, 0. Inspect the turn toward the entrance and overflow at the last slot in the Player. These are diagnostic projections.
 
    **Check shared water.** Keep the twelve scenic crossings as a control. With live Tinbell, pause the outbound hull near XZ (−117.7, −74.3) and check scenic Slate near 121.5 seconds of its 240-second cycle. Repeat inbound. If both clocks freeze, vary start delay and speed. Compare hulls and future expansion clearance in the Player before changing any route. Keep payment and travel timing intact.
 2. Show the quote, equipment, local demand estimate and trip time before purchase. Allow any closed dock once the displayed funding and service conditions are met. Never require offerings from a closed shore. No operation counter. Keep optional guidance separate from purchase eligibility.
@@ -133,7 +143,7 @@ The Lantern Lines planner explores perk choices. Milestone thresholds, mastery b
 
 Persist version, simulation tick, speed, random stream, pending orders, command receipts, per-unit ledgers, offering balances, operational flags, activity receipts and timers, upgrades, ownership, local layouts, queues, service progress, inventory, reservations, ferry IDs, home berths, manifests, trip IDs, phase progress and transfer receipts. Preserve pre-river saves. Use a separate version until migration is tested.
 
-- Run two docks at once. Buy the second while the first boat is out. Spam confirmation, try insufficient funds and load a pending purchase. Expect exactly one valid debit and a complete starter kit.
+- Run two docks at once. Buy the second while the first boat is out. Spam confirmation, try insufficient funds and load a pending purchase. Expect one debit and a complete unplaced kit. Build and open the second dock before expecting traffic.
 - Pause mid-boarding. Verify no progress. Repeat identical commands at identical ticks for all speeds and with the camera away. Compare balances, queue order, stock, reservations and trip phases.
 - Exercise an empty boat, a full boat, simultaneous arrivals and two vessels competing for one berth. Confirm no split parties, overlapping berth claims or passenger chasing a moving boat. Check Slate’s pool and stair in the rendered scene.
 - Save before and after transfer. Reload twice. Every soul must appear in exactly one place across waiting, service, boarding, aboard and delivered. Check that the fare posts once and the empty ferry returns.

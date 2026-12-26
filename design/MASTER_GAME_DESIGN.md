@@ -2,6 +2,8 @@
 
 > **Current design · D-058** — Run five island harbors in real time. Each crossing earns the home shore’s offerings at the Reaper. Invest locally or combine offerings from several working ports. Help while staff keep serving, or let the network run. [Implementation table and examples](05_Economy_and_Balancing/RIVER_BALANCE.md) · [Real-time rules](REALTIME_RIVER.md). Earlier shift rules below are historical.
 
+**[D-060 · Player-built docks](REALTIME_RIVER.md#building-a-dock).** Start with the Tinbell site. Place every operating stand, including the first ticket desk. Buying another site grants equipment for placement. Open after services and paths are ready. Keep existing layouts. The current playable layout is a test fixture.
+
 ## Previous design reference
 
 - **Version:** 1.4 — Spectral River Harbor visual integration

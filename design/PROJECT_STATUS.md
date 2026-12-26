@@ -2,6 +2,8 @@
 
 > **Current design · D-058** — Tinbell has manual service, staff and a working credit ledger. Local offerings, mixed purchases and optional activities are design targets. Other shores still need live calibration. [Implementation table and examples](05_Economy_and_Balancing/RIVER_BALANCE.md) · [Real-time rules](REALTIME_RIVER.md). Earlier shift rules below are historical.
 
+**[D-060 · Player-built docks](REALTIME_RIVER.md#building-a-dock).** Start with the Tinbell site. Place every operating stand, including the first ticket desk. Buying another site grants equipment for placement. Open after services and paths are ready. Keep existing layouts. The current playable layout is a test fixture.
+
 ## Previous design reference
 
 - **Updated:** 2026-12-16

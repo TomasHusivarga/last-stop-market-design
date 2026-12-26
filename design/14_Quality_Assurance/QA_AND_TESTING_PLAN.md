@@ -2,6 +2,14 @@
 
 **Current status:** Full-game design and selected content/economy data exist. No Unity game runtime, playable prototype, or participant evidence has validated the complete design. Planned checks below are not completed results.
 
+## Player-built docks
+
+Follow [D-060](../REALTIME_RIVER.md#building-a-dock) from an empty Tinbell site to first transfer. Place Ticket in two different valid positions on separate runs. Cancel a preview and obstruct a route. Check zero debit, intact inventory and a free way to recover. Ticket alone or with Tea still needs Information for party 4. In the Desk simulation both essential stands at current cells with immediate manual calls gave 14 arrivals, nine delivered and none lost over 960 steps. This verifies service coverage only.
+
+Recheck placement on purchase commit for the proposed footprint, before opening and on restore. In a two-stand Tinbell trial with Information at (8,1) and rotation 0, ticket at (2,1) or (4,1) passed and delivered nine or ten respectively over 960 steps. PlacementRules.Check rejected (7,1) and (8,1) for overlap and (11,1) as off floor. Calling HarborPlanBuilder.Build directly still delivered nine, nine and eight. Plan creation alone cannot validate a layout. This is a simulation control. No UI bypass has been demonstrated.
+
+Verify the opening gate, first manual service, queue, boarding, trade and supplier recovery in the Player. Move an existing fixture, add a distinct instance, expand to 14 and 16 columns and restore each state. Repeat at a second site while Tinbell runs. Test actual stairs, both Lantern approaches, upgraded ferry clearance, no duplicate debit and no arrival before opening. Preserve old layouts through migration. These remain partner checks.
+
 ## Validation gates
 
 1. **First-play slice:** test the four Tinbell operations in `prototypeWaveIds` as the opening of the full product. Compare the ferry task with the matched generic-shop task; counterbalance task order and predeclare observation thresholds.

@@ -4,6 +4,10 @@
 
 Follow [D-055 through D-059](../REALTIME_RIVER.md), [the balance table](../05_Economy_and_Balancing/RIVER_BALANCE.md) and [running harbor saves](../11_Technical_Architecture/SAVE_SYSTEM.md#current-real-time-contract--d-058). Keep the controlled harbor visible when looking elsewhere. Show settled counts, pending units and actual unit prices separately. Settings must preserve play or pause and restore focus. Retain compatible accessibility, input and readability requirements below. Timed operations, Network Cycles and Charter screens are historical.
 
+### First dock and later sites
+
+[Build](../REALTIME_RIVER.md#building-a-dock) opens only on request. Show included equipment, valid placement, rotation, cancel and the next unmet requirement. Let the player place Ticket first, then Information. Show the route to boarding. Offer suggestions without imposing a layout. Distinguish Add, Move and Expand. On exit restore focus and clear construction overlays. Open the harbor explicitly, serve the first ticket, then watch the passenger board. Preserve the same actions at enlarged text and with a controller.
+
 ## Historical specification
 
 Related system contracts: [Incremental Progression and Network Contract](../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md), [Gameplay Systems](../04_Gameplay_Systems/GAMEPLAY_SYSTEMS.md), [Economy and Balancing](../05_Economy_and_Balancing/ECONOMY_AND_BALANCING.md), [Progression and Unlocks](../06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md), [Technical Design](../11_Technical_Architecture/TECHNICAL_DESIGN_DOCUMENT.md) and [Save System](../11_Technical_Architecture/SAVE_SYSTEM.md).
