@@ -76,6 +76,14 @@ Trial only. Show an opportunity when the world state makes it useful. No prompt 
 
 Test alternating a guided delivery and its keepsake as a two-step combo. On a correct match, hold the lantern glow until the next departure. No stacked payout. Compare a rare story with routine pickups before adding more. Leave merchants disabled until a test proves they cannot bypass a locked shore or create a profitable exchange loop.
 
+### When regular check-ins miss every customer
+
+Keep this as a diagnostic for onboarding. In the two-hour Tinbell proxy, hire both essential clerks at opening and set fares to zero credits to stand in for local offerings. At each visit try to hire tea then snack staff, refill each empty good once and make one eligible manual service call. Start 30 seconds in and check every 60 seconds. Across 120 visits, 410 people reached the lantern but no shop call appeared and cash stayed at 30 credits.
+
+The idle trace first offers tea at ticks 141 through 332 and snack at 854. Every 240-tick interval starting at offsets 110 through 133 misses all eligible windows. Repeat at 236 and 244 ticks. Both find opportunities at every starting offset within two hours. This checks visibility of demand, not guaranteed sales.
+
+Trial a small persistent hint at the relevant stall when trade stalls. Point out where to watch for the next customer. Only show a service action when the current request is eligible. Clear the hint when trade resumes. No free credit, demand changes or forced pause.
+
 ### Bell eligibility check
 
 Keep the bell out of introductory hints. In a two-hour trial with the ticket and information clerks hired at opening and no manual help, normal traffic never qualified with either eight or ten seats.
