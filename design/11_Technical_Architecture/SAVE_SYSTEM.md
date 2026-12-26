@@ -12,6 +12,12 @@ Save every owned shore’s opening tick, next arrival, party sequence and random
 
 Keep original transfer tick, ordered appearances, exact currency and amount, and consumed status. Test simultaneous vessels and settlement of a lower serial after a higher one. After a cold restart reject new passengers on a paid voyage and old passengers on a fresh voyage independently. A high-water serial alone cannot protect both. Preserve this history until a replacement passes both checks. Measure save size and load time on long partner runs. The historical v3 cap does not apply here.
 
+### Family 107 across restore
+
+Hire ticket and information clerks at opening. Seven depart at 8508. Both members of party 107 board together at 8868. The next seven depart at 8988. Restore before transfer and compare against independent boarding reservations and the scheduled transfer tick. Require the exact ordered roster, appearances, shore, vessel, voyage, departure capacity and ownership of each party. At 9168 pay 14 trial units once. Reject early, late or repeated settlement without changing state. Test a missing sibling with a matching reduced count, a duplicate, a paid party, a reordered roster, a bad index and a blank appearance.
+
+The design model compares saved copies and uses profiles as appearance proxies. It cannot detect matching edits to both copies or establish who boarded. An omitted due_tick allows untimed projections only. The partner runtime needs independent boarding and clock evidence before restoring payment authority.
+
 ### Pending service calls
 
 Save the intended shore, desk and party for each accepted call. Compare with [calls at expiry](../05_Economy_and_Balancing/RIVER_BALANCE.md#regression-for-calls-at-expiry). With no hires, call at 114 and 115. Save after the second call while party 1 is busy, then again just before step 136. Restore each separately. Party 2 must expire at 136 and party 3 must never inherit the call at 138. As a positive control call at 111 and 112, save while busy and reload. Party 2 must start exactly once at 135.
@@ -26,7 +32,11 @@ Hire ticket and information clerks at opening. Call snack for party 11 at 1068, 
 
 A legal move without closure must preserve an accepted call. All 439 accepted moves in the sweep gave one sale for 11 CR at 1108 with one unit left. Verify the same identity and stock through reload.
 
+Save immediately before step 1108. Closing before that step instead of after it gave NoCounter, no sale and two units left. With the stall open expect one sale before closure. Restore on both sides and compare the receipt and remaining stock.
+
 Run a separate control without calling or closing. At 1068 move occupied snack from (8,3), rotation 0 to (4,0), quarter turn 3. Party 11 boarded at 1070 instead of 1440. Check remaining walking time when the queue relocates. Trial preserving the walk or deferring occupied moves with the partner before choosing a rule.
+
+In a two-hour simulation, moving near at 1068 and returning at 1073 every 480 ticks when legal produced 116 edits, 415 deliveries and 860 CR. The unchanged run ended at 410 deliveries and 850 CR. A single move gave no final wallet advantage. Compare the repeated sequence through restore as well.
 
 ### Tinbell regression
 
