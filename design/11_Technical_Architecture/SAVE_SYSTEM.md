@@ -12,6 +12,10 @@ Persist [site ownership and planning](../REALTIME_RIVER.md#building-a-dock), gra
 
 Revalidate occupied cells, bounds, service fronts and connections before activating a restored site. Preserve invalid saves for recovery without charging, starting arrivals or replacing the player’s layout. See [placement controls](../14_Quality_Assurance/QA_AND_TESTING_PLAN.md#player-built-docks).
 
+Design regression only. Buy Slate at tick 14929 and place Ticket. Reload twice at each boundary. No traffic runs there until Information is placed and the site opens at 15289. Both ports reserve two passengers for tick 15589. Reject early payment at 15588 without advancing the cursor. Settle each once at 15589, then reload and reject replay. The fixture ends with seven obols and two beads, with the next Slate transfer due at 16069. Compare the entire state with uninterrupted play.
+
+Repeat with a missing purchase receipt, a missing grant, an incomplete placement, an invalid clock or a malformed roster. Reject without losing the reservation. Test missing-value, string, Boolean, fractional and negative balances before first payment. After repairing the balance to integer zero on the same tick, allow one payment only. Never reuse a retired voyage identity because a receipt is missing. These are GameSheet projection tests. Repeat them in the partner save system before claiming live recovery.
+
 ### Opening a shore and retaining old receipts
 
 For each open shore save its opening tick, next arrival, party sequence and random state or equivalent deterministic cursor, including ports with no transfer yet. Retain the starter grant, staffed positions and original debit. Compare uninterrupted play with a cold load just after purchase before the first arrival and again in flight. Replay the command. Expect one starter set, one schedule, one debit, identical first party and exactly one payment and operational change.
