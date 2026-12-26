@@ -20,6 +20,14 @@ Save the intended shore, desk and party for each accepted call. Compare with [ca
 
 Save and reopen just before and after hiring and again around expiry. In the current simulation, calls at 114 and 115 followed by a hire at 116 leave the desk both staffed and called for 22 states including 137. Verify the visible marker independently. On successful payment retire the pending manual call, keep service 1 running and let the clerk start 3 once at 138, as when omitting call 115. Expect 60 CR. If hiring at 139, no inherited start at 138 is allowed. The clerk should start 3 at 139. With calls at 111 and 112 plus hire at 116, start 2 exactly once at 135. A rejected hire must preserve a valid call.
 
+#### Moving or closing a busy stall
+
+Hire ticket and information clerks at opening. Call snack for party 11 at 1068, then close the stall before stepping. Across 225 legal placements the simulation dropped the request with NoCounter, retained two units and made no sale, but still held the call at 1600. Clear that call on closure. Save and reopen on both sides of the edit, then reopen the stall and check that no successor inherits service.
+
+A legal move without closure must preserve an accepted call. All 439 accepted moves in the sweep gave one sale for 11 CR at 1108 with one unit left. Verify the same identity and stock through reload.
+
+Run a separate control without calling or closing. At 1068 move occupied snack from (8,3), rotation 0 to (4,0), quarter turn 3. Party 11 boarded at 1070 instead of 1440. Check remaining walking time when the queue relocates. Trial preserving the walk or deferring occupied moves with the partner before choosing a rule.
+
 ### Tinbell regression
 
 Start fresh. Call the desk at tick 43 and hire at tick 72. Issue no other orders. Repeat each case by saving and reopening twice.
