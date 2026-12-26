@@ -44,6 +44,10 @@ Use the existing simulation tick as the unit of time. Run at 1×, 2× or 4× by 
 
 At each tick apply commands in submission order, progress existing voyages and release berths, admit arrivals, finish service and boarding, assign free capacity, then publish the ledger and view state. Break simultaneous ties by stable ID. A command has a unique ID, target and expected price. Recheck funds, ownership and placement before committing. A failed command changes nothing. Replaying a processed ID must not repeat a debit or grant.
 
+**Partner check for the current HUD.** World still binds four speed buttons. HarborHud indexes the catalog with each button and maps keys 1, 2, 3 and 4 to 1×, 2×, 4× and 8× respectively. Move the catalog, serialized buttons, keyboard labels and shortcut loop together to three speeds. Verify keys 1, 2 and 3 select 1×, 2× and 4×, and 4 cannot select a hidden speed. Shortening only the catalog risks an invalid index.
+
+In the e62e992 input review the controller had no initial focus and Menu selected Stock. Verify a controller-only start, first call, pause, pending hire, resume and return to service. Escape during a drag also closed Layout while retaining selection. Check that one press cancels just the drag and that arrow input moves either the fixture or the toolbar focus, never both.
+
 ### Investment
 
 1. Provide a complete first service at Tinbell with at least one free path, required service, berth and ferry. A new dock purchase creates the same minimum working set atomically. Start arrivals only after activation.
@@ -62,6 +66,26 @@ At each tick apply commands in submission order, progress existing voyages and r
 | Sail | Release the berth only after boarding finishes. Follow the route from the actual stair to the central transfer point. The simulation owns timing, even without rendered models. Presentation samples the same progress. |
 | Transfer | Mark the trip delivered once. Credit the origin shore’s offering per soul and empty the manifest in one transaction. The Reaper can receive several boats together. Animation events never award money. |
 | Return | Travel back to the home dock empty. Claim one free berth or wait offshore in arrival order. Repeat automatically. |
+
+### Check the trip at each shore
+
+The wide world at e62e992 has these drawn routes. Follow the ferry from the boarding stair along every named segment to the lantern at X 51, Z −101. Check the empty trip home too.
+
+| Starting lane | Shared segments in order | Approximate drawn length after smoothing |
+| --- | --- | ---: |
+| Tinbell Pier | West passage | 512 |
+| Slate Steps | West passage | 607 |
+| Gull Market | North passage → East passage | 602 |
+| Driftwood Quay | North passage → East passage | 491 |
+| Lantern Harbor | East passage | 513 |
+
+Check joins at West (−126, −65), North (97, 100) and East (102, −29) in X and Z. These lengths exclude stairs, castoff and turns. Driftwood has the shortest drawn approach. Test its intended long return separately. Keep fares and travel times independent of the drawing.
+
+Only Tinbell was bound in the playable scene. In 15 diagnostic runs with borrowed Tinbell traffic each orientation delivered 29 people in ten minutes, even with entrance and boarding swapped. A delivery total cannot verify a port.
+
+1. Trace a passenger from land through both manual and staffed service to the correct waterside stair. Tinbell goes from (6,7) to (5,0). Check each other port against its own geography. Exercise both Lantern approaches separately. Two gate markers do not establish two working routes or two ferries.
+2. Remove each middle and final segment in a test fixture, then reverse one segment. Each broken chain should fail validation. SailingRoute can skip missing lines and bridge a gap of about 129 units if North passage is absent. Check opposing traffic, turns and larger hulls along both legs.
+3. When a port opens, replace only its scenic stand-ins. Inspect Slate’s starting fixtures, passengers, transport and reflection, and the quayside visitors at Gull, Driftwood and Lantern. Check the matching underway crossing for each. Verify one live ferry and reflection per vessel, with the original architecture and seven unrelated crossings intact. Repeat off camera, after reload and after pier expansion.
 
 ### Passenger colours from cabin to lantern
 

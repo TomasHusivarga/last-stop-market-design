@@ -17,7 +17,7 @@
 | Stock and sell | Tea costs 4 and sells for 9 CR. Snack costs 5 and sells for 11 CR | Keep shop receipts in CR for this test | One crate per sale, limit 24 per good including pending orders. Pay for stock next tick. Consume and credit once on completed service |
 | Sail | Eight seats, wait up to 30 s from docking, outbound 45 s, return 45 s | Keep this Tinbell timing for comparison | Leave earlier if full or the next party cannot fit. Never send an empty boat out |
 | Deliver | 2 CR per soul | 2 obols per Tinbell soul, zero fare CR | At the lantern only. Return empty, no income |
-| Improve locally | No live expansion purchase | Test 40 obols for two more seats on one Tinbell boat, once | Next loading visit. Show recent full sailings first. This costs 20 deliveries and cannot help a half-empty boat |
+| Improve locally | No live expansion purchase | Test 40 obols for two more seats on one Tinbell boat, once | Next loading visit. Show recent parties left behind. This costs 20 deliveries and cannot help a half-empty boat |
 | Open another shore | Unavailable | Test 420 obols for any second dock. Later purchases cost 140 deliveries from each existing shore | Require all owned docks operational in this trial. Never ask for the new shore’s own currency. No mandatory market purchase |
 | Shared improvement | Unavailable | Test one network signal upgrade for 10 deliveries from each operational shore, minimum two | All owned docks working. Reduce future outward legs by 5% once, rounded up to a tick. No change to a trip in progress |
 
@@ -97,6 +97,21 @@ With both essential clerks, 410 souls crossed on 60 sailings, about 85% of seats
 **Price experiment.** Replaying that trace at each new port as a proxy, every one of the 24 orders can open docks two through five at about 62, 104, 147 and 189 simulated minutes without optional play or local spending. Doubling the intervals still reaches all five. At 1× the second dock starts working near minute 63. Different routes, demand and purchases will change this. These are projections, not measured play sessions.
 
 As a stress test only, adding a separate bonus of 15%, 30%, 50%, 75%, 100% or 200% of each boat’s souls, rounded down per boat, moved dock two to about 56, 50, 44, 38, 32 or 21 minutes. Sustained double and triple rewards skip much of the opening. Start with one guided soul per cycle and compare actual deliveries before adding multipliers.
+
+## Would a bigger ferry help?
+
+Show who stayed behind after recent departures and what two extra seats cost. One full boat is weak evidence. A family can be waiting because the remaining seats would split them. Keep families together and show how many people and parties had to wait.
+
+In the Tinbell trial the player could spend 40 obols on two seats or save toward Slate’s 420. The trial took payment at the lantern and added the seats on the next empty return. Times below show when the wallet reached 420, in simulated minutes and seconds.
+
+| Arrivals | Save | Buy as soon as affordable | Peak waiting parties, save → buy |
+| --- | ---: | ---: | ---: |
+| Seven every 120 seconds | 62:12 | 67:15 | 2 → 3 |
+| Seven every 60 seconds | 41:58 | 37:28 | 180 → 51 |
+
+Even two consecutive departures leaving parties behind gave poor advice at normal demand. At a 76-second cycle buying reduced the peak queue from 34 parties to five but delayed Slate by 78.5 seconds. Show actual queues and cost. Leave the choice to the player.
+
+These are two-hour in-memory diagnostics using e62e992 and a trial wallet. The live game still needs the purchase, persistence and second port. For QA, test a family deferred by one seat, repeated capacity pressure, a return while paused and a reload before loading. Check 23, 24 and 25 parties and the stress peaks against the 24 visible positions. The front must stay readable. Reconcile any overflow count against the queue and check for stacked icons before approving a visual treatment.
 
 ## Persistence and tests
 
