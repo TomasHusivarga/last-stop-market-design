@@ -115,6 +115,8 @@ These are two-hour in-memory diagnostics using e62e992 and a trial wallet. The l
 
 ## Persistence and tests
 
+Use the [running harbor save contract](../11_Technical_Architecture/SAVE_SYSTEM.md) for active play. Check Rates with one manual call at tick 43 and one hire at tick 72. With no other orders the current simulation shows −56 CR at tick 311 and +4 at 312 while the wallet remains at 64. The 60 CR hire has just aged out of the rolling minute. Report it separately as capital. The target operating result at both ticks is +4 CR with current fares, or 0 CR and +4 obols in the offering trial. Check the same values after reload.
+
 Use versioned wallets, owned and operational flags, pending orders, stock, cooldowns, party IDs, trip phase and receipts. Validate the entire manifest and post it with the first-delivery flag, removal of passengers and transfer receipt in a single transaction keyed by shore, vessel and trip. Serialize same-tick changes by stable IDs. Validate the full purchase quote and eligibility again before any debit. Commit every cost and grant together or refuse all. Persist command results, including refusals. A corrected purchase needs a fresh ID. Reload before and after each transaction and replay twice.
 
 Keep a backup of legacy saves. Trial migration keeps documented CR, staff, travelers, stock and ownership, initializes offerings at zero and marks operational only where a prior delivery is provable. Otherwise await the next transfer. Never replay a historical fare. Reject ambiguous in-flight payments and preserve the original save for recovery. No automatic migration until tested.

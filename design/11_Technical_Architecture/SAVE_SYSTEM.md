@@ -1,6 +1,18 @@
-# Save System — Campaign and Network Cycle Checkpoints
+# Save a running harbor
 
-> **Current design · D-055** — Version the new world state separately. Preserve queues, trip progress, manifests and payment receipts across reloads. [Real-time rules and test cases](../REALTIME_RIVER.md). Earlier shift, unlock and settlement rules below are historical.
+## Current real-time contract · D-058
+
+Resume at the saved simulation tick. The version 3 rule that restarts a shift is historical. Keep a separate version for the continuous world. This is a partner implementation target. The following cases come from simulation trials, with no live save round trip verified yet.
+
+Save the state at a tick boundary, including the next tick to run, time controls, wallets, ownership, staff, pending commands and reserved funds. Keep each queue in order, active service and remaining duration, stock, cooldowns, ferry phase and leg progress. For each journey retain shore, vessel, voyage, capacity at departure, ordered party members and appearances, count and the transfer receipt with its original transfer tick. See [voyage and receipt fields](../REALTIME_RIVER.md#passenger-colours-from-cabin-to-lantern).
+
+### Tinbell regression
+
+Start fresh. Call the desk at tick 43 and hire at tick 72. Issue no other orders. Repeat each case by saving and reopening twice.
+
+- Save after the call but before the next step. Restore the queued call once. At tick 72 save after confirming the hire and before payment. The wallet still holds 120 CR. After the step only 60 remain and the clerk starts the next ticket. Dropping either pending action gave only one delivery in separate negative controls.
+- Save immediately before stepping tick 300. Two people are still due and the wallet holds 60 CR. The delivery event belongs to tick 300. The resulting saved state is tick 301, two delivered, 64 CR, with the boat returning empty. Loading that state cannot issue another payment. Under the trial currency rule expect 60 CR and four obols instead.
+- Compare the restored queue, manifest, payment receipt and [operating rate](../05_Economy_and_Balancing/RIVER_BALANCE.md#persistence-and-tests) with uninterrupted play. Verify the same behavior while paused and away from the dock.
 
 ## Previous design reference
 
