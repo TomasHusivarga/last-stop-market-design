@@ -12,6 +12,14 @@ Use the approved game-world-wide scene for the art and distances. Tinbell sits s
 
 The twelve boats you see now follow a repeating preview. For ferry service, measure each actual journey from the berth along its bends to the lantern. Test how many people are still waiting when the boat gets back before settling fares and capacity. Keep the smaller game-world scene for comparison. [See the Unity layout](https://tomashusivarga.github.io/last-stop-market-design/#progress).
 
+## Ferry upgrades on every shore
+
+Every player ferry can gain seats independently. Apply its upgrade on the next loading visit. Preserve the current manifest, reservations and timing. Save the upgrade against that vessel. More seats can fit inside the same hull. The eight to ten seat Tinbell trial in [River Balance](05_Economy_and_Balancing/RIVER_BALANCE.md) sets no price, increment or maximum for other boats.
+
+Before approving scenery at any shore, check the largest supported configuration at the berth and boarding point with every dock width. Sweep the entire hull through turns on both outbound and return paths. Check passing traffic, collisions, camera visibility and journey times. Keep the existing water clear wherever dimensions or paths are still undecided.
+
+**Slate Steps** keeps its berth and playable floor. The partner still needs to confirm vessel dimensions and pivot, gangway alignment, outbound and return waypoints, passing clearance, collision limits and timing in live service. The scenic loop cannot verify these.
+
 ## What stays fixed
 
 - Souls arrive from five different shores. Each local body tells you where someone entered. All loaded boats sail to the Grim Reaper’s lantern at the center. Souls become lights and move on to another life. Empty boats come back. Nobody chooses a soul’s fate.
