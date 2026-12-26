@@ -12,6 +12,10 @@ Save every owned shore’s opening tick, next arrival, party sequence and random
 
 Keep original transfer tick, ordered appearances, exact currency and amount, and consumed status. Test simultaneous vessels and settlement of a lower serial after a higher one. After a cold restart reject new passengers on a paid voyage and old passengers on a fresh voyage independently. A high-water serial alone cannot protect both. Preserve this history until a replacement passes both checks. Measure save size and load time on long partner runs. The historical v3 cap does not apply here.
 
+### Pending service calls
+
+Save the intended shore, desk and party for each accepted call. Compare with [calls at expiry](../05_Economy_and_Balancing/RIVER_BALANCE.md#regression-for-calls-at-expiry). With no hires, call at 114 and 115. Save after the second call while party 1 is busy, then again just before step 136. Restore each separately. Party 2 must expire at 136 and party 3 must never inherit the call at 138. As a positive control call at 111 and 112, save while busy and reload. Party 2 must start exactly once at 135.
+
 ### Tinbell regression
 
 Start fresh. Call the desk at tick 43 and hire at tick 72. Issue no other orders. Repeat each case by saving and reopening twice.

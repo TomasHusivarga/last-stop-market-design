@@ -82,9 +82,9 @@ Keep this as a diagnostic for onboarding. In the two-hour Tinbell proxy, hire bo
 
 The idle trace first offers tea at ticks 141 through 332 and snack at 854. Every 240-tick interval starting at offsets 110 through 133 misses all eligible windows. Repeat at 236 and 244 ticks. Both find opportunities at every starting offset within two hours. This checks visibility of demand, not guaranteed sales.
 
-Trial a small persistent hint at the relevant stall when trade stalls. Point out where to watch for the next customer. Only show a service action when the current request is eligible. Clear the hint when trade resumes. No free credit, demand changes or forced pause.
+Trial a small persistent hint at the relevant stall when trade stalls. Point out where to watch for the next customer. Show Serve only for an eligible request and clear the action on call or expiry. Keep the quiet reminder through the first sale at 39 CR. End it once the hire is affordable after reservations or the stall is staffed. No free credit, demand changes or forced pause.
 
-At offset 120, one extra call during six seconds of observation still left only 39 credits. In a separate two-hour proxy, allowing up to two extra calls during 12 seconds per visit until tea staffing, with one second of reaction time, led to both shop hires in all 240 starting phases. Test a reminder that persists until the player can afford help. This result does not guarantee a service or a hiring time.
+At offset 120, one extra call during six seconds of observation still left only 39 credits. In a separate two-hour proxy, allowing up to two extra calls during 12 seconds per visit until tea staffing, with one second of reaction time, led to both shop hires in all 240 starting phases. This result does not guarantee a service or a hiring time.
 
 ### Regression for calls at expiry
 
@@ -154,6 +154,12 @@ These are two-hour in-memory diagnostics using e62e992 and a trial wallet. The l
 ### Check the longest journeys too
 
 In a separate two-hour trial with both essential clerks hired at opening and normal arrivals, fixing capacity at ten from the start raised deliveries from 410 to 413. For the 410 people delivered in both runs, the 95th percentile from arrival to transfer rose from 192 to 255 seconds. Of 116 family members, 68 arrived later. Match each member by party and position, count only transfers before tick 28800 and report time by passenger profile. Extra seats can change who catches a sailing. Avoid promising faster trips or earlier expansion.
+
+### Network trial
+
+Apply the shared signal once per network. Include later acquisitions and new vessels on future departures. A 180-tick outward leg becomes 171 ticks. Keep the duration of a voyage already underway. Never charge a new shore retroactively or stack the reduction.
+
+In 42 trials each shore ran an independent copy of Tinbell demand. This is a projection. With no signal, buying two extra seats for 40 obols at tick 1741 and applying them at 1920 delayed the second dock from tick 14929 to 16141 at ordinary demand. With double demand, buying at 1440 and applying at 1619 brought it forward from 10080 to 9000. Show recent full departures and parties left behind before offering seats. Avoid promises about unlocking sooner.
 
 ## Persistence and tests
 
