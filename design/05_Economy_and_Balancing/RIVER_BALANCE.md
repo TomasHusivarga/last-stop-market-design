@@ -51,7 +51,7 @@ These are fictional objects inspired by each place. The counts are test values. 
 
 A cord represents six coins, never an extra unit. No exchange rate. A local upgrade spends only its own wallet. A mixed quote lists exact amounts by ID. Display the missing amount or the missing first crossing.
 
-**Example.** Thirty Tinbell deliveries grant 60 obols. At 210 deliveries, spend 420 to open Slate with a working berth, vessel, accessible route and essential service included. Ownership starts immediately. The first nonempty Slate transfer activates its permanent operational flag. An empty trip or a hire cannot do that. Keep every owned harbor running off camera. Give a newly purchased port its two essential positions staffed at no extra charge in this projection. After another ten Tinbell deliveries and ten Slate deliveries, the signal costs 20 obols and 10 beads. With only nine beads, keep both balances unchanged.
+**Example.** Thirty Tinbell deliveries grant 60 obols. At 210 deliveries, spend 420 to open Slate with a working berth, vessel, accessible route and essential service included. The purchase starts one local arrival schedule immediately. In all 24 projected orders, waiting for the new port to be operational before scheduling arrivals stalled at two owned and only one working. For a test with Tinbell traffic at both shores, purchase at tick 14928 and expect the first settlement at 15228. These times are diagnostic. The first nonempty Slate transfer activates its permanent operational flag. An empty trip or a hire cannot do that. Keep every owned harbor running off camera. Give a newly purchased port its two essential positions staffed at no extra charge in this projection. After another ten Tinbell deliveries and ten Slate deliveries, the signal costs 20 obols and 10 beads. With only nine beads, keep both balances unchanged.
 
 ## One crossing, two ledgers
 
@@ -61,14 +61,16 @@ For each currency separately, operating net over 60 simulated seconds includes c
 
 ## Optional play while the docks run
 
+In a two-hour diagnostic with ordinary habits preserved, guiding gave 434 deliveries against 410. With double demand and ten seats the guided run delivered 773 against 777. Track ordinary waits and displaced riders separately. Spare seats on the previous trip do not guarantee room. Sixty desk interventions did not move the ordinary opening time. Share one 120-second cooldown across guide, help and bell. Save the armed choice and never stack benefits.
+
 Trial only. Show an opportunity when the world state makes it useful. No prompt stops service. No rewards from clicking repeatedly, playing an animation or returning to the camera. All timers below use simulation time.
 
 | Moment | Eligibility and input | Ignored | Settlement, limits and saved state |
 |---|---|---|---|
 | Learn the desk | Someone waiting without a clerk. Press E and preview the next hire | Normal patience applies until staffed | Existing call, no extra reward. Keep queue and current job. Show which job the hire takes over |
-| Guide a light | Operational shore, spare seat last trip and no gate backlog. Choose a wandering light | Light drifts away | One extra single traveler enters normal ticketing, at most one per dock per 120 s. Save party ID and cooldown. Only a delivered traveler earns a normal fare |
-| Help the clerk | Staffed ticket line with two waiting. Select the desk | Clerk works normally | Shorten the next 6 s ticket job to 5 s once. Same 120 s opportunity as guiding. Save the pending job ID. No direct reward |
-| Ring the bell | Full boat and another party waiting. Select its bell before release | Standard round trip | Alternative to help or guide. Shorten this outward leg by 3 s. Use only the greater of bell or signal savings. Save trip ID and resulting ticks. Return unchanged |
+| Guide a light | First trial on a quiet operational shore. Recheck room and competing parties at admission. Keep ordinary arrival habits unchanged. | Light drifts away | One extra single traveler enters normal ticketing, at most one per dock per 120 s. Save party ID and cooldown. Only a delivered traveler earns a normal fare |
+| Help the clerk | Keep out of the default prompt rotation. Trial only with two waiting at a staffed desk | Clerk works normally | Shorten the next 6 s ticket job to 5 s once. Same 120 s opportunity as guiding. Save the pending job ID. No direct reward |
+| Ring the bell | Arm as the ferry approaches a backlog. Consume only on a full departure with another party waiting. Boarding and release share one step, so never delay the boat for input | Standard round trip | Alternative to help or guide. Shorten this outward leg by 3 s. Use only the greater of bell or signal savings. Save trip ID and resulting ticks. Return unchanged |
 | Find a keepsake | A passenger offers a clue. Match one drifting item before transfer | Passenger continues without delay | Test one short story and +2 commercial CR on correct match once per 300 s per harbor. Save clue, match receipt and timer. Compare with a generic pickup |
 | Light a farewell | Watch a loaded transfer and select the lantern | Souls cross normally | Optional flourish once per trip, no money. Save used trip. No camera takeover |
 
