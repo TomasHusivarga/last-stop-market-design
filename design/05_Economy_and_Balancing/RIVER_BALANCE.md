@@ -76,6 +76,14 @@ Trial only. Show an opportunity when the world state makes it useful. No prompt 
 
 Test alternating a guided delivery and its keepsake as a two-step combo. On a correct match, hold the lantern glow until the next departure. No stacked payout. Compare a rare story with routine pickups before adding more. Leave merchants disabled until a test proves they cannot bypass a locked shore or create a profitable exchange loop.
 
+### Bell eligibility check
+
+Keep the bell out of introductory hints. In a two-hour trial with the ticket and information clerks hired at opening and no manual help, normal traffic never qualified with either eight or ten seats.
+
+For this trial, inspect the queue 12 simulated seconds before return. Count whole parties in line order. Offer the bell only if they fill the boat exactly and another party is waiting. Never skip or split a family. Recheck at departure. A failed opportunity consumes no cooldown and saves no time. A successful one starts the shared 480-tick cooldown at departure and takes 12 ticks off the outward trip.
+
+At double demand with eight seats, tick 7235 has 50 people waiting. Seven singles precede family 142 and party 147. Only seven board at 7283. A headcount would offer the bell incorrectly. Over two hours the ordered check reduced offers from 41 to 36 with 36 uses, and from 37 to 34 with 34 uses at ten seats. Compare all departure ticks, loads and receipt schedules between trigger variants. Each pair matched in the diagnostic.
+
 ## Timing evidence
 
 Two-hour runs of the existing Tinbell simulation, fresh starts, 420 arrivals each. Each row uses the same arrivals and ferry. Manual policies check for one call each second unless specified. No stock orders unless marked. Sales and stock are gross CR. Ending CR includes starting funds and capital. Unresolved travelers remain in service or transit.
@@ -124,6 +132,10 @@ In the Tinbell trial the player could spend 40 obols on two seats or save toward
 Even two consecutive departures leaving parties behind gave poor advice at normal demand. At a 76-second cycle buying reduced the peak queue from 34 parties to five but delayed Slate by 78.5 seconds. Show actual queues and cost. Leave the choice to the player.
 
 These are two-hour in-memory diagnostics using e62e992 and a trial wallet. The live game still needs the purchase, persistence and second port. For QA, test a family deferred by one seat, repeated capacity pressure, a return while paused and a reload before loading. Check 23, 24 and 25 parties and the stress peaks against the 24 visible positions. The front must stay readable. Reconcile any overflow count against the queue and check for stacked icons before approving a visual treatment.
+
+### Check the longest journeys too
+
+In a separate two-hour trial with both essential clerks hired at opening and normal arrivals, fixing capacity at ten from the start raised deliveries from 410 to 413. For the 410 people delivered in both runs, the 95th percentile from arrival to transfer rose from 192 to 255 seconds. Of 116 family members, 68 arrived later. Match each member by party and position, count only transfers before tick 28800 and report time by passenger profile. Extra seats can change who catches a sailing. Avoid promising faster trips or earlier expansion.
 
 ## Persistence and tests
 
