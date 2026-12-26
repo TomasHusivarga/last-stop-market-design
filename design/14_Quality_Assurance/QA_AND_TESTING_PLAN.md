@@ -10,6 +10,10 @@ Recheck placement on purchase commit for the proposed footprint, before opening 
 
 Test zero-credit recovery on a crowded starter pier. With only Ticket and Information placed, both hires cost 90 CR and six accepted snack orders cost 30. Four tea and eight snacks remain. The simulation delivered 16 passengers by tick 1440 with no sales. Restoring the included Tea Counter at tick 480 for free and serving manually gave 18 CR in sales. Exclude the current 32 CR of fares from future commercial recovery. Require a legal free way to make room and place Tea at zero CR without paid demolition. Before packing a stand, resolve or preserve its paid staff, stock and pending orders against its stable ID. Repeat through reload and reject duplicate debits.
 
+For expansion, retain all six original Tinbell fixtures and add tea-0, tea-4 and tea-10 at (0,3), (4,3) and (10,3), rotation 0. Placement passed. The Desk simulation reported seven stations, two hires (tea-4 and Ticket) for 100 CR and nine delivered over 960 steps. Adding tea-6 at (6,3) instead closes the route. PlacementRules reported GateCutOff even though CheckHall returned None.
+
+The original six Staff rows omitted the seventh station, Ticket. Check pointer and pad access to every row, distinguish identical shops by location and retain the selected ID through reordering. A press must never hire a replacement row. On add, packing or reload reconcile HallView models, click targets and anchors by stable instance ID. Initial creation in Awake cannot cover later changes. Verify after moving each copy and restoring the pier. These controls do not establish live construction.
+
 Verify the opening gate, first manual service, queue, boarding, trade and supplier recovery in the Player. Move an existing fixture, add a distinct instance, expand to 14 and 16 columns and restore each state. Repeat at a second site while Tinbell runs. Test actual stairs, both Lantern approaches, upgraded ferry clearance, no duplicate debit and no arrival before opening. Preserve old layouts through migration. These remain partner checks.
 
 ## Validation gates
