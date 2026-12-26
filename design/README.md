@@ -2,9 +2,9 @@
 
 ## Start here
 
-1. [Master Game Design](MASTER_GAME_DESIGN.md) — selected active incremental-management product design and Spectral River Harbor creative direction.
+1. [Master Game Design](MASTER_GAME_DESIGN.md) — product context and Spectral River Harbor creative direction.
 2. [Project Status](PROJECT_STATUS.md) — current evidence and validation state.
-3. [Incremental Redesign Contract](15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md) — authoritative Network Cycle, progression, economy, expansion, and Charter rules.
+3. [Real-time river](REALTIME_RIVER.md) and [balance trials](05_Economy_and_Balancing/RIVER_BALANCE.md) govern D-055 through D-059.
 4. [Independent Audit Summary](16_Independent_Design_Audit/EXECUTIVE_AUDIT_SUMMARY.md) — historical findings and current gates.
 5. [Partner Overview](17_Game_Presentation/GAME_OVERVIEW.md) and [Partner Discussion Brief](17_Game_Presentation/PARTNER_DECISION.md) — concise proposal and open risks.
 6. [Partner Presentation](https://tomashusivarga.github.io/last-stop-market-design/) — plain-language game overview with the locked Spectral River Harbor concepts. The [public partner site](https://tomashusivarga.github.io/last-stop-market-design/?v=partner-game-explanation) is refreshed from this source after accepted design changes.
@@ -14,13 +14,13 @@
 
 ## Current design and decision status
 
-**Last Stop Market** is the selected design for this package: a single-player active incremental-management game about growing an island-ferry network. Its scope is five terminals, 30 authored operations, 12 challenges, three bounded seeded free-play templates, repeatable Network Operations, eight local achievements, and a five-cycle Coastal Service Charter. After Tinbell is commissioned, the player starts a 180-second Network Cycle, chooses one contract and focus terminal, and configures other commissioned terminals as Automated or Standby. Automated terminals run independent local operations during that same active window; only actual resolved service settles income. Route Reputation increases capped demand, while four research branches and two functional terminal expansion stages provide investment choices. Queue Marshal's qualifying paused policy pivot remains available in authored and focus-terminal operations.
+Run five harbors on one simulation clock. The player starts at Tinbell and can hire clerks, serve in person, restock, buy docks and expand ferries. Credits pay for staff and goods. The local offering trial separates fares from retail sales. See [running harbor saves](11_Technical_Architecture/SAVE_SYSTEM.md#current-real-time-contract--d-058) before implementing persistence.
 
-The selected rules and exact data paths are recorded in [D-041](15_Decision_Records/DECISION_LOG.md) and the [incremental redesign contract](15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md). An economy v3/schema draft exists and has focused structure checks; the complete content and save integration, routed economy simulation, and redesign presentation are in progress. Older static checks and the bounded no-purchase campaign ledger apply to the prior rules, not this redesign. There is no Unity game runtime or player gameplay evidence; commercial viability is unestablished and production is not approved. The Tinbell pilot is a first-play validation slice, not the product boundary.
+Use the current river decisions when older pages describe timed shifts, cycle reports or a Charter finale. Those pages remain useful as test fixtures. The playable Tinbell session does not establish that the other four operations, wallets or saves are implemented.
 
 **Spectral River Harbor is the selected creative direction, based on the three pictures you approved.** The wide image sets the harbor mood, the close-up shows the station, spirits, and ferry, and the last image shows the network at its biggest. The Art Direction Bible turns that look into production guidance, while the [visual reference index](09_Art_and_Audio/Visual_References/VISUAL_REFERENCE_INDEX.md) records where the ideas came from. These pictures are concept art, not game screenshots or finished assets. They do not change the game rules. We still need to build the game and check that it looks and plays well. The local presentation and [public partner site](https://tomashusivarga.github.io/last-stop-market-design/?v=partner-game-explanation) show the approved concepts; refresh the site after future accepted changes.
 
-This design package supports the repository's reusable asset-production mission: game-specific requirements live here, while asset workflows and tools remain reusable. Do not add gameplay systems to compensate for an asset that misses its requirements. Keep this product's requirements inside the stated game scope; do not add staff/payroll, offline or idle earnings, a city simulator, random upgrade cards, prestige resets, mandatory grinding, player-assigned vessels, online multiplayer, a live-service cadence, or new paid services.
+This design package supports the repository's reusable asset-production mission: game-specific requirements live here, while asset workflows and tools remain reusable. Do not add gameplay systems to compensate for an asset that misses its requirements. Keep this product's requirements inside the stated game scope; allow one-time clerk hires. Exclude recurring payroll, offline or idle earnings, a city simulator, random upgrade cards, prestige resets, mandatory grinding, player-assigned vessels, online multiplayer, a live-service cadence, or new paid services.
 
 ## Folder map
 

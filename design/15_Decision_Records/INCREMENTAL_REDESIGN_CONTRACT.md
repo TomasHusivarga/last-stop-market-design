@@ -2,7 +2,7 @@
 
 **Revision:** 1.8, 2026-12-14
 
-**Status:** Selected design contract for the active incremental redesign. Economy v3 data and the network-reference simulator are in progress; the model still requires integration and calibration. This contract is not runtime or player evidence.
+**Historical D-043 reference.** For current implementation follow [D-055 through D-059](../REALTIME_RIVER.md), [balance trials](../05_Economy_and_Balancing/RIVER_BALANCE.md) and [running harbor saves](../11_Technical_Architecture/SAVE_SYSTEM.md#current-real-time-contract--d-058). Keep compatible field definitions. The timed cycle and Charter rules below are retired.
 
 ## Design intent
 

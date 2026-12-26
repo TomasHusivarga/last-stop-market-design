@@ -1,6 +1,10 @@
 # UI/UX Design — Full Game Concept
 
-**Status:** Full-release interaction specification for the selected D-041 redesign with D-042 Coastal Service Charter rules; not implemented or player-validated. Screen names, data labels, and flow are design proposals; numerical values are owned by the economy and content specifications.
+## Current harbor interface
+
+Follow [D-055 through D-059](../REALTIME_RIVER.md), [the balance table](../05_Economy_and_Balancing/RIVER_BALANCE.md) and [running harbor saves](../11_Technical_Architecture/SAVE_SYSTEM.md#current-real-time-contract--d-058). Keep the controlled harbor visible when looking elsewhere. Show settled counts, pending units and actual unit prices separately. Settings must preserve play or pause and restore focus. Retain compatible accessibility, input and readability requirements below. Timed operations, Network Cycles and Charter screens are historical.
+
+## Historical specification
 
 Related system contracts: [Incremental Progression and Network Contract](../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md), [Gameplay Systems](../04_Gameplay_Systems/GAMEPLAY_SYSTEMS.md), [Economy and Balancing](../05_Economy_and_Balancing/ECONOMY_AND_BALANCING.md), [Progression and Unlocks](../06_Progression_and_Content/PROGRESSION_AND_UNLOCKS.md), [Technical Design](../11_Technical_Architecture/TECHNICAL_DESIGN_DOCUMENT.md) and [Save System](../11_Technical_Architecture/SAVE_SYSTEM.md).
 

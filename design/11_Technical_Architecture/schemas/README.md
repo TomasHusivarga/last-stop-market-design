@@ -6,9 +6,13 @@
 
 `economy.json.gateAssignmentPolicies` assigns parties among active gates without changing their scheduled departure cutoff. `balanced_gate_load` minimizes projected assigned people divided by that gate's capacity for the departure, then uses earliest departure and stable gate ID as ties. `gate_earliest_departure` ranks projected completion tick and then gate ID; scheduled departure cannot distinguish gates for a party with a fixed cutoff.
 
-## Campaign save version 3
+## Continuous harbor saves
 
-`save_data.schema.json` defines the strict version-3 checkpoint draft for [the selected D-043 contract](../../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md). It preserves the v2 draft's campaign/profile fields, shared wallet, terminal inventories/layouts/upgrades/policies, claims, progression, result summaries, pending report, transaction history, and mutation watermark, while adding:
+Follow [D-058](../SAVE_SYSTEM.md#current-real-time-contract--d-058) and the [real-time voyage contract](../../REALTIME_RIVER.md). Version 3 cannot restore the live queues and crossing. Retain compatible IDs and fields during versioned migration.
+
+## Historical campaign save version 3
+
+`save_data.schema.json` defines the strict version-3 checkpoint draft for [the historical D-043 contract](../../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md). It preserves the v2 draft's campaign/profile fields, shared wallet, terminal inventories/layouts/upgrades/policies, claims, progression, result summaries, pending report, transaction history, and mutation watermark, while adding:
 
 - Stable `campaignSeed` and `nextNetworkCycleSequence`.
 - One optional `openNetworkCycle` envelope containing cycle ID/sequence, contract ID, focus terminal, seed and generator version. It captures the start boundary; active ticks, generated party runtime, queues, active jobs and provisional transactions are not saved. Recovery restarts that same cycle at tick zero.

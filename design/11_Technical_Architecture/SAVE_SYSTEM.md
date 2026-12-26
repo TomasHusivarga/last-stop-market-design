@@ -20,6 +20,10 @@ Start fresh. Call the desk at tick 43 and hire at tick 72. Issue no other orders
 - Save immediately before stepping tick 300. Two people are still due and the wallet holds 60 CR. The delivery event belongs to tick 300. The resulting saved state is tick 301, two delivered, 64 CR, with the boat returning empty. Loading that state cannot issue another payment. Under the trial currency rule expect 60 CR and four obols instead.
 - Compare the restored queue, manifest, payment receipt and [operating rate](../05_Economy_and_Balancing/RIVER_BALANCE.md#persistence-and-tests) with uninterrupted play. Verify the same behavior while paused and away from the dock.
 
+### Berth clock across reload
+
+Persist the original docked tick of each vessel, including elapsed time while empty. Restore that same clock for visual playback. With Serve at 43 and Hire at 72, save before steps 119 and 481 and reload each twice. Expect departure at 120 with two, payment at 300, docking at 480, departure at 600 with six and payment at 780. Restarting the timer at 119 delayed departure to 239. Zeroing it at 481 advanced departure to 504 with two. These are simulation controls. Live save verification remains open.
+
 ## Previous design reference
 
 **Status:** Version-3 save contract draft aligned to D-043. Runtime serialization, migration, crash recovery, size and performance remain unimplemented and unvalidated.

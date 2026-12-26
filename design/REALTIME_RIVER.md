@@ -48,6 +48,12 @@ At each tick apply commands in submission order, progress existing voyages and r
 
 In the e62e992 input review the controller had no initial focus and Menu selected Stock. Verify a controller-only start, first call, pause, pending hire, resume and return to service. Escape during a drag also closed Layout while retaining selection. Check that one press cancels just the drag and that arrow input moves either the fixture or the toolbar focus, never both.
 
+**Shop reservations.** Until Ready edits preserve accepted orders, let the player inspect prices and open the harbor before buying. Reproduce with tea, close snack, undo, open. Reject any silent loss of an accepted order. The interim gate leaves 120 CR and 4 tea. Once preserved, the accepted order should leave 116 CR and 5 tea. Paused purchases stay available. Quote the controlled port even when the camera moves.
+
+Expose authoritative available CR after all pending hires and orders. Never infer reservations from a disabled control. From 120, pause and queue the 60 ticket hire. One 4 CR tea takes available funds from 60 to 56. Adding the 30 information hire leaves 26. Check both command orders, cancellation, reload and a single debit after resume. Until available CR is exposed show the price, settled stock and pending quantity without a balance prediction.
+
+**Departure stress fixture.** With both essential hires at tick 0, the normal trial defers family 107 intact at 8508 and boards it ahead of 108 at 8868. With doubled arrivals, tick 1259 docks, boards eight and departs together. Verify the last person on the actual stairs, total, cabin pulses, horn and first hull motion through the 5.6 second visual hold at 1×. Repeat at 2× and 4×. Legacy 8× is stress only. At 24 fps a ten-person sequence needing 5.83 seconds exceeds the 5.625 second outbound leg. Keep simulation timing intact.
+
 **Pending hire handoff.** The current art checkout hides the desk offer after confirmation. It has no public pending flag. Once the partner’s 5ab3b5e is integrated, use HarborSimulation.IsHirePending for the ticket desk. While paused and queued show “Hire queued · resumes with play” at the desk without a click target. Keep the existing Staff row. A disabled purchase can also mean insufficient funds. Never infer a hire from that state. Verify the hint clears on resume, refusal and reset. The first successful payment and the next guest’s service start must occur in that order, even within the same tick.
 
 ### Investment
