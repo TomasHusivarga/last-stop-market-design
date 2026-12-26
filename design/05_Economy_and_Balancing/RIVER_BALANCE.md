@@ -84,6 +84,16 @@ The idle trace first offers tea at ticks 141 through 332 and snack at 854. Every
 
 Trial a small persistent hint at the relevant stall when trade stalls. Point out where to watch for the next customer. Only show a service action when the current request is eligible. Clear the hint when trade resumes. No free credit, demand changes or forced pause.
 
+At offset 120, one extra call during six seconds of observation still left only 39 credits. In a separate two-hour proxy, allowing up to two extra calls during 12 seconds per visit until tea staffing, with one second of reaction time, led to both shop hires in all 240 starting phases. Test a reminder that persists until the player can afford help. This result does not guarantee a service or a hiring time.
+
+### Regression for calls at expiry
+
+Test with the current fare and both essential clerks hired at opening. Make no further hires or orders. At offset 109 every 240 ticks, 41 calls returned true and were queued, then expired on that same step with no sale. A post-step IsCalled value of false alone cannot identify a refusal. On separate runs, snack service for tinbell:11 starts at 1068 and earns 11 credits, drops at 1069 and is no longer offered at 1070. Check the command result, party, service start, optional request outcome, caption and ledger together.
+
+With no hires, one ticket call at 136 targets tinbell:1. Parties 1 and 2 leave and 3 inherits the call. With calls at 114 and 115, party 2 leaves at 136 and 3 starts when 1 finishes at 138. Omit the second call as a negative control. For consecutive calls starting at ticks 41 through 111 the current order is 1 then 2. At 112 through 135 it is 1 then 3.
+
+Partner acceptance requires binding the pending call to the intended party at that desk, including through save and restore. Keep valid early calls while a counter is busy. Cancel an expired call even when another party is waiting. Never report a successful service, charge twice or silently serve a successor on that input.
+
 ### Bell eligibility check
 
 Keep the bell out of introductory hints. In a two-hour trial with the ticket and information clerks hired at opening and no manual help, normal traffic never qualified with either eight or ten seats.
