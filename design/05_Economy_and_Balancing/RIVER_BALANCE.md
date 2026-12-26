@@ -27,6 +27,8 @@ Use one shared credit balance for hiring, buying stock and sales across all shor
 
 Start with 120 CR. Hiring both essential clerks leaves 30. Serve two cups from starting stock to reach 48, hire tea help for 40 and keep 8. Leaving both clerks alone still earns offerings. Without shop service it earns no credits.
 
+Check ordinary paid alternatives first. A day-tripper who accepts tea or a snack takes a stocked snack before any supplier claim. A snack-only family never consumes emergency tea. Test with 0 CR before the sold-out request is discarded, with a paid restock already on its way, and with an imminent departure. The current Tinbell roster offers one potential tea customer at 15 seconds and every 120 seconds thereafter. Even if all nine qualify, the ninth arrives no earlier than 16:15.
+
 If a real tea customer would go unserved, a supplier can cover that cup. The counter needs zero tea and no incoming tea. Check settled network funds of 0–3 CR before reservations. Lock one eligible request across all shores in stable shore order, keyed by shore, party and service. Anyone can serve it at the normal speed, including the tea clerk. Never hold up a departing passenger.
 
 - On completion settle 9 gross less 4 cost and 1 supplier fee together. The player gets 4 CR, no stock or debt. A paid cup earns 5 after restocking. Repeated depletion earns less.
@@ -97,6 +99,14 @@ With both essential clerks, 410 souls crossed on 60 sailings, about 85% of seats
 **Price experiment.** Replaying that trace at each new port as a proxy, every one of the 24 orders can open docks two through five at about 62, 104, 147 and 189 simulated minutes without optional play or local spending. Doubling the intervals still reaches all five. At 1× the second dock starts working near minute 63. Different routes, demand and purchases will change this. These are projections, not measured play sessions.
 
 As a stress test only, adding a separate bonus of 15%, 30%, 50%, 75%, 100% or 200% of each boat’s souls, rounded down per boat, moved dock two to about 56, 50, 44, 38, 32 or 21 minutes. Sustained double and triple rewards skip much of the opening. Start with one guided soul per cycle and compare actual deliveries before adding multipliers.
+
+## Restocking as the ferry returns
+
+Give boarding priority on the docking tick. Accept the stock purchase, but leave a waiting traveler on their original sailing when service and the walk back cannot finish in time. Keep early shopping available. An unattended counter cannot assume a future player action.
+
+For a paired test, hire ticket and information clerks at the start. Serve tea and snacks whenever possible before tick 4800, then stop. Order one tea immediately before step 4800 in one run and before 4801 in another. In the current simulation orders reconsider waiting travelers before the return is processed. With no further service, the first run recalls traveler 57 to the empty counter. They board at 5304 instead of 4824. By 5320 the totals are 71 and 72 delivered respectively.
+
+Repeat at 6240/6241 and 6720/6721. Check no service, immediate manual service, delayed manual service and a staffed counter. Record the recall, sale, boarding, departure and receipt for the same traveler. In the immediate manual control the sale at 4837 and boarding at 4853 preserved the sailing. Check that the corrected docking rule skips the recall even when the counter is staffed. Verify earlier safe orders still sell.
 
 ## Would a bigger ferry help?
 
