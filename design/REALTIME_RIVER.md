@@ -2,7 +2,7 @@
 
 [Back to the illustrated guide](https://tomashusivarga.github.io/last-stop-market-design/#plan)
 
-**Current design · D-055 through D-058.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
+**Current design · D-055 through D-059.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
 
 ## The crossing · D-056
 
@@ -54,6 +54,22 @@ At each tick apply commands in submission order, progress existing voyages and r
 | Sail | Release the berth only after boarding finishes. Follow the route from the actual stair to the central transfer point. The simulation owns timing, even without rendered models. Presentation samples the same progress. |
 | Transfer | Mark the trip delivered once. Credit the origin shore’s offering per soul and empty the manifest in one transaction. The Reaper can receive several boats together. Animation events never award money. |
 | Return | Travel back to the home dock empty. Claim one free berth or wait offshore in arrival order. Repeat automatically. |
+
+### Passenger colours from cabin to lantern
+
+**D-059 · Approved design, implementation pending.** Each boarding briefly lights a cabin window in that spirit’s colour. The model can disappear behind the door. At the Keeper, one light per passenger streams into the lantern in boarding order. Keep individual hues visible as the stream grows denser. Give a full ferry a stronger final glow. Show a steady total and still lantern with reduced motion.
+
+**Simulation handoff.** Keep an ordered passenger list on the voyage. Capture a read-only copy before clearing the live list. Publish it with the successful transfer receipt in the same transaction. The names below describe the required data. Reuse existing identifiers.
+
+| Scope | Required fields | Rule |
+|---|---|---|
+| Voyage | `originShoreId`, `vesselId`, `voyageId` | Together identify one crossing. Preserve these and the list in an in-flight save. |
+| Each person | `partySerial`, `memberIndex`, `appearanceKey` | One entry per soul, including every family member. Use a stable index within the party. The key must reproduce the boarding colour, including any variant. Two people may share a colour. |
+| Receipt | Voyage identity, `transferTick`, `passengerCount`, ordered snapshot | Count must match the list and the settled passenger total for this voyage. Retain the receipt across reload. |
+
+**Presentation handoff.** Resolve the same appearance key at the gangway and the lantern. Keep each arriving ferry’s cue separate even on the same tick. Consume each committed receipt once. Never infer passengers from visible models or changes in the global delivery total. Loading a completed trip must not replay its lights or pay again. Animation cannot block departure, change capacity or award fares.
+
+**Acceptance checks.** With eight aboard and two visible, show eight lights and settle eight fares once. A two-person family gives two entries even if it shares one model. Deliver a second ferry of three on the same tick and verify two distinct streams of eight and three. Reload before transfer and compare colours. Reload after transfer and verify no duplicate cues or payments. An empty return produces neither.
 
 ### Economy and reporting
 
