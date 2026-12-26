@@ -24,6 +24,18 @@ Repeat the static checks at widths 12, 14 and 16 on all five shores. The compile
 
 Check access to each optional counter independently. All 12 non-Tinbell catalog starters lost access to the Tea front despite passing the existing placement checks. For a diagnostic control, retain both benches and use Ticket (6,2), Information (8,1), Tea (2,3) and Snack (8,3), all turn 0. At Gull use Tea (1,3) and Snack (9,3). All 15 controls reached the fronts and primary gate. These coordinates are test fixtures only. Repeat with actual queues and active gates before choosing defaults.
 
+Compare the time to answer a call with the walk after the sale. At Tinbell Gate A (12×8), serve Ticket at 43 and hire at 72. Then serve the next waiting party immediately except for family 11 at Snack. Delay that call by 0 to 216 ticks from the first time NextToServe selects Snack. Keep the starting stock and both benches. For the two test layouts use Ticket (6,3), Information (6,6) and Tea (6,1), all turn 3.
+
+| Layout | Snack first callable | Last call that sells and boards by 1080 | Delay from first call opportunity |
+| --- | ---: | ---: | ---: |
+| Current opening | 854 | 1015 | 161 |
+| Snack (0,3) turn 0 | 839 | 1010 | 171 |
+| Snack (10,1) turn 3 | 819 | 1000 | 181 |
+
+In 651 simulation runs the last layout gave ten extra ticks to respond compared with (0,3). Calling at the same tick gave a different result. At 1001 both sold at 1041. The walk took 30 versus 40 ticks. The family reached the gate at 1071 versus 1081 and boarded at 1071 versus 1440. Check one tick either side of each cutoff. Exclude boarding without a sale after the request expires.
+
+In the Player record the first visible, usable marker separately from CanServe and the keyboard target. Repeat with another queue waiting, the counter offscreen and the camera zoomed out. Check pointer, pad and keyboard after moving the stand and after reload. Keep these layouts optional.
+
 These are direct plan and simulation tests. They do not establish that the current player interface permits invalid opening.
 
 Before buying the third site, inspect the shared signal quote. Buy the site first and check the same quote while building, after opening, after its first payment and once the final contribution is available. Preserve the quote and name the missing requirement. Block the purchase with no debit while any owned dock is closed, unpaid or short. Require the equivalent of ten deliveries from each participating shore in its own units. Confirm one debit per shore, no automatic charge on eligibility and no second charge after reload. Reverse the order of purchases and verify that spending on the signal updates the dock quote. Log purchase, opening, first transfer and affordability separately. Compare the 180, 430 and 431 second [construction controls](../05_Economy_and_Balancing/RIVER_BALANCE.md) against real player timing.
