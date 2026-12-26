@@ -105,6 +105,9 @@ def update_markdown_links(text: str, source_file: Path, source_root: Path) -> st
         clean_target = raw_target.split("#", 1)[0].split("?", 1)[0].strip("<>")
         if not clean_target or clean_target.startswith(("/", "\\")) or re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", clean_target):
             return match.group(0)
+        old_contract = "../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md"
+        if clean_target == old_contract and source_file.as_posix().endswith("11_Technical_Architecture/schemas/README.md"):
+            return "](" + raw_target.replace(old_contract, "../" + old_contract, 1) + ")"
         resolved = (source_file.parent / unquote(clean_target)).resolve()
         if resolved == (source_root / OLD_PRESENTATION).resolve():
             return f"](https://{OWNER.lower()}.github.io/{REPOSITORY}/)"
@@ -134,11 +137,6 @@ def update_markdown_links(text: str, source_file: Path, source_root: Path) -> st
         "../../outputs/simulations/no_purchase_campaign_results.json",
         "../outputs/simulations/no_purchase_campaign_results.json",
     )
-    if source_file.as_posix().endswith("11_Technical_Architecture/schemas/README.md"):
-        text = text.replace(
-            "../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md",
-            "../../15_Decision_Records/INCREMENTAL_REDESIGN_CONTRACT.md",
-        )
     if source_file.as_posix().endswith((
         "11_Technical_Architecture/schemas/README.md",
         "05_Economy_and_Balancing/simulations/campaign_budget_results.md",
