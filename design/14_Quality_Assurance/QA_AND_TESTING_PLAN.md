@@ -8,6 +8,8 @@ Follow [D-060](../REALTIME_RIVER.md#building-a-dock) from an empty Tinbell site 
 
 Recheck placement on purchase commit for the proposed footprint, before opening and on restore. In a two-stand Tinbell trial with Information at (8,1) and rotation 0, ticket at (2,1) or (4,1) passed and delivered nine or ten respectively over 960 steps. PlacementRules.Check rejected (7,1) and (8,1) for overlap and (11,1) as off floor. Calling HarborPlanBuilder.Build directly still delivered nine, nine and eight. Plan creation alone cannot validate a layout. This is a simulation control. No UI bypass has been demonstrated.
 
+Test zero-credit recovery on a crowded starter pier. With only Ticket and Information placed, both hires cost 90 CR and six accepted snack orders cost 30. Four tea and eight snacks remain. The simulation delivered 16 passengers by tick 1440 with no sales. Restoring the included Tea Counter at tick 480 for free and serving manually gave 18 CR in sales. Exclude the current 32 CR of fares from future commercial recovery. Require a legal free way to make room and place Tea at zero CR without paid demolition. Before packing a stand, resolve or preserve its paid staff, stock and pending orders against its stable ID. Repeat through reload and reject duplicate debits.
+
 Verify the opening gate, first manual service, queue, boarding, trade and supplier recovery in the Player. Move an existing fixture, add a distinct instance, expand to 14 and 16 columns and restore each state. Repeat at a second site while Tinbell runs. Test actual stairs, both Lantern approaches, upgraded ferry clearance, no duplicate debit and no arrival before opening. Preserve old layouts through migration. These remain partner checks.
 
 ## Validation gates
