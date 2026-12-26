@@ -50,6 +50,8 @@ The player should be able to pick out the lit entrance, count waiting spirits an
 
 ### What the project has today
 
+The 21 December playable World review supersedes the older Tinbell occlusion settings below. PC uses HarborOcclusion through a URP Full Screen Pass before transparents. Keep the existing feature name for review toggles. The camera has a negative near plane, so measure relative surface depth and fade tiny contacts at map scale. Preserve authored shading with the pass disabled. See World contact shadows in the game production ledger and outputs/qa/world-ao/horizon. The 0.74 ms median difference on one RTX 5070 includes synchronization. Recheck on target hardware before setting quality tiers.
+
 The 17 December 2026 inspection used the Tinbell scene at Unity project commit `c95de5e`. These are saved settings. Confirm the effective pipeline, camera, passes and overrides in a running Player before drawing performance conclusions.
 
 - Standalone selects `PC`. The PC asset selects Forward+, render scale 1.0, HDR and one sample per pixel (MSAA off). It requests depth and opaque textures. The PC renderer includes active full-resolution screen-space ambient occlusion (SSAO). The Tinbell camera uses SMAA with post-processing enabled. `VP_TinbellEvening` includes Neutral tonemapping, color adjustments and bloom. These effects have separate controls.

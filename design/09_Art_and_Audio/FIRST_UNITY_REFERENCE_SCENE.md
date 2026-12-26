@@ -1,6 +1,6 @@
 # First Unity Reference Scene Plan
 
-**Status:** Construction plan only. No scene or asset is approved or built by this document.
+**Historical reference only.** These coordinates describe the first study. Use the playable Em World and the current dock plan for production. This study grants no asset approval.
 
 ## Purpose and evidence boundary
 
@@ -30,7 +30,7 @@ Use 1 world unit = 1 metre and the authored `layout-tinbell-12x8`: 12 columns ×
 | East waiting bench `waiting-bench` (`waiting-bench-east`) | cell `(8,5)`, world `(3.75,0,2.25)`; one authored cell | Use the east authored bench instance; preserve its normal seating function. |
 | Boarding gate `gate-a` | cell `(6,7)`, world `(0.75,0,5.25)`; one authored cell | Dress the authored gate location with the Gothic stone portal and bronze bell/rail. Keep the approach cell `(6,6)` clear and preserve the authored gate behavior. |
 | Entrance `dock-entry` | cell `(5,0)`, world `(-0.75,0,-5.25)` | Mark the authored entrance unobstructed; route overlay is presentation only. |
-| Ferry `VESSEL_SPIRIT_FERRY_A` | hull 8×2.8×2.2 m, centered `(0,-0.25,-8.5)` | Long axis X, bow toward +X; visible at quay, wholly outside walkable board. Mooring gap 0.6 m to coping. |
+| Ferry `VESSEL_SPIRIT_FERRY_A` | hull 8×2.8×2.2 m, waterline datum `(0,-0.25,-11.0)` | Long axis X, bow toward +X; visible at quay, wholly outside walkable board. The 2.8 m beam leaves a 0.6 m water gap from the outer coping at z=-9.0. The earlier z=-8.5 center intersected the 3 m quay footprint. |
 
 Coordinates use the stated cell-center formula; perimeter decoration must stay outside the board and must not overhang authored cells below y=4 m. Queue, accessible-route, selection, and blocked-placement indicators are UI overlays, not extra fixture instances. Keep fixture colliders within their authored cells and leave adjacent interaction/path cells clear.
 

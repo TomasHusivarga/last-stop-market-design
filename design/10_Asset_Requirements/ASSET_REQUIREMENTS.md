@@ -40,7 +40,7 @@ The per-asset production targets are listed in the [Asset Manifest](ASSET_MANIFE
 ### Common asset build and acceptance contract
 
 - Record for every model its source and runtime path, scale, dimensions/footprint, orientation, named pivot, material/texture dependencies, UVs, animation, collision, LOD, import settings, dependencies, provisional performance target, variants, acceptance criteria, validation procedure, and evidence status in the manifest.
-- Use Blender source and FBX runtime exports for 3D meshes/rigs unless a detailed spec names a better format. Preserve hierarchy and named pivots. Import scale is 1.0; Unity Y-up and +Z terminal-forward are targets, with source-to-Unity axis mapping explicitly verified on import.
+- Create and revise Last Stop Market models through Blender MCP on a project-owned file with a recovery copy. Verify the live connection and file before edits. If unavailable, stop modeling and report the blocker. Keep local AI out of routine model production. Use approved scene and standalone references. Preserve hierarchy and named pivots. Target Unity Y-up and +Z terminal-forward with import scale 1.0. Check axes, silhouette, materials and animation in muted gameplay. Replace temporary geometry before acceptance.
 - Architectural modules use lower-left cell-corner pivots unless their detailed specification defines a mount/edge datum; fixtures use placement pivot, characters ground center, vessels documented mooring datum. Rotation is in 90-degree increments for grid modules. Keep collision proxies simple and outside legal walk/service-access cells; visual geometry never owns walkability.
 - Use shared atlases/material variants and URP-compatible opaque structural materials. UV0 supports the intended atlas; static architecture has non-overlapping lightmap UV1. Reserve transparency for approved glazing, water, route overlays, and compact effects. No stacked transparency or large emissive surface over the play floor.
 - Apply LODs only where the fixed camera and measurements justify them. Do not copy provisional per-asset triangle counts, texture sizes, draw-call ceilings, material counts, animation counts, or scene budgets into release guarantees. The current performance specification is an unprofiled planning target; runtime profiling on a named target PC is required before any budget is considered validated.
@@ -75,7 +75,7 @@ All five authored terminal layouts begin at 12 × 8 cells. The two optional east
 
 ## Geometry, materials, and import conventions
 
-- Source models: Blender project files for editable sources; export FBX for meshes/rigs and PNG for packed textures. Keep source and runtime exports distinct.
+- Retain the editable .blend, reference study, source provenance and review evidence separately from runtime exports. Keep original files and generation records for existing assets, including input images, prompts and settings where applicable. Preserve original import metadata.
 - Scale: 1 world unit = 1 m; one proposed layout cell = 1.5 m. Character height target is 1.55–1.95 m; service counter height target is 0.9–1.1 m.
 - Pivots: architectural modules at lower-left cell corner; fixtures at their placement origin; characters at ground center; vessels at the documented mooring datum.
 - Mesh budgets are per asset at LOD0. Provisional full active-scene pass target: <450,000 visible triangles at the maximum authored passenger count plus the optional ambient-attendant count. This target remains provisional until measured on the named target PC in a release-like build with the target camera and quality settings; confirm maximum populations in campaign data before lock. Performance profiling is still unrun.
@@ -91,7 +91,7 @@ Every asset record must contain stable ID, purpose, source file, runtime file, s
 
 For each imported model:
 
-1. Confirm scale, orientation, pivot, normals, topology, UVs, material links, and collision proxies in Blender.
+1. Check scale, orientation, pivot, normals, topology, UVs, material links and collision proxies in the editable source through Blender MCP. Verify the exported geometry and mark uncovered checks unverified.
 2. Confirm cell alignment, occupied footprint, service access point, and camera silhouette against content data.
 3. Import into the actual Unity project without modifying unrelated scene or asset metadata.
 4. Inspect the asset in its target terminal and verify lighting, shadows, readability, animation, and interaction bounds.
