@@ -14,6 +14,10 @@ For expansion, retain all six original Tinbell fixtures and add tea-0, tea-4 and
 
 The original six Staff rows omitted the seventh station, Ticket. Check pointer and pad access to every row, distinguish identical shops by location and retain the selected ID through reordering. A press must never hire a replacement row. On add, packing or reload reconcile HallView models, click targets and anchors by stable instance ID. Initial creation in Awake cannot cover later changes. Verify after moving each copy and restoring the pier. These controls do not establish live construction.
 
+Assign each active gate explicitly to its boarding queue and vessel. Verify A alone, B alone, both gates, then closure and rerouting with a party already waiting. Check the actual stair and vessel on arrival, after restore and on the next departure. Opening a second gate must never grant a berth, seats or a second payout.
+
+The current builder keeps A. RoutePlanner and HarborSimulation take the first gate. In memory, both gates were reachable from 879 start cells across Gull, Driftwood and Lantern at widths 12, 14 and 16. B was closer in 360 cases and never selected. With both gates, nine 2,400-tick Tinbell traffic trials recorded 270 boarding events at A and none at B. B alone recorded 246 across the nine trials. These are routing diagnostics. Neither a live second shore nor a rule to choose the nearest gate follows from them.
+
 Verify the opening gate, first manual service, queue, boarding, trade and supplier recovery in the Player. Move an existing fixture, add a distinct instance, expand to 14 and 16 columns and restore each state. Repeat at a second site while Tinbell runs. Test actual stairs, both Lantern approaches, upgraded ferry clearance, no duplicate debit and no arrival before opening. Preserve old layouts through migration. These remain partner checks.
 
 ## Validation gates
