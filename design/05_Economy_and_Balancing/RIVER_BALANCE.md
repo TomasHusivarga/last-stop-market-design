@@ -10,6 +10,8 @@
 
 [D-060](../REALTIME_RIVER.md#building-a-dock) separates site purchase from opening. Include the starter stands without a second debit. Reserve nothing for a cancelled preview. Keep commercial stock, access to the first shops and supplier recovery intact. Confirm additions and expansion separately from moves. Do not charge a new stand price for moving existing equipment. No new prices are set here. Start the arrival clock on valid opening.
 
+**Location and demand control.** In two-hour Tinbell simulations with Ticket and Information hired, restock each empty good and serve shops every one or 16 ticks. Tea at (2,3) rotation 0 gave 415 deliveries and a 57.83 s average arrival-to-boarding time for the first 355 matched parties. Moving it to (4,0) rotation 1 gave 414 and 75.92 s, with no missed-ferry events. At (10,6) rotation 3 all 61 sales went to snacks, compared with 30 tea and 31 snack at baseline. Margin on sold items at replacement cost rose from 336 to 366 CR. Track wait, sales by stand and margin together. Test hiring at the zero-demand stand without promising sales or changing prices.
+
 ## Tinbell implementation table
 
 | Action | Current Tinbell, fe7e343 | First trial | Trigger and limits |
