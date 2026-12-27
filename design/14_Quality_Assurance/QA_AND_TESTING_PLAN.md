@@ -52,6 +52,21 @@ The current builder keeps A. RoutePlanner and HarborSimulation take the first ga
 
 Verify the opening gate, first manual service, queue, boarding, trade and supplier recovery in the Player. Move an existing fixture, add a distinct instance, expand to 14 and 16 columns and restore each state. Repeat at a second site while Tinbell runs. Test actual stairs, both Lantern approaches, upgraded ferry clearance, no duplicate debit and no arrival before opening. Preserve old layouts through migration. These remain partner checks.
 
+### Dock furniture checks
+
+Follow [Choosing dock furniture](../REALTIME_RIVER.md#choosing-dock-furniture) from Build through boarding. These are separate Tinbell regression setups, never default placements. Use a fresh 12 × 8 harbor for each turn. Serve Ticket at tick 43, hire there at 72, then call the next available service every four ticks from 76. Move at tick 450 with singles 3 and 4 and family 5 holding four places on the test bench and party 6 on the other.
+
+| Setup before the run | Destination | First tick all seated again, turns 0 / 1 / 2 / 3 |
+| --- | --- | --- |
+| West, original Tinbell fixtures | West (4,5) | 456 / 456 / 466 / 466 |
+| East, move Snack to (10,1), Information to (6,6), Tea to (6,1) and Ticket to (6,3), all turn 3. Keep west (2,5) turn 0 and start east (9,5) turn 3 | East (8,5) | 461 / 476 / 461 / 456 |
+
+**Gameplay developer.** In both runs check five reserved people across four parties, no split family or duplicate charge, and release at 481 when all four parties head to the gate. Reject west (3,4) turn 1 with a passenger in the way. A clear footprint and two walkable fronts still left someone walking at 480 in 13 of 75 such poses. At west (4,4) turn 0 the singles switch east while the family is still walking. Record this as lost rest time, not an illegal move.
+
+**Presentation developer.** Check the same runs with the dock in view from arrival through departure. Seat spacing currently counts parties while capacity counts people. Inspect the family together and follow incoming parties 7 and 8. In the archived west (4,5) moved-bench run their projected centers nearly coincided at frame 752, only 4.68 pixels apart. Compare against the unchanged pier at matched zoom. Recheck the crossing in motion, with a busy queue, enlarged UI and close contact. A legal placement alone cannot clear this overlap.
+
+**Together, once available.** Swap an occupied bench style, preview an obstruction, cancel, then move, pack and restore when clear. Verify the same instance and click target after reload and expansion to 14 and 16 columns. Repeat with a decoration and confirm it grants no seats or service. Check recovery on an invalid saved cell and complete the [whole dock review](#whole-dock-review) on every shore. These steps remain unverified in play.
+
 ## Validation gates
 
 1. **First-play slice:** test the four Tinbell operations in `prototypeWaveIds` as the opening of the full product. Compare the ferry task with the matched generic-shop task; counterbalance task order and predeclare observation thresholds.

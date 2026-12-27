@@ -70,6 +70,18 @@ Ownership, opening and the first paid transfer are distinct. Opening starts one 
 
 **Partner implementation gap.** Em HallLayout.ForHarbor builds from HarborPlanBuilder.StartingFixtures and catalog placements. The Tinbell startsAt entries relocate tea and snack. Move replaces an existing ID. These paths do not grant, place from inventory or create new instances. Provide persistent site state, stable stand IDs, included inventory, preview and cancel, validated confirmation, expansion and explicit opening. Keep this data separate from decorative structures. Current Em content defines only Tinbell.
 
+#### Choosing dock furniture
+
+**Owner request, 27 December.** At all five shores, let players choose furniture and decorations while building their dock. Keep the starter pier usable without decoration.
+
+**Proposed Build choices.** Show options when the player selects an item in Build. A bench style changes the look of the same working bench. Keep its footprint, usable fronts, four places and current reservations. A family of two uses two places. A separate flower box, lantern or sign would occupy space without providing seats, service or bonuses. These examples await visual selection. No prices, currency or unlock rules are specified.
+
+Preview the whole footprint, facing and access before placing or moving. Rotate and try another spot. Keep the original in use until confirmation. Cancel restores the prior selection and leaves the dock, inventory and wallet unchanged. Recheck at confirmation. If the item would block a stair, protected lane, service front, seat approach, queue, boarding path, ferry turn, view or click target, point to the conflict and keep the preview editable. Stay on buildable floor and clear of fixed landmarks and passengers.
+
+Keep one stable instance ID through moves, appearance changes, packing and restoration. Save the shore, function, appearance, cell, turn and placed or stored state separately. Offer removal to storage and restore the same item once. If occupied seating cannot transfer safely, keep it in place and explain when to retry. On reload or expansion recheck access. Recover an invalid placement as an editable draft without losing the item or charging again.
+
+**Implementation gap.** Tinbell can move existing benches. Its waiting rules grant seats by fixture type even though the catalog calls the bench decoration. Give purely decorative pieces a separate type. New items, style selection and restoration still need [furniture checks](14_Quality_Assurance/QA_AND_TESTING_PLAN.md#dock-furniture-checks).
+
 ### Investment
 
 1. Buying a site grants one berth, ferry and starter inventory in a single transaction. No stand is placed automatically. Reject invalid or repeated purchases without another charge or grant. See [building a dock](#building-a-dock).
