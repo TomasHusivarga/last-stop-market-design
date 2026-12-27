@@ -4,6 +4,8 @@
 
 **[D-060 · Player-built docks](REALTIME_RIVER.md#building-a-dock).** Start with the Tinbell site. Place every operating stand, including the first ticket desk. Buying another site grants equipment for placement. Open after services and paths are ready. Keep existing layouts. The current playable layout is a test fixture.
 
+**27 December 2026 · [Next playable milestones](REALTIME_RIVER.md#first-two-harbors).** Shared Unity play starts in World with furnished Tinbell and credit fares. Verify a new player-built dock through reload, preserve the ordered passenger list at delivery, then run Slate and Tinbell together. The local Lyre Guest preview sets a motion reference. It does not establish a live five-shore economy or a complete passenger roster.
+
 ## Previous design reference
 
 - **Updated:** 2026-12-16

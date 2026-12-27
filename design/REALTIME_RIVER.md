@@ -4,13 +4,53 @@
 
 **Current design · D-055 through D-060.** Build a continuously running harbor business in one explorable 3D world. This replaces the campaign clock, shift settlement, medal requirements, six-clear unlocks, timed network contracts and Charter ending in the earlier design. The old operations, code and balance reports remain useful fixtures for tests. They do not specify the live economy. This page describes intended behavior, not a shipped feature.
 
+## First two harbors
+
+**Partner handoff · 27 December 2026.** Start in `Assets/Em/Scenes/World.unity`. The loader adds the wide river. In the shared game only Tinbell runs a harbor business. Keep its furnished layout and credit economy as a test case. The other four shores and passing boats illustrate the map.
+
+### First change to make
+
+Give a new Tinbell game a planning state. Keep the land, entrance, protected lanes, gate, berth and ferry. Grant the included stands once and let the player choose their positions. The first useful result is a saved, half-built dock that can reopen for editing.
+
+| Action | Expected result |
+|---|---|
+| Place Ticket, cancel an Information preview and reload twice | One placed Ticket, one unplaced Information, no extra charge and no arrivals. |
+| Rotate a two-cell stand across a protected row or block the only route | Explain the blocked cell or route. Leave the prior position, inventory and balance intact. |
+| Finish the essential services and open twice | One arrival clock starts. Two commuters can get tickets, board and complete a crossing. |
+| Change the appearance of an occupied bench | Keep the same four places and reservations. A family of two uses two. A purely decorative item never grants seats. |
+
+Keep the existing layout for returning players. [Placement and furniture](#building-a-dock) · [Construction saves](11_Technical_Architecture/SAVE_SYSTEM.md#restoring-construction) · [Floor and access examples](05_Economy_and_Balancing/RIVER_BALANCE.md#building-before-trade).
+
+### Then follow the passengers
+
+1. **At boarding**, reserve the party together. Give each person a stable member index and appearance key. Preserve the boarding order on that particular boat. Two siblings can share a colour and still need distinct entries.
+2. **At departure**, freeze the list with the home shore, vessel, voyage and capacity for that sailing. Keep the number of people ready but left ashore for the upgrade comparison. A later refit takes effect when the same vessel next loads.
+3. **At delivery**, capture the list before clearing the boat. In the shared Tinbell implementation, `HarborSimulation.Deliver` clears the list before logging `FerryDelivered`. That event alone cannot tell the lantern who arrived. Store the payment, delivered total and [trip receipt](#passenger-colours-from-cabin-to-lantern) together. Drive new light and sound cues from a newly committed transfer. A restored receipt shows settled history silently.
+4. **On return**, an empty boat earns nothing. Keep a shore’s first successful delivery and lifetime delivered count even after the player spends its offerings. These facts let the world show progress without guessing from a wallet balance.
+
+The simulation owns routes, seat claims, service completion, prices and receipts. Presentation owns the clerk’s stamp, passenger gestures, drifting mist and cabin light. A quiet setting, hidden model, pooled character or missed animation frame cannot delay service, cancel a seat or create a payment. Ambient wildlife and island residents use their own models and never enter a ferry manifest.
+
+### Two docks on one clock
+
+Use the [trial amounts](05_Economy_and_Balancing/RIVER_BALANCE.md#tinbell-implementation-table) in a separate test. At Tinbell, a 120 CR opening less a 60 CR hire and 4 CR tea order plus a 9 CR sale leaves 65 CR. Two delivered people bring the shared build to 69 CR. The trial instead leaves **65 CR and four obols**. Never award both fares.
+
+| Test | Pass condition |
+|---|---|
+| Buy Slate Steps for 420 obols while Tinbell is sailing. Repeat the command and restore the pending purchase. | One debit, one site and one kit. Slate starts receiving people only after opening. Its first paid transfer makes it a working shore for shared purchases. Tinbell keeps running. |
+| Deliver eight from Tinbell and three from Slate on the same tick. Restore before, between committed receipts where supported, and after. | Two distinct receipts, eleven people, +16 obols and +3 jade beads in total. Restoring a paid receipt never replays lights. Reversing the order the view reads the receipts cannot swap passengers. |
+| Quote a shared signal with 20 obols and nine jade beads available. Then try with ten beads. | Show the missing bead and leave both balances alone. With both shores working, charge 20 and ten once. A boat already under way keeps its original arrival time. |
+| With seven aboard, queue a pair then a single at the gate. Compare eight seats with ten. | At eight, leave with seven and keep the pair first. At ten, all three join. Check the family stays together on the bench, through the gate and aboard. |
+| Pause mid-boarding, look away and repeat at 1×, 2× and 4×. | At the same simulation tick, queues, money, seat claims and ferry phases match. No progress during pause. |
+
+**What to leave open.** Long-term restoration should visibly change the river and give the player something useful to do with the city. Preserve progress when the player spends money or revisits a shore. District services, prices, art and the ending still need design decisions. Keep ordinary sailings running after the fifth shore opens.
+
 ## The crossing · D-056
 
 At normal zoom, follow a single queue and see the ferry pull away. Follow it far enough that the harbor drops out of view. Ships from different islands share the last stretch to the lantern. The Reaper helps the passengers move on to another life. No battle or sorting step interrupts service.
 
 Use the approved game-world-wide scene for the art and distances. Tinbell sits southwest, Slate northwest, Gull north, Driftwood northeast and Lantern southeast. Seven smaller settlements send their own boats into the channels. Keep these decorative trips outside player berths, money, manifests and traffic constraints.
 
-The twelve boats you see now follow a repeating preview. For ferry service, measure each actual journey from the berth along its bends to the lantern. Test how many people are still waiting when the boat gets back before settling fares and capacity. Keep the smaller game-world scene for comparison. [See the Unity layout](https://tomashusivarga.github.io/last-stop-market-design/#progress).
+The wide scene on its own shows twelve boats on repeating routes. In World, Tinbell’s live ferry takes over its route. For ferry service, measure each actual journey from the berth along its bends to the lantern. Test how many people are still waiting when the boat gets back before settling fares and capacity. Keep the smaller game-world scene for comparison. [See the Unity layout](https://tomashusivarga.github.io/last-stop-market-design/#progress).
 
 ## Ferry upgrades on every shore
 

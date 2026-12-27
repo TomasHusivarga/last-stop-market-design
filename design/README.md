@@ -2,9 +2,11 @@
 
 ## Start here
 
+**Implementing the next playable build?** Start with [Tinbell in planning, passenger receipts and the two-dock test](REALTIME_RIVER.md#first-two-harbors). The [illustrated developer guide](https://tomashusivarga.github.io/last-stop-market-design/#plan) shows the build order.
+
 1. [Master Game Design](MASTER_GAME_DESIGN.md) — product context and Spectral River Harbor creative direction.
 2. [Project Status](PROJECT_STATUS.md) — current evidence and validation state.
-3. [Real-time river](REALTIME_RIVER.md) and [balance trials](05_Economy_and_Balancing/RIVER_BALANCE.md) govern D-055 through D-059.
+3. [Real-time river](REALTIME_RIVER.md) and [balance trials](05_Economy_and_Balancing/RIVER_BALANCE.md) govern D-055 through D-060.
 4. [Independent Audit Summary](16_Independent_Design_Audit/EXECUTIVE_AUDIT_SUMMARY.md) — historical findings and current gates.
 5. [Partner Overview](17_Game_Presentation/GAME_OVERVIEW.md) and [Partner Discussion Brief](17_Game_Presentation/PARTNER_DECISION.md) — concise proposal and open risks.
 6. [Partner Presentation](https://tomashusivarga.github.io/last-stop-market-design/) — plain-language game overview with the locked Spectral River Harbor concepts. The [public partner site](https://tomashusivarga.github.io/last-stop-market-design/?v=partner-game-explanation) is refreshed from this source after accepted design changes.
