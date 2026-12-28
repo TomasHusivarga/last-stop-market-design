@@ -6,6 +6,8 @@ Resume at the saved simulation tick. The version 3 rule that restarts a shift is
 
 Save the state at a tick boundary, including the next tick to run, time controls, wallets, ownership, staff, pending commands and reserved funds. Keep each queue in order, active service and remaining duration, stock, cooldowns, ferry phase and leg progress. For each journey retain shore, vessel, voyage, capacity at departure, ordered party members and appearances, count and the transfer receipt with its original transfer tick. See [voyage and receipt fields](../REALTIME_RIVER.md#passenger-colours-from-cabin-to-lantern).
 
+Keep each shore’s first paid voyage and lifetime number of passengers delivered alongside its transfer records. Count both members of a family. Preserve those facts when the wallet empties or older entries leave the recent history. A load restores the totals without replaying a transfer. See the [city progress checks](../REALTIME_RIVER.md#city-progress).
+
 ### Restoring construction
 
 Persist [site ownership and planning](../REALTIME_RIVER.md#building-a-dock), granted and unplaced inventory, stable instance IDs, positions, rotations, closures, expansion extent and opening state. Preserve existing player placements on migration. Never regenerate a suggested layout or regrant placed items. Reopen after purchase, after just Ticket, after placing Information and after expansion. A planning site has no arrival schedule. On opening start one clock. Reload twice without a second grant, charge or clock reset.

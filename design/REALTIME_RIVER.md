@@ -42,7 +42,19 @@ Use the [trial amounts](05_Economy_and_Balancing/RIVER_BALANCE.md#tinbell-implem
 | With seven aboard, queue a pair then a single at the gate. Compare eight seats with ten. | At eight, leave with seven and keep the pair first. At ten, all three join. Check the family stays together on the bench, through the gate and aboard. |
 | Pause mid-boarding, look away and repeat at 1×, 2× and 4×. | At the same simulation tick, queues, money, seat claims and ferry phases match. No progress during pause. |
 
-**What to leave open.** Long-term restoration should visibly change the river and give the player something useful to do with the city. Preserve progress when the player spends money or revisits a shore. District services, prices, art and the ending still need design decisions. Keep ordinary sailings running after the fifth shore opens.
+### City progress
+
+The [river city](https://tomashusivarga.github.io/last-stop-market-design/#endgame) gives the five shores a shared goal. A player should be able to return, recognize a completed repair and use it to make a harbor decision. For example, could they tell whether a family missed a sailing because the ticket line was slow or the ferry lacked seats? Keep the service queue separate from passengers ready at the gate when measuring demand.
+
+**Build with the first two docks.** In the same save as each successful, paid passenger transfer, retain the first paid voyage for that shore and add the number of people aboard to its lifetime total. Use the existing shore, vessel and voyage identity. Keep both facts when pruning recent receipts. Ordinary spending changes only the relevant balances and purchases. The camera, animations and current wallet cannot establish what the player has earned.
+
+| Try it | Expected result |
+|---|---|
+| At Tinbell, deliver a pair in the offering trial. Return empty, reload and present the same receipt again. | Two people delivered, one first voyage and four obols earned once. No extra light, sound or payment. |
+| Let Tinbell earn enough to buy Slate. Buy it, place the stands and open it. | Tinbell keeps its history. Slate owns a site and can run, but has no paid voyage until its own first delivery. |
+| With both ports open, settle eight from Tinbell and three from Slate off camera on the same tick. Restore on either side of payment. | Lifetime counts increase by eight and three on the correct shores, once each. Keep the two payments distinct. View order and reduced motion change neither result. |
+
+**Leave the repairs themselves for a later decision.** A first delivery, a site purchase and a completed repair mean different things. When repairs are defined, save which ones were completed so the correct city details and Reaper appearance can return silently after a reload. Opening the fifth shore keeps ordinary sailings running. District services, prices, artwork and the ending are still in design.
 
 ## The crossing · D-056
 

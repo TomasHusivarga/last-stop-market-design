@@ -32,7 +32,7 @@
           <a href="#economy">07 Economy</a><a href="#research">08 Research</a><a href="#perks">08a Perk tree</a>
           <a href="#places">09 Locations</a><a href="#variety">10 Challenges</a>
           <a href="#art">11 Art direction</a><a href="#feel">12 Game feel</a>
-          <a href="#endgame">13 Endgame</a><a href="#progress">14 Development</a>
+          <a href="#endgame">13 The city</a><a href="#progress">14 Development</a>
           <a href="#plan">15 What to build next</a><a href="#rules">Gameplay rules</a>
         </nav>
       </details>
@@ -46,7 +46,7 @@
         <p class="eyebrow">Real-time management · Design guide</p>
         <h1 id="game-title">Last Stop<br>Market</h1>
         <p class="hero-pitch">Five shores. One river. A second life.</p>
-        <p class="hero-description">You run the last ferry stop between lives. Start at Tinbell Pier, buy the other harbors and keep the boats moving while you build.</p>
+        <p class="hero-description">You run the last ferry stop between lives. Start at Tinbell Pier, connect five harbors and bring a city on the river back to life.</p>
         <a class="hero-link" href="#play">See it in real time <span aria-hidden="true">↓</span></a>
       </div>
       <p class="art-credit">The Dreaming River · concept art</p>
@@ -73,7 +73,7 @@
 
     <section class="chapter" id="journey">
       <div class="section-head"><p class="eyebrow">05 · Progression</p><h2>Another boat or another harbor?</h2><p>You can spend today’s earnings on a bigger ferry at Tinbell or save up to open a second shore. Buying a dock brings new customers, but it also gives you another place to look after.</p></div>
-      <div class="split prose"><div><h3>Start small</h3><p>Tinbell is yours. Choose where the ticket desk and information stand go before opening. The other four locations are fixed on the map. Select a closed dock to inspect its price, starter equipment and how far its ferries have to travel.</p></div><div><h3>Grow at your pace</h3><p>Buy an available harbor when you can afford it. You don’t have to clear six scenarios first. Tinbell’s obols can pay for a bigger boat here. For a river-wide improvement you’ll need offerings from several working harbors.</p></div></div>
+      <div class="split prose"><div><h3>Start small</h3><p>Tinbell is yours. Choose where the ticket desk and information stand go before opening. The other four locations are fixed on the map. Select a closed dock to inspect its price, starter equipment and how far its ferries have to travel.</p></div><div><h3>Grow at your pace</h3><p>Tinbell’s obols can pay for more seats here or help open a new shore. Once several harbors have delivered passengers, you can combine their offerings for bigger projects. The long-term goal is to <a href="#endgame">restore the city on the river</a>.</p></div></div>
     </section>
 
     <section class="chapter" id="building">
@@ -664,16 +664,19 @@
     </section>
 
     <section class="chapter" id="endgame">
-      <div class="section-head"><p class="eyebrow">13 · The full network</p><h2>All five shores are open. Now what?</h2><p>Watch the lights come on around the river. Boats from different shores meet under the Reaper’s lantern. You can stay with that moment or go straight back to the market. The boats keep running either way.</p></div>
-      <p class="section-end"><strong>A city worth returning to · in design.</strong> The long-term goal is to restore a city on the river through the work of all five shores. A repair should stay visible when you return and give you a useful way to run the network. The first test is whether a returning player can spot what changed and use it. District functions, prices and the final crossing are still open.</p>
-      <div class="split prose"><div><h3>Keep improving</h3><p>See how many souls you can help without letting a quieter dock fall behind. Check which dock keeps leaving families behind. Add seats to its ferry or save the offerings for another shore.</p></div><div><h3>Keep playing</h3><p>Opening the fifth harbor leaves you with the whole network. There’s no final score screen that takes it away from you.</p></div></div>
+      <div class="section-head"><p class="eyebrow">13 · The long-term goal · In design</p><h2>Bring the river city back to life</h2><p>Your first ferry carries two people out of Tinbell. By the time all five shores are running, boats from across the river meet under the Reaper’s lantern. We want you to see what those journeys have built every time you come back.</p></div>
+      <div class="split prose">
+        <div><h3>What stays changed?</h3><p>As you restore the city, each repair stays visible. The Reaper’s robes should gradually regain detail too. Spend your last offering on a ferry and the work you’ve already done is still there when you return.</p></div>
+        <div><h3>What can you do there?</h3><p>Here’s the test for a useful repair. A family keeps missing its boat. Can a visit to the city help you see whether they’re stuck at the ticket desk or waiting for seats? That tells you whether to hire a clerk or expand the ferry.</p></div>
+      </div>
+      <p class="section-end"><strong>After the fifth shore</strong> · Your ferries keep running. You can keep improving the network at your own pace. The exact city services, costs and ending are still open. <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/REALTIME_RIVER.md#city-progress">What to save from the first crossing ↗</a></p>
     </section>
 
     <section class="chapter" id="progress">
-      <div class="section-head"><p class="eyebrow">14 · Current development · 27 December 2026</p><h2>What’s actually in Unity?</h2><p>Start in <strong>Assets/Em/Scenes/World.unity</strong>. It loads the wide river around the playable Tinbell dock. You can serve guests, hire staff, buy stock and follow a ferry through payment and its empty return. The other four shores are visible scenery in this build.</p></div>
+      <div class="section-head"><p class="eyebrow">14 · Current development · 28 December 2026</p><h2>What’s actually in Unity?</h2><p>Start in <strong>Assets/Em/Scenes/World.unity</strong>. It loads the wide river around the playable Tinbell dock. You can serve guests, hire staff, buy stock and follow a ferry through payment and its empty return. The other four shores are scenery today. City restoration is still in design.</p></div>
       <div class="split prose">
         <div><h3>Shared game</h3><p>Tinbell opens with stands already in place. Its ferry pays credits. Keep that setup for comparison while building the new opening.</p></div>
-        <div><h3>Art preview</h3><p>The musician’s glide, the clerk’s stamp on confirmation and the quieter motion setting have been tested separately. The game decides who boarded and when service finished. The animation follows those events.</p></div>
+        <div><h3>Art branch</h3><p>The apricot Porter keeps his lunch tin close, the blue musician plays a lyre and the clerk stamps a ticket when service finishes. We tested these in Unity with reduced motion available. The simulation decides who boards and when service finishes.</p></div>
       </div>
       <p class="section-end"><a href="#plan">Start with the first playable layout ↓</a> · <a href="#rules">Check the simulation rules ↓</a></p>
       <figure class="wide-figure"><img src="design/17_Game_Presentation/outputs/partner-site-media/world-wide.webp" width="1920" height="1080" style="height:auto" loading="lazy" alt="Five islands around the Reaper. Tinbell is southwest, Slate northwest, Gull north, Driftwood northeast and Lantern southeast."><figcaption>Unity · game-world-wide. The five ferries and their passengers are here to show how the crossing will look. Boats from seven little islands share the water. Those smaller boats are just passing through. They won’t take a berth or earn you money.</figcaption></figure>
@@ -690,7 +693,7 @@
     </section>
 
     <section class="chapter" id="plan">
-      <div class="section-head"><p class="eyebrow">15 · Developer guide · 27 December 2026</p><h2>What to build next</h2><p>Start with one empty pier. A player should be able to place the first desk, save halfway through building, come back and get two passengers to the lantern.</p></div>
+      <div class="section-head"><p class="eyebrow">15 · Developer guide · 28 December 2026</p><h2>What to build next</h2><p>Start with one empty pier. A player should be able to place the first desk, save halfway through building, come back and get two passengers to the lantern.</p></div>
       <div class="branch-list" id="build-order">
         <article><span>01</span><div><h3>Let the player open Tinbell</h3><p>Give the player Ticket and Information once. Leave them in storage until placed. Show which service or path is missing. Open only when both stands are reachable and the walk to the ferry is clear.</p><p><strong>Try it</strong> · Place only Ticket, reload twice and cancel a move. One desk should remain, Information should still be available and nobody should have arrived. Finish the layout and open twice. Only one queue should start.</p></div></article>
         <article><span>02</span><div><h3>Follow every passenger through a save</h3><p>Reserve seats for the whole party. Keep the people in boarding order with their appearance, home shore, boat and trip. At the lantern, settle that trip once and give the art team the same list.</p><p><strong>Try it</strong> · Save as a family boards and again just after payment. Reload each save twice. Both people reach the lantern, with one payment for the trip and no repeat lights on a paid save.</p></div></article>
@@ -698,7 +701,8 @@
         <article><span>04</span><div><h3>Give one boat more seats</h3><p>Show how many people had to wait for another sailing. Buy two seats while the boat is out. Keep the current trip intact and apply the change when that vessel next loads.</p><p><strong>Try it</strong> · With seven aboard, compare a family of two followed by one guest. Eight seats leave the family first in line. Ten seats let all three join.</p></div></article>
       </div>
       <p class="section-end"><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/REALTIME_RIVER.md#first-two-harbors">Implementation checklist and event data ↗</a> · <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/11_Technical_Architecture/SAVE_SYSTEM.md#restoring-construction">Save checks ↗</a> · <a href="#rules">Full rules ↓</a></p>
-      <p class="section-end"><strong>Later</strong> · Use the same opening and crossing rules for Gull Market, Driftwood Quay and Lantern Harbor. Track first deliveries separately from unspent balances so a purchase can’t erase progress. Leave city rewards and perk prices open while the two-dock trial runs.</p>
+      <p class="section-end"><strong>Save now for the city</strong> · Record each shore’s first paid crossing and lifetime passenger count. Try paying for two people, spending the offerings and reloading. Tinbell should still show two delivered. <a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/REALTIME_RIVER.md#city-progress">City checks for the two-dock build ↗</a></p>
+      <p class="section-end"><strong>Later</strong> · Apply the same tests at Gull Market, Driftwood Quay and Lantern Harbor. Leave the <a href="#endgame">city’s services</a>, final crossing and perk prices open while the two-dock trial runs.</p>
       <p class="section-end"><strong>Current rules</strong> · One continuous 3D world, fixed purchasable docks, local offerings, mixed costs for major upgrades, optional hands-on play and one crossing under the Reaper’s lantern. <strong>Trial values</strong> · Timing, prices, payout rules and unlock details below are for the first playable test. They can change after we try them.</p>
       <p class="section-end"><a href="https://github.com/TomasHusivarga/last-stop-market-design/blob/main/design/05_Economy_and_Balancing/RIVER_BALANCE.md">Open the balance table, activity rules and save tests ↗</a></p>
       <div class="split prose" style="margin-block:2rem"><div><h3>Try the opening</h3><p>Serve the first commuter, then hire the clerk. Your 120 credits drop to 60. Buy tea for 4 and sell it for 9. You have 65. When two souls reach the lantern, the shared game shows 69. The proposed version shows 65 credits and four obols.</p></div><div><h3>Try a second shore</h3><p>Test buying the Slate site for 420 obols. Once both docks have made a delivery, try a signal upgrade for 20 obols and 10 beads. If you have nine beads, the game should tell you what’s missing and leave both balances alone.</p></div></div>
